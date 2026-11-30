@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { complete, type ChatMessage } from '../ai.js';
+import { AI_SOURCE, complete, type ChatMessage } from '../ai.js';
 import { db } from '../db.js';
 import { asObject, HttpError, type Json } from '../http.js';
 
@@ -155,7 +155,7 @@ chat.post('/chat', async (req, res) => {
       ]),
       { role: 'user', content: userTurn(message, hint) },
     ],
-    { json: true, timeoutMs: 30_000 },
+    { json: true, timeoutMs: 30_000, demande: message },
   );
   const parsed = parseJson(raw);
   if (!parsed) {
@@ -174,5 +174,5 @@ chat.post('/chat', async (req, res) => {
       ? parsed.reponse.trim().slice(0, 500) || null
       : null;
 
-  res.json({ reply, type });
+  res.json({ reply, type, source: AI_SOURCE });
 });

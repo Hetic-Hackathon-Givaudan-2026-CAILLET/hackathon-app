@@ -15,4 +15,6 @@ export const {
 // Modèle qui lit les descriptions pour la recommandation Givaudan (ADR 0007) :
 // celui retenu par le benchmark de l'équipe Data, à défaut celui du chat
 export const RECO_MODEL = process.env.RECO_MODEL || AI_MODEL;
+// « 1 » : chaque réponse du modèle est ajoutée au cache (npm run cache:generer)
+export const AI_CACHE_RECORD = process.env.AI_CACHE_RECORD === '1';
 export const PORT = Number(process.env.PORT ?? 3000);

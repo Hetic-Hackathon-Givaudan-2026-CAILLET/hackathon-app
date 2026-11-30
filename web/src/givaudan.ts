@@ -217,9 +217,11 @@ function recoInnerHTML() {
   }
   const lecture =
     reco.methode === 'llm'
-      ? 'Curseurs réglés à partir de votre demande par le modèle de langage.'
+      ? reco.data.source === 'cache'
+        ? 'Curseurs réglés à partir d’une réponse du modèle de langage préparée à l’avance (cache).'
+        : 'Curseurs réglés à partir de votre demande par le modèle de langage (direct).'
       : reco.methode === 'mots-clés'
-        ? 'Modèle de langage indisponible : curseurs réglés par mots-clés.'
+        ? 'Pas de réponse du modèle de langage pour cette demande : curseurs réglés par mots-clés.'
         : 'Curseurs réglés à la main.';
   return `${head}<p class="hint">${lecture} Déplacez-les : les formules Givaudan sont recalculées aussitôt.</p>
     <div class="reco-sliders">${slidersHTML(reco.scores)}</div>

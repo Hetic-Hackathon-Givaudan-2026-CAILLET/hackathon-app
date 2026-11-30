@@ -71,7 +71,11 @@ export type User = {
 };
 
 // Réponse de POST /api/chat : le type de boutique repéré et une courte réponse
-export type ChatAnalysis = { reply: string | null; type: string | null };
+export type ChatAnalysis = {
+  reply: string | null;
+  type: string | null;
+  source: 'cache' | 'direct';
+};
 
 // Réponses du formulaire « Paramétrer votre boutique » : seules les clés
 // renseignées sont présentes
@@ -125,6 +129,7 @@ export type RecoIngredient = {
 export type RecoResult = {
   scores_utilises: RecoScores;
   methode_lecture?: 'llm' | 'mots-clés';
+  source?: 'cache' | 'direct';
   formules: RecoFormule[];
   ingredients: RecoIngredient[];
   modele: { version: string; poids_axes: RecoScores };
