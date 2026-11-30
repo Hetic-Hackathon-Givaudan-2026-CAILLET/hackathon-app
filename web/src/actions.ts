@@ -1,17 +1,20 @@
 import { api, ApiError } from './api';
 import { catalog } from './catalog';
+import { updateReply } from './components';
+import { applyDerived, derive, exampleText } from './recommend';
 import {
-  applyDerived,
-  consistentReply,
-  derive,
-  exampleText,
-  templateReply,
-} from './recommend';
-import { flipCard, loadReco, moveRecoSlider } from './givaudan';
+  flipCard,
+  loadReco,
+  MESSAGE_CURSEURS,
+  moveRecoSlider,
+  reco,
+  setReco,
+  versionSelection,
+} from './givaudan';
 import { go, render, setErr, toast } from './render';
 import { SHOP } from './shopForm';
 import { recoDescription, resetSearch, state } from './state';
-import type { Derived, RecoAxe, Shop, User } from './types';
+import type { AssistantResult, RecoAxe, Shop, User } from './types';
 import { $ } from './util';
 
 const input = (id: string) => document.getElementById(id) as HTMLInputElement;
@@ -42,42 +45,86 @@ function busy(on: boolean) {
   }
 }
 
-// Interroge l'assistant (Ollama, via l'API). Renvoie null s'il est indisponible :
-// l'analyse par mots-clés suffit alors à poursuivre.
-async function askAssistant(text: string, kw: Derived) {
+// Un échange avec l'assistant (ADR 0010) : un seul modèle de langage, qui
+// comprend le message, lit la demande et rédige la réponse. La sélection
+// s'affiche dès qu'elle est calculée ; la réponse rédigée arrive ensuite.
+// `suite` : le message porte sur la sélection affichée (ajustement, question).
+let echange = 0;
+
+async function envoyer(message: string, suite: boolean) {
+  const t = ++echange;
+  const selection =
+    suite && reco.status === 'ok' && reco.scores
+      ? { demande: recoDescription(), scores: { ...reco.scores } }
+      : null;
   busy(true);
+  let res: AssistantResult;
   try {
-    return await api.chat(text, { type: kw.type, ambiance: kw.tags });
+    res = await api.assistant({ message, ...selection });
   } catch (e) {
-    console.warn('Assistant indisponible :', e);
-    return null;
+    if (t === echange) toast(errorMessage(e));
+    return;
   } finally {
-    busy(false);
+    if (t === echange) busy(false);
   }
+  if (t !== echange) return;
+  const intention = res.intention;
+
+  // Salutation, remerciement, hors sujet : réponse immédiate, rien ne change
+  if (intention === 'autre') {
+    if (!suite) state.desc = message;
+    state.extra = '';
+    state.reply = res.reponse;
+    state.replyLoading = false;
+    render();
+    return;
+  }
+
+  // Nouvelle demande ou ajustement : la sélection calculée s'affiche
+  if (res.recommandation && res.demande) {
+    state.demande = res.demande;
+    state.desc = res.demande;
+    applyDerived(derive(res.demande));
+    setReco(res.recommandation, res.demande);
+  } else if (!suite) {
+    // Question générale, avant toute sélection
+    state.desc = message;
+  }
+  state.extra = '';
+  state.reply = null;
+  state.replyLoading = true;
+  const version = versionSelection();
+  if (res.recommandation) go('selection');
+  else render();
+
+  const scores = res.recommandation?.scores_utilises ?? selection?.scores;
+  try {
+    const r = await api.assistantReponse({
+      message,
+      intention,
+      ...(state.demande ? { demande: state.demande } : {}),
+      ...(scores ? { scores } : {}),
+    });
+    if (t !== echange) return;
+    // Curseurs déplacés pendant la rédaction : la réponse serait périmée
+    state.reply = versionSelection() === version ? r.reponse : MESSAGE_CURSEURS;
+    if (r.source === 'cache') toast('Réponse de l’IA préparée (cache).');
+    else if (r.methode === 'secours') {
+      toast('Pas de réponse de l’IA : réponse écrite automatiquement.');
+    }
+  } catch (e) {
+    if (t !== echange) return;
+    console.warn('Réponse de l’assistant indisponible :', e);
+    state.reply = null;
+    toast('Réponse de l’assistant indisponible : la sélection reste valable.');
+  }
+  state.replyLoading = false;
+  updateReply();
 }
 
 async function find() {
   const field = document.getElementById('desc') as HTMLTextAreaElement | null;
-  const text = field?.value.trim() || exampleText();
-  const kw = derive(text);
-  const ai = await askAssistant(text, kw);
-  state.desc = text;
-  state.extra = '';
-  // Ni type de boutique ni ambiance reconnus (« Bonjour »…) : l'assistant
-  // relance la conversation au lieu d'afficher une sélection au hasard
-  if (ai?.reply && !kw.type && !ai.type && !kw.tags.length) {
-    state.reply = ai.reply;
-    render();
-    return;
-  }
-  const d = ai?.type && !kw.type ? derive(text, undefined, ai.type) : kw;
-  applyDerived(d);
-  state.reply = ai
-    ? (consistentReply(ai.reply, d.tags) ?? templateReply(d))
-    : null;
-  go('selection');
-  if (!ai) toast('Pas de réponse de l’IA : analyse par mots-clés.');
-  else if (ai.source === 'cache') toast('Réponse de l’IA préparée (cache).');
+  await envoyer(field?.value.trim() || exampleText(), false);
 }
 
 type Action = (t: HTMLElement) => void | Promise<void>;
@@ -85,40 +132,19 @@ type Action = (t: HTMLElement) => void | Promise<void>;
 const actions: Record<string, Action> = {
   go: (t) => go(t.dataset.to!),
   newchat: () => {
+    // Une réponse encore attendue ne doit pas s'afficher dans la nouvelle conversation
+    echange++;
     resetSearch();
     go('accueil');
   },
   find,
-  ex: (t) => {
-    const x = catalog.examples[+t.dataset.i!];
-    state.desc = x.text;
-    applyDerived(derive(x.text));
-    state.extra = '';
-    state.reply = null;
-    go('selection');
-  },
+  ex: (t) => envoyer(catalog.examples[+t.dataset.i!].text, false),
+  // Ajustement de la demande ou question sur la sélection affichée
   refine: async () => {
     const x = input('extra').value.trim();
+    if (!x) return;
     state.extra = x;
-    if (!x) {
-      render();
-      return;
-    }
-    const d = derive(x, { axes: state.axes, sliders: state.sliders });
-    const ai = await askAssistant(x, d);
-    state.axes = d.axes;
-    state.sliders = d.sliders;
-    d.adjs.forEach((a, i) => {
-      if (!state.derived!.adjs.includes(a)) {
-        state.derived!.adjs.push(a);
-        state.derived!.tags.push(d.tags[i]);
-      }
-    });
-    state.reply = ai
-      ? (consistentReply(ai.reply, d.tags) ??
-        (d.tags.length ? 'C’est noté, j’ajuste l’ambiance.' : null))
-      : null;
-    render();
+    await envoyer(x, true);
   },
   add: (t) => {
     const id = t.dataset.id!;

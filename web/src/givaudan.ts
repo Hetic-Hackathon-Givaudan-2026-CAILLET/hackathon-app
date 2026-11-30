@@ -1,5 +1,6 @@
 import { api, ApiError } from './api';
 import { catalog } from './catalog';
+import { updateReply } from './components';
 import { state } from './state';
 import {
   RECO_AXES,
@@ -41,8 +42,27 @@ export const reco: RecoState = {
   error: null,
 };
 
-// Image d'illustration commune, en attendant les vraies photos des formules
+// Photos d'ambiance : elles évoquent une note ou un ingrédient de la formule, ce
+// ne sont pas des photos des produits. Par id de formule
+// (db/init/006-givaudan-seed.sql).
+const PHOTOS: Record<number, string> = {
+  1: 'caramel', // Blueberry muffin : gourmand
+  2: 'vanille', // Fabric conditioner : floral doux
+  3: 'mandarine', // Grenadine mandarin
+  4: 'bergamote', // Key Lime cream : agrumes
+  7: 'theVert', // Shampoo : floral et herbes
+  8: 'oranger', // Shower gel : fleurs blanches
+  9: 'figue', // Vert de figue basilic
+  10: 'rose', // Feminine FG : floral
+  11: 'musc', // Feminine FM : floral musqué
+  12: 'cedre', // Masculine : boisé
+  13: 'vetiver', // AP Roll-on : boisé et frais
+};
+// Image commune pour les formules sans photo adaptée
 const SAMPLE_IMAGE = '/images/sample.svg';
+
+const photo = (id: number) =>
+  PHOTOS[id] ? `/images/products/${PHOTOS[id]}.jpg` : SAMPLE_IMAGE;
 
 // Cartes retournées (face détails visible), par id de formule. L'état survit
 // aux redessins de la page, par exemple après « Ajouter au panier ».
@@ -71,6 +91,31 @@ function applyFlip(card: HTMLElement, on: boolean) {
 // Seule la dernière requête lancée a le droit de mettre à jour l'affichage
 let ticket = 0;
 
+// Change à chaque nouvelle sélection affichée (assistant ou curseurs) : une
+// réponse rédigée pour une ancienne sélection n'est pas affichée (ADR 0010)
+let version = 0;
+export const versionSelection = () => version;
+
+export const MESSAGE_CURSEURS =
+  'Sélection recalculée avec vos curseurs. Posez-moi une question si vous voulez que je la commente.';
+
+// Sélection déjà calculée par l'assistant (POST /api/assistant) : affichée
+// telle quelle, sans relire la demande
+export function setReco(data: RecoResult, description: string) {
+  ticket++;
+  version++;
+  flipped.clear();
+  Object.assign(reco, {
+    status: 'ok',
+    description,
+    data,
+    scores: { ...data.scores_utilises },
+    methode: data.methode_lecture ?? null,
+    error: null,
+  });
+  refresh();
+}
+
 export function resetReco() {
   ticket++;
   Object.assign(reco, {
@@ -98,6 +143,7 @@ export async function loadReco(description: string) {
   try {
     const data = await api.recommandation(description);
     if (t !== ticket) return;
+    version++;
     Object.assign(reco, {
       status: 'ok',
       data,
@@ -135,11 +181,18 @@ export function moveRecoSlider(axe: RecoAxe, value: number) {
     try {
       const data = await api.recommandationCurseurs(scores);
       if (t !== ticket) return;
+      version++;
       reco.data = data;
       reco.status = 'ok';
       reco.methode = null;
       const results = document.getElementById('reco-results');
       if (results) results.innerHTML = resultsHTML(data);
+      // La réponse de l'assistant parlait de l'ancienne sélection
+      if (state.reply || state.replyLoading) {
+        state.reply = MESSAGE_CURSEURS;
+        state.replyLoading = false;
+        updateReply();
+      }
     } catch (e) {
       console.warn('Recommandation indisponible :', e);
     }
@@ -177,7 +230,7 @@ function formuleHTML(f: RecoFormule) {
   const on = flipped.has(f.id_formule);
   // Face avant : l'essentiel d'un coup d'œil. Le bouton couvre toute la face.
   const front = `<button type="button" class="face face-front" data-act="flip" aria-expanded="${on}" aria-label="${nom}, correspondance ${pct} %. Voir les détails"${on ? ' inert' : ''}>
-      <span class="flip-photo"><img src="${SAMPLE_IMAGE}" alt="" loading="lazy"><span class="flip-rang">${f.rang}</span><span class="flip-pct">${pct} %</span></span>
+      <span class="flip-photo"><img src="${photo(f.id_formule)}" alt="" loading="lazy"><span class="flip-rang">${f.rang}</span><span class="flip-pct">${pct} %</span></span>
       <span class="flip-info"><span class="flip-name">${nom}</span><span class="hint">${esc(f.application)}</span><span class="match">${matchLabel(f.correspondance_pct)}</span><span class="flip-more">Voir les détails</span></span>
     </button>`;
   // Face arrière : les détails, avec un vrai bouton pour revenir et un pour commander

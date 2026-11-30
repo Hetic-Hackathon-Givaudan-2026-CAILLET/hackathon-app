@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Application de démonstration : front web (Vite), API Node.js (Express), base PostgreSQL 17 et modèle de langage local via Ollama (`llama3.2:1b`). Le guide d'installation complet est dans [README.md](README.md).
+Application de démonstration : front web (Vite), API Node.js (Express), base PostgreSQL 17 et un seul modèle de langage local via Ollama (`qwen2.5:3b`, ADR 0010). Le guide d'installation complet est dans [README.md](README.md).
 
 ## Décisions déjà prises (ADR)
 
@@ -11,6 +11,7 @@ Les décisions d'architecture sont dans `docs/adr/`. Les citer (par numéro) qua
 - [ADR 0003](docs/adr/0003-stack-applicative.md) : Node.js 24, TypeScript, Express (API) et Vite (front). ESLint, Prettier et la CI garantissent un style commun.
 - [ADR 0004](docs/adr/0004-budget-et-perimetre.md) : budget à zéro, aucun service payant ni envoi de données à un tiers. Hors périmètre : authentification, limitation de débit, RAG, déploiement de production, tests fonctionnels automatisés, service Python `ai/` dans l'application principale.
 - [ADR 0007](docs/adr/0007-recommandation-givaudan.md) (proposée) : recommandation Givaudan portée en TypeScript dans l'API (`api/src/reco.ts`), données exportées de `ai/` vers `db/init/005-006` par `python -m reco.exporter_sql`.
+- [ADR 0010](docs/adr/0010-modele-unique.md) (proposée) : un seul modèle de langage (`AI_MODEL`, `qwen2.5:3b`) qui comprend, lit et répond (`api/src/assistant.ts`, routes `/api/assistant`) ; le calcul choisit les formules. Remplace `llama3.2:1b` des ADR 0002 et 0004 et `RECO_MODEL` de l'ADR 0007.
 
 ## Structure
 

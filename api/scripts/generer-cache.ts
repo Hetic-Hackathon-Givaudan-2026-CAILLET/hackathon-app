@@ -1,5 +1,6 @@
 // Enregistre les réponses du vrai modèle pour les demandes de démonstration
-// (ADR 0009). Les demandes passent par l'API, comme depuis le site : les clés du
+// (ADR 0009). Les demandes passent par l'API, dans le même ordre et avec les
+// mêmes champs que depuis le site (web/src/actions.ts, envoyer) : les clés du
 // cache sont donc exactement celles de la production.
 // Utilisation : voir docs/adr/0009-cache-ia.md.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -7,26 +8,23 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const API = process.env.API_URL ?? 'http://localhost:3000';
 
 const fichier = (nom: string) => new URL(`../cache/${nom}`, import.meta.url);
-const { demandes, ajustements, ajustables, salutations } = JSON.parse(
-  readFileSync(fichier('demandes-demo.json'), 'utf8'),
-) as Record<string, string[]>;
+const {
+  demandes,
+  ajustements,
+  ajustables,
+  salutations,
+  questions,
+  questionsGenerales,
+} = JSON.parse(readFileSync(fichier('demandes-demo.json'), 'utf8')) as Record<
+  string,
+  string[]
+>;
 
-type Motif = { pattern: string | null; flags: string };
 const catalogue = (await (await fetch(`${API}/api/catalog`)).json()) as {
-  shopTypes: (Motif & { label: string })[];
-  lexicon: (Motif & { tag: string })[];
   examples: { text: string }[];
 };
-const correspond = (m: Motif, texte: string) =>
-  m.pattern !== null && new RegExp(m.pattern, m.flags).test(texte);
 
-// Même analyse par mots-clés que le front (web/src/recommend.ts, derive)
-const indice = (texte: string) => ({
-  type: catalogue.shopTypes.find((t) => correspond(t, texte))?.label ?? null,
-  ambiance: catalogue.lexicon
-    .filter((l) => correspond(l, texte))
-    .map((l) => l.tag),
-});
+type Selection = { demande: string; scores: Record<string, number> };
 
 async function envoyer(route: string, corps: object) {
   const reponse = await fetch(`${API}/api/${route}`, {
@@ -34,52 +32,71 @@ async function envoyer(route: string, corps: object) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(corps),
   });
-  return { ok: reponse.ok, json: await reponse.json() };
+  if (!reponse.ok) {
+    throw new Error(`${route} : ${reponse.status} ${await reponse.text()}`);
+  }
+  return reponse.json();
 }
 
 const lignes: string[] = [];
 const cellule = (texte: unknown) => String(texte ?? '—').replace(/[|\n]/g, ' ');
 
-async function chat(message: string) {
-  const { ok, json } = await envoyer('chat', {
-    message,
-    hint: indice(message),
-  });
-  return ok ? `${json.type ?? '—'} : ${json.reply ?? '—'}` : 'ÉCHEC';
-}
-
-async function reco(description: string) {
-  const { ok, json } = await envoyer('recommandation', { description });
-  if (!ok || json.methode_lecture !== 'llm') {
-    return { notes: 'ÉCHEC (mots-clés)', formules: '—' };
-  }
-  return {
-    notes: Object.values(json.scores_utilises).join(' / '),
-    formules: json.formules.map((f: { nom: string }) => f.nom).join(', '),
-  };
-}
-
-async function ligne(demande: string, reponseChat: string) {
-  const { notes, formules } = await reco(demande);
+// Un message, avec ou sans sélection affichée. Renvoie la nouvelle sélection.
+async function echange(
+  message: string,
+  selection?: Selection,
+): Promise<Selection | undefined> {
+  const r = await envoyer('assistant', { message, ...selection });
+  const reco = r.recommandation;
+  const demande: string | undefined = reco ? r.demande : selection?.demande;
+  const scores = reco?.scores_utilises ?? selection?.scores;
+  const suite =
+    r.intention === 'autre'
+      ? { reponse: r.reponse, methode: 'code' }
+      : await envoyer('assistant/reponse', {
+          message,
+          intention: r.intention,
+          ...(demande ? { demande } : {}),
+          ...(scores ? { scores } : {}),
+        });
+  const texte = selection ? `[${selection.demande}] + ${message}` : message;
+  const lecture = !reco
+    ? '—'
+    : reco.methode_lecture === 'llm'
+      ? Object.values(reco.scores_utilises).join(' / ')
+      : 'ÉCHEC (mots-clés)';
   lignes.push(
-    `| ${[demande, reponseChat, notes, formules].map(cellule).join(' | ')} |`,
+    `| ${[
+      texte,
+      `${r.intention} (${r.comprehension})`,
+      lecture,
+      reco?.formules.map((f: { nom: string }) => f.nom).join(', '),
+      suite.reponse,
+      suite.methode,
+    ]
+      .map(cellule)
+      .join(' | ')} |`,
   );
-  console.log(`${lignes.length}. ${demande} → ${notes}`);
+  console.log(`${lignes.length}. ${r.intention} ${suite.methode} ${message}`);
+  return reco
+    ? { demande: r.demande, scores: reco.scores_utilises }
+    : selection;
 }
 
 const exemples = catalogue.examples.map((e) => e.text);
+const selections = new Map<string, Selection>();
 for (const demande of new Set([...exemples, ...ajustables, ...demandes])) {
-  await ligne(demande, await chat(demande));
+  const selection = await echange(demande);
+  if (selection) selections.set(demande, selection);
 }
-for (const salutation of salutations) {
-  await ligne(salutation, await chat(salutation));
+for (const message of [...salutations, ...questionsGenerales]) {
+  await echange(message);
 }
-// Un ajustement : le chat reçoit l'ajout seul, la recommandation reçoit
-// « demande. ajout » (web/src/state.ts, recoDescription)
-for (const ajout of ajustements) {
-  const reponseChat = await chat(ajout);
-  for (const base of ajustables) {
-    await ligne(`${base}. ${ajout}`, reponseChat);
+// Suite d'une sélection : un ajustement ou une question, chacun à partir de la
+// sélection de départ
+for (const base of ajustables) {
+  for (const message of [...ajustements, ...questions]) {
+    await echange(message, selections.get(base));
   }
 }
 
@@ -89,9 +106,11 @@ writeFileSync(
     '# Réponses à relire',
     '',
     'Notes : chaleur / fraîcheur / floral / boisé / intensité (sur 10).',
+    'Méthode « secours » : la réponse du modèle a été écartée par le garde-fou,',
+    'ou aucune réponse n’est enregistrée ; le code a écrit la réponse.',
     '',
-    '| Demande | Réponse du chat | Notes | Formules recommandées |',
-    '| --- | --- | --- | --- |',
+    '| Message | Compris comme | Notes | Formules | Réponse | Méthode |',
+    '| --- | --- | --- | --- | --- | --- |',
     ...lignes,
     '',
   ].join('\n'),

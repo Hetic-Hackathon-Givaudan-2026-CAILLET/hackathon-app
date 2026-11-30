@@ -1,6 +1,5 @@
 import { catalog } from './catalog';
 import { state } from './state';
-import { joinFr } from './util';
 import type { Derived } from './types';
 
 /* Analyse de la demande : types de boutique et vocabulaire reconnus */
@@ -74,23 +73,4 @@ export function ensureDerived(): Derived {
     applyDerived(derive(state.desc));
   }
   return state.derived!;
-}
-
-// La phrase du modèle n'est gardée que si elle ne cite aucune ambiance absente
-// des curseurs (un petit modèle ajoute volontiers des mots que la demande ne
-// contenait pas). Sinon, null : l'appelant la remplace.
-export function consistentReply(reply: string | null, tags: string[]) {
-  if (!reply) return null;
-  const foreign = catalog.lexicon.some(
-    (l) => l.re.test(reply) && !tags.includes(l.tag),
-  );
-  return foreign ? null : reply;
-}
-
-// Phrase de secours, construite à partir de ce qui est réellement appliqué
-export function templateReply(d: Derived) {
-  const type = d.type ?? 'boutique';
-  return d.adjs.length
-    ? `Pour votre ${type}, je retiens une ambiance ${joinFr(d.adjs)}.`
-    : `Voici une sélection pour votre ${type}. Précisez l’ambiance souhaitée pour l’affiner.`;
 }

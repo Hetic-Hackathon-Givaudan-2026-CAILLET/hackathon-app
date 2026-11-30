@@ -70,11 +70,25 @@ export type User = {
   tel: string | null;
 };
 
-// Réponse de POST /api/chat : le type de boutique repéré et une courte réponse
-export type ChatAnalysis = {
-  reply: string | null;
-  type: string | null;
-  source: 'cache' | 'direct';
+// Assistant Givaudan (ADR 0010) : ce que le modèle a compris du message
+export type Intention = 'demande' | 'ajustement' | 'question' | 'autre';
+
+// Réponse de POST /api/assistant : la sélection calculée (demande ou
+// ajustement), ou une réponse immédiate (message sans demande)
+export type AssistantResult = {
+  intention: Intention;
+  comprehension: 'llm' | 'règles';
+  // Demande complète relue par le modèle, à renvoyer au message suivant
+  demande: string | null;
+  recommandation: RecoResult | null;
+  reponse: string | null;
+};
+
+// Réponse de POST /api/assistant/reponse : la réponse rédigée
+export type AssistantReponse = {
+  reponse: string;
+  methode: 'modèle' | 'calcul' | 'secours';
+  source?: 'cache' | 'direct';
 };
 
 // Réponses du formulaire « Paramétrer votre boutique » : seules les clés

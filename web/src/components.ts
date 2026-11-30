@@ -30,9 +30,22 @@ export function examplesHTML() {
     .join('')}</div></div>`;
 }
 
-// Dernière réponse de l'assistant, annoncée aux lecteurs d'écran
-export function replyHTML() {
+function replyInner() {
+  if (state.replyLoading) {
+    return `<p class="reply pending"><span class="sr">Assistant : </span>L’assistant rédige sa réponse…</p>`;
+  }
   return state.reply
-    ? `<p class="reply" role="status"><span class="sr">Assistant : </span>${esc(state.reply)}</p>`
+    ? `<p class="reply"><span class="sr">Assistant : </span>${esc(state.reply)}</p>`
     : '';
+}
+
+// Dernière réponse de l'assistant, annoncée aux lecteurs d'écran. Le conteneur
+// est toujours présent : la réponse rédigée y arrive sans redessiner la page.
+export function replyHTML() {
+  return `<div id="assistant-reply" role="status" aria-live="polite">${replyInner()}</div>`;
+}
+
+export function updateReply() {
+  const el = document.getElementById('assistant-reply');
+  if (el) el.innerHTML = replyInner();
 }

@@ -24,31 +24,27 @@ const normaliser = (texte: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-// La clé couvre le prompt (consigne et exemples) et la demande normalisée : un
-// prompt modifié invalide ses réponses. `demande` est le texte saisi, sans ce
-// que le code y ajoute (indice du front) : seul ce texte doit distinguer deux
-// demandes.
-function cle(messages: ChatMessage[], demande: string) {
+// La clé couvre le prompt (consigne et exemples) et le dernier message,
+// normalisé : un prompt modifié invalide ses réponses
+function cle(messages: ChatMessage[]) {
   const prompt = messages.slice(0, -1);
+  const demande = normaliser(messages.at(-1)!.content);
   return createHash('sha256')
-    .update(JSON.stringify([prompt, normaliser(demande)]))
+    .update(JSON.stringify([prompt, demande]))
     .digest('hex');
 }
 
-export const lireCache = (
-  messages: ChatMessage[],
-  demande: string,
-): string | undefined => entrees[cle(messages, demande)]?.reponse;
+export const lireCache = (messages: ChatMessage[]): string | undefined =>
+  entrees[cle(messages)]?.reponse;
 
 export function enregistrer(
   messages: ChatMessage[],
-  demande: string,
   modele: string,
   reponse: string,
 ) {
-  entrees[cle(messages, demande)] = {
+  entrees[cle(messages)] = {
     modele,
-    demande,
+    demande: messages.at(-1)!.content,
     reponse,
   };
   writeFileSync(FICHIER, `${JSON.stringify(entrees, null, 2)}\n`);

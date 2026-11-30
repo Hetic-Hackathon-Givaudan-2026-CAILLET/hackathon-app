@@ -5,8 +5,8 @@ import { PORT } from './config.js';
 import { customer } from './customer.js';
 import { db } from './db.js';
 import { errorHandler } from './http.js';
+import { assistant } from './routes/assistant.js';
 import { catalog } from './routes/catalog.js';
-import { chat } from './routes/chat.js';
 import { me } from './routes/me.js';
 import { orders } from './routes/orders.js';
 import { recommandation } from './routes/recommandation.js';
@@ -57,7 +57,7 @@ app.post('/api/questions', async (req, res) => {
 });
 
 // Catalogue : public. Le reste est rattaché au visiteur (en-tête X-Customer-Id)
-app.use('/api', catalog, chat, recommandation);
+app.use('/api', catalog, assistant, recommandation);
 app.use('/api', customer, me, shop, orders);
 
 // Même appel pour Ollama, Mistral, OpenAI… : seule la configuration change

@@ -30,21 +30,10 @@ préparée est analysée par mots-clés, et le site le signale.
 
 ## Modèle utilisé pour le cache
 
-Le cache est généré avec `qwen2.5:3b`, le modèle retenu par l'équipe Data, pour
-le chat comme pour la recommandation. Il reste local et gratuit (ADR 0004) ; en
-développement, le modèle par défaut ne change pas.
-
-Comparaison du 2026-11-30 avec `llama3.2:1b`, sur les 37 cas de
-`ai/data/eval/cas_boutiques.csv` absents du prompt (jeux d'entraînement et de
-test confondus : ce n'est pas une évaluation indépendante) :
-
-| Modèle      | Erreur moyenne par note | Formule pertinente en 1re position | Dans les 3 premières |
-| ----------- | ----------------------- | ---------------------------------- | -------------------- |
-| llama3.2:1b | 1,42 / 10               | 14 / 37                            | 28 / 37              |
-| qwen2.5:3b  | 1,43 / 10               | 17 / 37                            | 26 / 37              |
-
-Les scores globaux sont proches. Le choix repose sur la relecture des demandes de
-démonstration, où `qwen2.5:3b` donne des notes et des phrases plus cohérentes.
+Le cache est généré avec le modèle unique de l'application, `qwen2.5:3b`
+(ADR 0010). Il couvre les trois appels de l'assistant : comprendre le message,
+lire la demande et rédiger la réponse. Quand une réponse manque, les secours de
+l'ADR 0010 (règles, mots-clés, réponse écrite par le code) prennent le relais.
 
 ## Générer le cache
 
@@ -61,7 +50,7 @@ Dans un premier terminal, démarrer l'API en mode enregistrement (arrêter
 `npm run dev` avant) :
 
 ```sh
-AI_CACHE_RECORD=1 AI_MODEL=qwen2.5:3b RECO_MODEL=qwen2.5:3b npm run start -w api
+AI_CACHE_RECORD=1 AI_MODEL=qwen2.5:3b npm run start -w api
 ```
 
 Dans un second :

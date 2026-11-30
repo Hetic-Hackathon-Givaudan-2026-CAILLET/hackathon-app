@@ -1117,6 +1117,11 @@ input[type='range']::-moz-range-thumb {
   margin: 8px 0;
 }
 
+/* Réponse en cours de rédaction par le modèle */
+.reply.pending {
+  font-style: italic;
+}
+
 /* Zone de saisie de l'assistant : un seul cadre pour le texte et le bouton,
    le même sur l'accueil (plusieurs lignes) et sur la sélection (une ligne) */
 .prompt {

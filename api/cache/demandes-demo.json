@@ -53,5 +53,16 @@
     "Je veux une ambiance fraîche et légère",
     "Je veux une ambiance florale et douce",
     "Je veux une ambiance gourmande et intense"
+  ],
+  "questions": [
+    "Pourquoi la première ?",
+    "Laquelle est la plus fraîche ?",
+    "Quel ingrédient est le moins cher ?",
+    "Combien coûte la première ?"
+  ],
+  "questionsGenerales": [
+    "Qu'est-ce qu'une odeur boisée ?",
+    "Qu'est-ce qu'une odeur hespéridée ?",
+    "C'est quoi un parfum d'ambiance ?"
   ]
 }
