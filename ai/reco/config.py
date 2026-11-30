@@ -2,8 +2,9 @@
 
 Configuration par variables d'environnement (ADR 0002), lues dans ai/.env :
     OLLAMA_URL   adresse d'Ollama (partagée avec /answer)
-    RECO_MODEL   modèle utilisé pour lire les descriptions (défaut : qwen2.5:3b,
-                 choisi par le benchmark de l'équipe Data)
+    MODEL        le modèle unique du service, partagé avec /answer (voir
+                 propositions/modele-unique/ ;
+                 défaut : qwen2.5:3b, choisi par le benchmark de l'équipe Data)
 """
 
 import os
@@ -22,7 +23,7 @@ REPORTS_DIR = BASE_DIR / "reports"
 AXES = ["chaleur", "fraicheur", "floral", "boise", "intensite"]
 
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-RECO_LLM_MODEL = os.getenv("RECO_MODEL", "qwen2.5:3b")
+RECO_LLM_MODEL = os.getenv("MODEL", "qwen2.5:3b")
 
 # Taux de change indicatifs pour comparer les prix en euros.
 # À mettre à jour avant toute utilisation commerciale.

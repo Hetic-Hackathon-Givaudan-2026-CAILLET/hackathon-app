@@ -12,7 +12,8 @@ from reco.routes import router as reco_router
 # Configuration dans .env (uvicorn --env-file .env). Sans clé, le service refuse de démarrer.
 API_KEY = os.environ["API_KEY"]
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
-MODEL = os.environ.get("MODEL", "llama3.2:1b")
+# Un seul modèle pour tout le service (voir propositions/modele-unique/)
+MODEL = os.environ.get("MODEL", "qwen2.5:3b")
 
 app = FastAPI(title="IA de l'équipe Data/IA", version="1.1.0")
 
