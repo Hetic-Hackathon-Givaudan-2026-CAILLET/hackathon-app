@@ -48,9 +48,8 @@ périmètre est inchangé.
   Les appliquer une fois, dans l'ordre de leur numéro, avec
   `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f <script>`. Données de
   démonstration uniquement.
-- IA : aucun modèle n'est hébergé. En attendant un cache de réponses réelles (à
-  décider dans un autre ADR), la recommandation se rabat sur les mots-clés et le
-  chat répond que l'assistant est indisponible.
+- IA : aucun modèle n'est hébergé et `AI_BASE_URL` n'est pas définie : les
+  réponses viennent d'un cache (ADR 0009).
 - Vérification : `/api/health` répond `"status":"ok"` et le parcours de démo
   fonctionne en navigation privée et sur téléphone.
 - Retour arrière : redéployer la version précédente depuis la console de Render.

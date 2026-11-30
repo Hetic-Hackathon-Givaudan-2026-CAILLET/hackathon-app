@@ -1,4 +1,10 @@
-import { AI_API_KEY, AI_BASE_URL, AI_MODEL } from './config.js';
+import { enregistrer, lireCache } from './cache.js';
+import {
+  AI_API_KEY,
+  AI_BASE_URL,
+  AI_CACHE_RECORD,
+  AI_MODEL,
+} from './config.js';
 import { HttpError } from './http.js';
 
 export type ChatMessage = {
@@ -6,12 +12,28 @@ export type ChatMessage = {
   content: string;
 };
 
+// D'où viennent les réponses : un modèle appelé en direct, ou le cache
+export const AI_SOURCE = AI_BASE_URL ? 'direct' : 'cache';
+
 // Appel à une API de chat compatible OpenAI : Ollama, Mistral, OpenAI…
 // Seule la configuration (api/.env) change d'un fournisseur à l'autre.
 export async function complete(
   messages: ChatMessage[],
-  { json = false, timeoutMs = 60_000, model = AI_MODEL } = {},
+  {
+    json = false,
+    timeoutMs = 60_000,
+    model = AI_MODEL,
+    // Texte saisi par le visiteur, qui identifie la demande dans le cache
+    demande = messages.at(-1)!.content,
+  } = {},
 ): Promise<string> {
+  if (!AI_BASE_URL) {
+    const connue = lireCache(messages, demande);
+    if (connue === undefined) {
+      throw new HttpError(502, 'Aucune réponse préparée pour cette demande');
+    }
+    return connue;
+  }
   let response: Response;
   try {
     response = await fetch(`${AI_BASE_URL}/chat/completions`, {
@@ -42,5 +64,6 @@ export async function complete(
   if (typeof content !== 'string') {
     throw new HttpError(502, "Réponse de l'assistant inexploitable");
   }
+  if (AI_CACHE_RECORD) enregistrer(messages, demande, model ?? '', content);
   return content;
 }

@@ -76,7 +76,8 @@ async function find() {
     ? (consistentReply(ai.reply, d.tags) ?? templateReply(d))
     : null;
   go('selection');
-  if (!ai) toast('Assistant indisponible : analyse simplifiée.');
+  if (!ai) toast('Pas de réponse de l’IA : analyse par mots-clés.');
+  else if (ai.source === 'cache') toast('Réponse de l’IA préparée (cache).');
 }
 
 type Action = (t: HTMLElement) => void | Promise<void>;

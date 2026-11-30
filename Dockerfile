@@ -19,6 +19,8 @@ ENV NODE_ENV=production
 RUN npm ci --omit=dev --ignore-scripts --workspace api
 COPY --from=build /app/api/dist api/dist
 COPY --from=build /app/web/dist web/dist
+# Réponses du modèle enregistrées à l'avance (ADR 0009)
+COPY api/cache/reponses-ia.json api/cache/
 WORKDIR /app/api
 USER node
 CMD ["node", "dist/index.js"]
