@@ -22,10 +22,11 @@ uvicorn main:app --env-file .env --port 8000
 
 ## Modèle de recommandation (`reco/`)
 
-Une boutique décrit l'odeur qu'elle veut. Ollama (`RECO_MODEL`, par défaut
-`qwen2.5:3b`) traduit la phrase en 5 notes : chaleur, fraîcheur, floral, boisé,
-intensité. Le code calcule ensuite la distance avec le profil de chaque formule
-et renvoie les plus proches. Le LLM ne choisit jamais la fragrance.
+Une boutique décrit l'odeur qu'elle veut. Ollama (`MODEL`, le modèle unique du
+service, par défaut `qwen2.5:3b`) traduit la phrase en 5 notes :
+chaleur, fraîcheur, floral, boisé, intensité. Le code calcule ensuite la
+distance avec le profil de chaque formule et renvoie les plus proches. Le LLM ne
+choisit jamais la fragrance.
 
 | Étape           | Module          | Commande                   |
 | --------------- | --------------- | -------------------------- |
@@ -57,7 +58,21 @@ python -m reco.exporter_sql   # écrit db/init/006-givaudan-seed.sql
 ```
 
 Toute modification de `moteur.py` ou `extraction.py` est à reporter dans
-`api/src/reco.ts`.
+`api/src/reco.ts`. Écart connu : la consigne de lecture de `api/src/reco.ts` a
+une phrase de plus que celle d'`extraction.py`, d'où des notes un peu
+différentes ; la proposition ci-dessous les aligne.
+
+Le service utilise un seul réglage de modèle, `MODEL`. Si votre `ai/.env` date
+d'avant ce changement : mettez `MODEL=qwen2.5:3b` et supprimez `RECO_MODEL`.
+
+### Proposition : un seul modèle pour tout le site
+
+L'équipe Data propose que le site n'utilise plus qu'un seul modèle, qui comprend
+les messages, lit les demandes et rédige les réponses ; le calcul choisit
+toujours les formules. Ce n'est pas encore dans le site : explication, résultats
+mesurés et patch prêt à appliquer, à valider avec l'équipe product, dans
+[`propositions/modele-unique/`](propositions/modele-unique/). Le jeu de messages
+de test est `data/eval/cas_conversation.csv`.
 
 Les notes des familles olfactives et les familles ajoutées à la main
 (`reco/referentiels.py`) sont des choix de l'équipe, à faire valider par un
