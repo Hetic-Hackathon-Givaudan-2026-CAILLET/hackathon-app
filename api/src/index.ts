@@ -1,4 +1,5 @@
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import { complete } from './ai.js';
 import { PORT } from './config.js';
 import { customer } from './customer.js';
@@ -13,6 +14,21 @@ import { shop } from './routes/shop.js';
 
 const app = express();
 app.use(express.json());
+
+const production = process.env.NODE_ENV === 'production';
+
+// En production, l'API sert aussi le front compilé (ADR 0008). En
+// développement, c'est Vite qui s'en charge.
+if (production) {
+  app.use(
+    express.static(fileURLToPath(new URL('../../web/dist', import.meta.url))),
+  );
+  // Démonstration réservée au développement : en ligne, elle montrerait à tous
+  // les dernières questions
+  app.use('/api/questions', (_req, res) => {
+    res.status(404).json({ error: 'Route indisponible' });
+  });
+}
 
 app.get('/api/health', async (_req, res) => {
   const { rows } = await db.query('SELECT version()');
