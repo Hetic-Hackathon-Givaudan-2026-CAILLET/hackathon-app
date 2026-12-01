@@ -5,7 +5,7 @@ import { esc } from '../util';
 export function paiement() {
   if (state.confirm) {
     const o = state.orders.find((x) => x.id === state.confirm);
-    return `<div class="card confirmed"><div class="tick" aria-hidden="true">✓</div><h2>Commande confirmée</h2><p class="muted">Votre commande n° ${esc(state.confirm)} a bien été enregistrée${o ? ' (' + o.items.length + (o.items.length > 1 ? ' références' : ' référence') + ')' : ''}. Vous pouvez suivre son avancement à tout moment.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-act="go" data-to="suivi">Suivre ma commande</button><button class="btn ghost" data-act="newchat">Nouvelle conversation</button></div></div>`;
+    return `<div class="card confirmed"><div class="tick" aria-hidden="true">✓</div><h2>Commande confirmée</h2><p class="muted">Votre commande n° ${esc(state.confirm)} a bien été enregistrée${o ? ' (' + o.items.length + (o.items.length > 1 ? ' références' : ' référence') + ')' : ''}. Vous pouvez suivre son avancement à tout moment.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-act="go" data-to="suivi">Suivre ma commande</button><button class="btn ghost" data-act="newchat">Trouver une fragrance</button></div></div>`;
   }
   if (!Object.keys(state.cart).length) {
     return `${stepsHeader('Paiement')}<div class="card empty"><h2>Votre panier est vide</h2><button class="btn" data-act="go" data-to="selection">Retour à la sélection</button></div>`;

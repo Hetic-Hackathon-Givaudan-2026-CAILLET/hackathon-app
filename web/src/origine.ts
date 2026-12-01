@@ -1,3 +1,4 @@
+import { pli } from './pli';
 import { state } from './state';
 import type { Origine } from './types';
 import { esc } from './util';
@@ -29,19 +30,36 @@ export function puces(titre: string, textes: string[]) {
     : '';
 }
 
-// Compléments préparés pour la sélection affichée : un ajustement n'est préparé
-// que sur sa demande de départ, les questions valent pour toute sélection
-export function suitesDisponibles() {
-  const demo = state.demo;
-  if (!demo) return [];
-  return [...(demo.ajustements[state.desc] ?? []), ...demo.suites];
-}
+// Questions préparées : elles valent pour toute sélection
+export const suitesDisponibles = () => state.demo?.suites ?? [];
+
+// Mots préparés à ajouter à la phrase pour la modifier
+export const modificationsDisponibles = () =>
+  state.demo?.modifications[state.desc] ?? [];
+
+// La demande modifiée : même assemblage que le script qui remplit le cache
+// (api/scripts/generer-cache.ts)
+export const completer = (base: string, ajout: string) =>
+  `${base.replace(/[.\s]+$/, '')}. ${ajout}`;
 
 export const demandesDeDepart = () =>
   state.demo ? [...state.demo.demandes, ...state.demo.questions] : [];
 
+// Trois propositions suffisent pour repartir
 export function horsDemoHTML(textes: string[]) {
-  return `<div class="horsdemo">${info('Cette demande ne fait pas partie de la démo. En production, l’IA y répondrait.')}${puces('Essayez :', textes)}</div>`;
+  return `<div class="horsdemo">${info('Cette demande ne fait pas partie de la démo. En production, l’IA y répondrait.')}${puces('Essayez :', textes.slice(0, 3))}</div>`;
+}
+
+// Toutes les phrases préparées, cliquables, près du champ de saisie
+export function phrasesDemoHTML() {
+  const textes = demandesDeDepart();
+  return textes.length
+    ? pli(
+        'phrases',
+        `Phrases de la démo (${textes.length})`,
+        `<ul class="phrases suggestions">${textes.map((t) => `<li><button type="button" data-act="suggestion" data-texte="${esc(t)}">${esc(t)}</button></li>`).join('')}</ul>`,
+      )
+    : '';
 }
 
 export function bandeauTexte() {

@@ -1,5 +1,6 @@
 {
   "demandes": [
+    "Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant",
     "Je tiens un café et je veux une odeur chaleureuse et gourmande",
     "Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.",
     "Je tiens une pharmacie et je veux une odeur propre et très discrète",
@@ -8,12 +9,15 @@
     "Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges",
     "Je veux une ambiance gourmande et intense"
   ],
-  "ajustements": {
+  "modifications": {
+    "Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant": [
+      "Je voudrais quelque chose de plus boisé"
+    ],
     "Je tiens un café et je veux une odeur chaleureuse et gourmande": [
-      "plus intense"
+      "Je voudrais quelque chose de plus intense"
     ],
     "Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.": [
-      "plus frais"
+      "Je voudrais quelque chose de plus frais"
     ]
   },
   "suites": [

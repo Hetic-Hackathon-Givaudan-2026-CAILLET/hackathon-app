@@ -1,11 +1,20 @@
 import { catalog } from './catalog';
 import { resetReco } from './givaudan';
-import type { Demo, Derived, Order, Shop, User } from './types';
+import { oublierRecherche } from './memoire';
+import type {
+  Demo,
+  Derived,
+  Diffusion,
+  Order,
+  SampleKit,
+  Shop,
+  User,
+  Version,
+} from './types';
 
 export const state = {
   desc: '',
-  extra: '',
-  // Demande complète relue par le modèle (demande puis ajustements, ADR 0010)
+  // Demande complète relue par le modèle (ADR 0010)
   demande: '',
   // Dernière réponse de l'assistant, et réponse en cours de rédaction
   reply: null as string | null,
@@ -14,6 +23,12 @@ export const state = {
   replyOrigine: '',
   horsDemo: false,
   demo: null as Demo | null,
+  // La phrase se modifie sous les cartes : texte en cours de frappe, ou null
+  brouillon: null as string | null,
+  // Première version de la demande et version actuelle, à comparer
+  origine: null as Version | null,
+  actuelle: null as Version | null,
+  vueOrigine: false,
   axes: [] as number[],
   sliders: [] as number[],
   derived: null as Derived | null,
@@ -25,23 +40,39 @@ export const state = {
   prev: null as string | null,
   shop: {} as Shop,
   orders: [] as Order[],
+  kits: [] as SampleKit[],
+  diffusion: null as Diffusion | null,
+  // Numéro du kit qu'on vient de demander
+  kitConfirme: null as string | null,
+  // Réponses qui servent à estimer les quantités. Texte vide : pas de réponse
+  estimation: {
+    surface: '',
+    mois: 3,
+    equipe: '' as '' | 'oui' | 'non',
+    nombre: '1',
+  },
 };
 
-// Nouvelle conversation : on repart du profil par défaut
+// Nouvelle recherche : on repart du profil par défaut
 export function resetSearch() {
   state.desc = '';
-  state.extra = '';
   state.demande = '';
   state.reply = null;
   state.replyLoading = false;
   state.replyOrigine = '';
   state.horsDemo = false;
+  state.brouillon = null;
+  state.origine = null;
+  state.actuelle = null;
+  state.vueOrigine = false;
   state.derived = null;
   state.axes = catalog.defaultProfile.axes.slice();
   state.sliders = catalog.defaultProfile.vals.slice();
   state.confirm = null;
+  state.kitConfirme = null;
   resetReco();
+  oublierRecherche();
 }
 
-// Texte lu par le modèle Givaudan : la demande en cours (ajustements compris)
+// Texte lu par le modèle Givaudan : la demande en cours
 export const recoDescription = () => state.demande || state.desc;

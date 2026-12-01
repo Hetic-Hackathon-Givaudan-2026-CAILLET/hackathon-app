@@ -12,6 +12,9 @@ gratuit : environ une minute de réveil après une période sans visite).
   calcul, sans IA.
 - Compte, connexion, paiement, commandes et livraison sont fictifs. Ne saisissez
   aucune donnée personnelle réelle.
+- L'envoi et la réception des échantillons sont simulés. L'estimation des
+  quantités et des coûts repose sur des **valeurs de diffusion inventées**
+  ([ADR 0011](docs/adr/0011-echantillons-et-estimation.md)).
 - Les photos sont des illustrations, pas des photos des produits.
 
 Le déploiement est décrit dans l'[ADR 0008](docs/adr/0008-deploiement.md), le
@@ -417,6 +420,10 @@ Vérifiez que le check **CI / qualite** est terminé avec succès et demandez le
 revues prévues par l'équipe. Ne fusionnez pas si un check requis est rouge.
 
 ## 8. Base de données : accès et dépannage
+
+Les scripts de `db/init/` ne sont joués que sur une base vide. Exception :
+`007-retours-demo.sql`, qui ne fait qu'ajouter, est aussi rejoué par l'API à
+chaque démarrage (ADR 0011) : une base existante n'a rien à faire.
 
 État des services :
 

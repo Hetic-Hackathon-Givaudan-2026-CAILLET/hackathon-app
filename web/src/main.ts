@@ -2,8 +2,12 @@ import './styles.css';
 import { api, ApiError } from './api';
 import { bindEvents, toUser } from './actions';
 import { setCatalog } from './catalog';
+import { setReco } from './givaudan';
+import { chargementHTML } from './loader';
+import { garderRecherche, relireRecherche } from './memoire';
+import { applyDerived, derive } from './recommend';
 import { render } from './render';
-import { resetSearch, state } from './state';
+import { recoDescription, resetSearch, state } from './state';
 import { $, esc } from './util';
 
 // Tout ce qu'il faut pour afficher la première vue : le catalogue et les
@@ -23,13 +27,30 @@ async function load() {
   state.user = toUser(user);
   state.shop = shop;
   state.orders = orders;
+  // Échantillons et estimation : le reste du site marche sans eux
+  [state.kits, state.diffusion] = await Promise.all([
+    api.samples().catch(() => []),
+    api.diffusion().catch(() => null),
+  ]);
+  const recherche = relireRecherche();
   resetSearch();
+  // La dernière recherche reprend où elle s'était arrêtée, cartes révélées
+  if (recherche) {
+    state.desc = recherche.desc;
+    state.demande = recherche.demande;
+    state.origine = recherche.origine;
+    state.actuelle = recherche.actuelle;
+    applyDerived(derive(recherche.desc));
+    setReco(recherche.actuelle.data, recoDescription(), true);
+    garderRecherche(recherche);
+  }
 }
 
 async function start() {
   // L'hébergement gratuit s'endort : le premier chargement peut être long
-  $('#view').textContent =
-    'Chargement… Le serveur peut mettre environ une minute à se réveiller.';
+  $('#view').innerHTML = chargementHTML(
+    'Chargement… Le serveur peut mettre environ une minute à se réveiller.',
+  );
   try {
     await load();
   } catch (e) {

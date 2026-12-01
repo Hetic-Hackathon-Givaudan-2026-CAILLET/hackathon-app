@@ -5,12 +5,15 @@ import { PORT } from './config.js';
 import { customer } from './customer.js';
 import { db } from './db.js';
 import { errorHandler } from './http.js';
+import { migrer } from './migrations.js';
 import { assistant } from './routes/assistant.js';
 import { catalog } from './routes/catalog.js';
 import { demo } from './routes/demo.js';
+import { diffusion } from './routes/diffusion.js';
 import { me } from './routes/me.js';
 import { orders } from './routes/orders.js';
 import { recommandation } from './routes/recommandation.js';
+import { samples } from './routes/samples.js';
 import { shop } from './routes/shop.js';
 
 const app = express();
@@ -58,8 +61,8 @@ app.post('/api/questions', async (req, res) => {
 });
 
 // Catalogue : public. Le reste est rattaché au visiteur (en-tête X-Customer-Id)
-app.use('/api', catalog, demo, assistant, recommandation);
-app.use('/api', customer, me, shop, orders);
+app.use('/api', catalog, demo, diffusion, assistant, recommandation);
+app.use('/api', customer, me, shop, orders, samples);
 
 // Même appel pour Ollama, Mistral, OpenAI… : seule la configuration change
 const ask = (question: string) =>
@@ -67,6 +70,8 @@ const ask = (question: string) =>
 
 // Doit rester après les routes
 app.use(errorHandler);
+
+await migrer();
 
 // Sans adresse, Node écoute sur toutes les interfaces : joignable hors du conteneur
 app.listen(PORT, () => console.log(`API sur http://localhost:${PORT}`));

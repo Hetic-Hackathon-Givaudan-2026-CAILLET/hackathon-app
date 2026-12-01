@@ -3,11 +3,15 @@ import type {
   AssistantResult,
   CatalogDTO,
   Demo,
+  Diffusion,
   Intention,
+  KitDemande,
+  KitStatus,
   Order,
   OrderItem,
   RecoResult,
   RecoScores,
+  SampleKit,
   Shop,
   User,
 } from './types';
@@ -87,6 +91,17 @@ export const api = {
   // Mêmes résultats à partir des 5 curseurs, sans modèle de langage
   recommandationCurseurs: (scores: RecoScores) =>
     request<RecoResult>('/api/recommandation/curseurs', 'POST', scores),
+  // Kit d'échantillons et valeurs simulées de diffusion (ADR 0011)
+  diffusion: () => request<Diffusion>('/api/diffusion'),
+  samples: () => request<SampleKit[]>('/api/samples'),
+  createSample: (kit: KitDemande) =>
+    request<SampleKit>('/api/samples', 'POST', kit),
+  setSampleStatus: (id: string, status: KitStatus) =>
+    request<SampleKit>(
+      `/api/samples/${encodeURIComponent(id)}/status`,
+      'PATCH',
+      { status },
+    ),
   orders: () => request<Order[]>('/api/orders'),
   createOrder: (items: OrderItem[]) =>
     request<Order>('/api/orders', 'POST', { items }),

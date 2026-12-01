@@ -81,7 +81,8 @@ export type Origine = {
 // GET /api/demo : mode de l'IA et parcours de démonstration préparés
 export type Demo = Origine & {
   demandes: string[];
-  ajustements: Record<string, string[]>;
+  // Mots à ajouter à une demande préparée pour la modifier
+  modifications: Record<string, string[]>;
   suites: string[];
   questions: string[];
 };
@@ -168,3 +169,34 @@ export type RecoResult = {
   modele: { version: string; poids_axes: RecoScores };
   note_prix: string;
 };
+
+// Kit d'échantillons à sentir (ADR 0011)
+export type KitStatus = 'requested' | 'shipped' | 'received';
+export type SampleKit = {
+  // Numéro affiché, par exemple ECH-100
+  id: string;
+  status: KitStatus;
+  boutique: string;
+  adresse: string;
+  email: string;
+  createdAt: string;
+  receivedAt: string | null;
+  items: string[];
+};
+export type KitDemande = Pick<
+  SampleKit,
+  'boutique' | 'adresse' | 'email' | 'items'
+>;
+
+// Valeurs SIMULÉES de diffusion (GET /api/diffusion)
+export type Diffusion = {
+  surfaceParDiffuseur: number;
+  mlParJourMin: number;
+  mlParJourMax: number;
+  joursParMois: number;
+  prixLitre: number;
+  simule: true;
+};
+
+// Une sélection affichée : la phrase et les formules calculées pour elle
+export type Version = { desc: string; data: RecoResult };
