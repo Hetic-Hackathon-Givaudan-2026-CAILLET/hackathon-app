@@ -2,6 +2,7 @@ import type {
   AssistantReponse,
   AssistantResult,
   CatalogDTO,
+  Demo,
   Intention,
   Order,
   OrderItem,
@@ -62,6 +63,7 @@ async function request<T>(path: string, method = 'GET', body?: unknown) {
 
 export const api = {
   catalog: () => request<CatalogDTO>('/api/catalog'),
+  demo: () => request<Demo>('/api/demo'),
   me: () => request<User>('/api/me'),
   saveMe: (user: Partial<User>) => request<User>('/api/me', 'PUT', user),
   shop: () => request<Shop>('/api/shop'),

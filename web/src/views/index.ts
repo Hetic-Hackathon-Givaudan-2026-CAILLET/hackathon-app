@@ -1,4 +1,5 @@
 import { accueil } from './accueil';
+import { apropos } from './apropos';
 import { boutique } from './boutique';
 import { compte } from './compte';
 import { paiement } from './paiement';
@@ -8,6 +9,7 @@ import { suivi } from './suivi';
 
 export const VIEWS: Record<string, () => string> = {
   accueil,
+  apropos,
   selection,
   panier,
   compte,

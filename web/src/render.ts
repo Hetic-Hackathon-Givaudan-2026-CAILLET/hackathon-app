@@ -1,4 +1,5 @@
 import { ensureReco } from './givaudan';
+import { bandeauTexte } from './origine';
 import { recoDescription, state } from './state';
 import { $, esc } from './util';
 import { VIEWS } from './views';
@@ -11,8 +12,12 @@ const current = () => {
 
 export function render() {
   const v = current();
-  $('#view').innerHTML = VIEWS[v]();
+  // Avant le gabarit : la zone de réponse dépend de la vue affichée
   document.body.dataset.view = v;
+  $('#view').innerHTML = VIEWS[v]();
+  const bandeau = bandeauTexte();
+  $('#bandeau').textContent = bandeau;
+  $('#bandeau').hidden = !bandeau;
   // Recommandation Givaudan de la demande affichée (chargée en arrière-plan)
   if (v === 'selection') ensureReco(recoDescription());
   document.querySelectorAll<HTMLElement>('.navbtn').forEach((b) => {

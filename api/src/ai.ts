@@ -1,4 +1,4 @@
-import { enregistrer, lireCache } from './cache.js';
+import { enregistrer, infoCache, lireCache } from './cache.js';
 import {
   AI_API_KEY,
   AI_BASE_URL,
@@ -14,6 +14,32 @@ export type ChatMessage = {
 
 // D'où viennent les réponses : un modèle appelé en direct, ou le cache
 export const AI_SOURCE = AI_BASE_URL ? 'direct' : 'cache';
+
+// Origine affichée avec chaque réponse du modèle : le front ne la devine pas
+export const origine = () => ({
+  source: AI_SOURCE,
+  modele: AI_MODEL,
+  date: AI_BASE_URL ? undefined : infoCache().date,
+});
+
+// Même chose pour une recommandation, où `modele` désigne déjà le modèle de
+// classement de l'équipe Data
+export const origineLecture = () => {
+  const { modele, ...reste } = origine();
+  return { ...reste, modele_langage: modele };
+};
+
+// Demande absente du cache : un cas prévu, pas une erreur du serveur
+export class HorsCache extends HttpError {
+  constructor() {
+    super(502, 'Aucune réponse préparée pour cette demande');
+  }
+}
+
+export function journaliser(contexte: string, err: unknown) {
+  if (err instanceof HorsCache) console.info(`${contexte} : hors cache`);
+  else console.warn(`${contexte} :`, err);
+}
 
 // Schéma JSON imposé à la réponse (structured outputs) : le modèle ne peut
 // renvoyer que les champs et les valeurs prévus
@@ -52,10 +78,8 @@ export async function complete(
       ? { type: 'json_object' }
       : undefined;
   if (!AI_BASE_URL) {
-    const connue = lireCache(messages);
-    if (connue === undefined) {
-      throw new HttpError(502, 'Aucune réponse préparée pour cette demande');
-    }
+    const connue = lireCache(messages, model);
+    if (connue === undefined) throw new HorsCache();
     return connue;
   }
   let response: Response;

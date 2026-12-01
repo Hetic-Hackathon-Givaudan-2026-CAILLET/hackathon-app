@@ -1,6 +1,7 @@
 import { api, ApiError } from './api';
 import { catalog } from './catalog';
 import { updateReply } from './components';
+import { libelleOrigine } from './origine';
 import { state } from './state';
 import {
   RECO_AXES,
@@ -190,6 +191,8 @@ export function moveRecoSlider(axe: RecoAxe, value: number) {
       // La réponse de l'assistant parlait de l'ancienne sélection
       if (state.reply || state.replyLoading) {
         state.reply = MESSAGE_CURSEURS;
+        state.replyOrigine = '';
+        state.horsDemo = false;
         state.replyLoading = false;
         updateReply();
       }
@@ -270,13 +273,11 @@ function recoInnerHTML() {
   }
   const lecture =
     reco.methode === 'llm'
-      ? reco.data.source === 'cache'
-        ? 'Curseurs réglés à partir d’une réponse du modèle de langage préparée à l’avance (cache).'
-        : 'Curseurs réglés à partir de votre demande par le modèle de langage (direct).'
+      ? `Curseurs réglés à partir de votre demande. ${libelleOrigine({ ...reco.data, modele: reco.data.modele_langage })}.`
       : reco.methode === 'mots-clés'
-        ? 'Pas de réponse du modèle de langage pour cette demande : curseurs réglés par mots-clés.'
+        ? 'Cette demande ne fait pas partie de la démo : curseurs réglés par mots-clés, sans IA.'
         : 'Curseurs réglés à la main.';
-  return `${head}<p class="hint">${lecture} Déplacez-les : les formules Givaudan sont recalculées aussitôt.</p>
+  return `${head}<p class="hint">${esc(lecture)} Déplacez-les : les formules Givaudan sont recalculées aussitôt.</p>
     <div class="reco-sliders">${slidersHTML(reco.scores)}</div>
     <div id="reco-results" aria-live="polite">${resultsHTML(reco.data)}</div>`;
 }

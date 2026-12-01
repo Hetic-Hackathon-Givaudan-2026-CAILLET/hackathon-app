@@ -1,6 +1,6 @@
 import { catalog } from './catalog';
 import { resetReco } from './givaudan';
-import type { Derived, Order, Shop, User } from './types';
+import type { Demo, Derived, Order, Shop, User } from './types';
 
 export const state = {
   desc: '',
@@ -10,6 +10,10 @@ export const state = {
   // Dernière réponse de l'assistant, et réponse en cours de rédaction
   reply: null as string | null,
   replyLoading: false,
+  // Origine affichée sous la réponse, et demande absente de la démonstration
+  replyOrigine: '',
+  horsDemo: false,
+  demo: null as Demo | null,
   axes: [] as number[],
   sliders: [] as number[],
   derived: null as Derived | null,
@@ -30,6 +34,8 @@ export function resetSearch() {
   state.demande = '';
   state.reply = null;
   state.replyLoading = false;
+  state.replyOrigine = '';
+  state.horsDemo = false;
   state.derived = null;
   state.axes = catalog.defaultProfile.axes.slice();
   state.sliders = catalog.defaultProfile.vals.slice();

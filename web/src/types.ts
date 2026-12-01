@@ -70,6 +70,22 @@ export type User = {
   tel: string | null;
 };
 
+// Origine d'une réponse du modèle, donnée par l'API (ADR 0009). `date` : jour
+// de génération des réponses pré-calculées
+export type Origine = {
+  source?: 'cache' | 'direct';
+  modele?: string;
+  date?: string;
+};
+
+// GET /api/demo : mode de l'IA et parcours de démonstration préparés
+export type Demo = Origine & {
+  demandes: string[];
+  ajustements: Record<string, string[]>;
+  suites: string[];
+  questions: string[];
+};
+
 // Assistant Givaudan (ADR 0010) : ce que le modèle a compris du message
 export type Intention = 'demande' | 'ajustement' | 'question' | 'autre';
 
@@ -78,6 +94,7 @@ export type Intention = 'demande' | 'ajustement' | 'question' | 'autre';
 export type AssistantResult = {
   intention: Intention;
   comprehension: 'llm' | 'règles';
+  horsCache: boolean;
   // Demande complète relue par le modèle, à renvoyer au message suivant
   demande: string | null;
   recommandation: RecoResult | null;
@@ -85,10 +102,10 @@ export type AssistantResult = {
 };
 
 // Réponse de POST /api/assistant/reponse : la réponse rédigée
-export type AssistantReponse = {
+export type AssistantReponse = Origine & {
   reponse: string;
   methode: 'modèle' | 'calcul' | 'secours';
-  source?: 'cache' | 'direct';
+  horsCache: boolean;
 };
 
 // Réponses du formulaire « Paramétrer votre boutique » : seules les clés
@@ -144,6 +161,8 @@ export type RecoResult = {
   scores_utilises: RecoScores;
   methode_lecture?: 'llm' | 'mots-clés';
   source?: 'cache' | 'direct';
+  modele_langage?: string;
+  date?: string;
   formules: RecoFormule[];
   ingredients: RecoIngredient[];
   modele: { version: string; poids_axes: RecoScores };

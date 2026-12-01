@@ -1460,3 +1460,25 @@ body[data-view='accueil'] .main {
     transition: none;
   }
 }
+
+/* Transparence sur l'IA (ADR 0009) : visible, neutre, jamais une erreur */
+.origine {
+  font-size: 13px;
+  color: var(--text2);
+  margin: 6px 0;
+}
+.horsdemo {
+  background: var(--subtle);
+  border-radius: 4px;
+  padding: 8px 14px 12px;
+  margin: 8px 0;
+}
+.suggestions {
+  margin: 12px 0;
+}
+.suggestions .chip {
+  text-align: left;
+}
+.formcard h2 + .muted {
+  margin-bottom: 20px;
+}

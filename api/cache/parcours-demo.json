@@ -1,0 +1,30 @@
+{
+  "demandes": [
+    "Je tiens un café et je veux une odeur chaleureuse et gourmande",
+    "Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.",
+    "Je tiens une pharmacie et je veux une odeur propre et très discrète",
+    "Je gère un hôtel et je veux une odeur propre et fraîche dans le hall",
+    "Je tiens une boutique de thés et je veux une ambiance fraîche et délicate",
+    "Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges",
+    "Je veux une ambiance gourmande et intense"
+  ],
+  "ajustements": {
+    "Je tiens un café et je veux une odeur chaleureuse et gourmande": [
+      "plus intense"
+    ],
+    "Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.": [
+      "plus frais"
+    ]
+  },
+  "suites": [
+    "Pourquoi la première ?",
+    "Laquelle est la plus fraîche ?",
+    "Quel ingrédient est le moins cher ?",
+    "Combien coûte la première ?"
+  ],
+  "questions": [
+    "Qu'est-ce qu'une odeur hespéridée ?",
+    "C'est quoi un parfum d'ambiance ?"
+  ],
+  "salutations": ["Bonjour"]
+}

@@ -1,4 +1,11 @@
 import { catalog } from './catalog';
+import {
+  demandesDeDepart,
+  exemplesProposes,
+  horsDemoHTML,
+  info,
+  suitesDisponibles,
+} from './origine';
 import { state } from './state';
 import type { Product } from './types';
 import { esc } from './util';
@@ -22,9 +29,11 @@ export function stepsHeader(active: string) {
 }
 
 export function examplesHTML() {
-  return `<div class="exs"><p>Essayer avec un exemple</p><div class="exgrid">${catalog.examples
+  return `<div class="exs"><p>Essayer avec un exemple</p><div class="exgrid">${exemplesProposes(
+    catalog.examples,
+  )
     .map(
-      (x, i) =>
+      ([x, i]) =>
         `<button class="ex" data-act="ex" data-i="${i}"><b>${x.title}</b><span class="s">${esc(x.text)}</span></button>`,
     )
     .join('')}</div></div>`;
@@ -34,9 +43,14 @@ function replyInner() {
   if (state.replyLoading) {
     return `<p class="reply pending"><span class="sr">Assistant : </span>L’assistant rédige sa réponse…</p>`;
   }
-  return state.reply
-    ? `<p class="reply"><span class="sr">Assistant : </span>${esc(state.reply)}</p>`
+  const reponse = state.reply
+    ? `<p class="reply"><span class="sr">Assistant : </span>${esc(state.reply)}</p>${state.replyOrigine ? info(state.replyOrigine) : ''}`
     : '';
+  if (!state.horsDemo) return reponse;
+  const selection = document.body.dataset.view === 'selection';
+  return (
+    reponse + horsDemoHTML(selection ? suitesDisponibles() : demandesDeDepart())
+  );
 }
 
 // Dernière réponse de l'assistant, annoncée aux lecteurs d'écran. Le conteneur

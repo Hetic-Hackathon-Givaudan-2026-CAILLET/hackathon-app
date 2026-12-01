@@ -5,7 +5,12 @@
 //   2. distance euclidienne pondérée entre ces 5 notes et chaque formule ou
 //      ingrédient, avec les poids appris (table reco_modele).
 // Le LLM ne choisit jamais la fragrance : il ne fait que noter la demande.
-import { complete, type ChatMessage, type JsonSchema } from './ai.js';
+import {
+  complete,
+  journaliser,
+  type ChatMessage,
+  type JsonSchema,
+} from './ai.js';
 import { AI_MODEL } from './config.js';
 import { db } from './db.js';
 import { HttpError } from './http.js';
@@ -263,7 +268,7 @@ export async function lire(
   try {
     return { scores: await lireLlm(texte, variante), methode: 'llm' };
   } catch (err) {
-    console.warn('Lecture LLM impossible, secours par mots-clés :', err);
+    journaliser('Lecture par le modèle impossible, secours par mots-clés', err);
     return { scores: lireMotsCles(texte), methode: 'mots-clés' };
   }
 }

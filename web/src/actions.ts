@@ -11,6 +11,7 @@ import {
   setReco,
   versionSelection,
 } from './givaudan';
+import { libelleOrigine } from './origine';
 import { go, render, setErr, toast } from './render';
 import { SHOP } from './shopForm';
 import { recoDescription, resetSearch, state } from './state';
@@ -75,6 +76,8 @@ async function envoyer(message: string, suite: boolean) {
     if (!suite) state.desc = message;
     state.extra = '';
     state.reply = res.reponse;
+    state.replyOrigine = res.horsCache ? '' : 'Réponse écrite par le site';
+    state.horsDemo = res.horsCache;
     state.replyLoading = false;
     render();
     return;
@@ -92,6 +95,8 @@ async function envoyer(message: string, suite: boolean) {
   }
   state.extra = '';
   state.reply = null;
+  state.replyOrigine = '';
+  state.horsDemo = res.horsCache;
   state.replyLoading = true;
   const version = versionSelection();
   if (res.recommandation) go('selection');
@@ -108,10 +113,13 @@ async function envoyer(message: string, suite: boolean) {
     if (t !== echange) return;
     // Curseurs déplacés pendant la rédaction : la réponse serait périmée
     state.reply = versionSelection() === version ? r.reponse : MESSAGE_CURSEURS;
-    if (r.source === 'cache') toast('Réponse de l’IA préparée (cache).');
-    else if (r.methode === 'secours') {
-      toast('Pas de réponse de l’IA : réponse écrite automatiquement.');
-    }
+    state.horsDemo = res.horsCache || r.horsCache;
+    state.replyOrigine =
+      r.methode === 'modèle'
+        ? libelleOrigine(r)
+        : r.methode === 'calcul'
+          ? 'Réponse calculée par le site à partir des données, sans IA'
+          : 'Réponse écrite par le site, sans IA';
   } catch (e) {
     if (t !== echange) return;
     console.warn('Réponse de l’assistant indisponible :', e);
@@ -124,7 +132,9 @@ async function envoyer(message: string, suite: boolean) {
 
 async function find() {
   const field = document.getElementById('desc') as HTMLTextAreaElement | null;
-  await envoyer(field?.value.trim() || exampleText(), false);
+  // Champ vide : la première demande préparée
+  const defaut = state.demo?.demandes[0] ?? exampleText();
+  await envoyer(field?.value.trim() || defaut, false);
 }
 
 type Action = (t: HTMLElement) => void | Promise<void>;
@@ -138,6 +148,9 @@ const actions: Record<string, Action> = {
     go('accueil');
   },
   find,
+  // Phrase préparée : elle complète la sélection affichée, sinon elle la démarre
+  suggestion: (t) =>
+    envoyer(t.dataset.texte!, document.body.dataset.view === 'selection'),
   ex: (t) => envoyer(catalog.examples[+t.dataset.i!].text, false),
   // Ajustement de la demande ou question sur la sélection affichée
   refine: async () => {

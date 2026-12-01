@@ -24,5 +24,5 @@ function field(f: Field) {
 export function boutique() {
   const col = (cards: [string, Field[]][]) =>
     `<div class="col">${cards.map(([title, fields]) => `<section class="card cat"><h3>${title}</h3>${fields.map(field).join('')}</section>`).join('')}</div>`;
-  return `<div class="pagehead"><div><h1>Paramétrer votre boutique</h1><p class="hint">Ces informations nous aident à adapter les propositions à votre boutique. Elles sont enregistrées et rattachées à cet appareil.</p></div><button class="btn" data-act="saveshop">Enregistrer</button></div><div class="cats">${SHOP.map(col).join('')}</div>`;
+  return `<div class="pagehead"><div><h1>Paramétrer votre boutique</h1><p class="hint">Ces informations nous aident à adapter les propositions à votre boutique. Elles sont enregistrées et rattachées à cet appareil. Démonstration : saisissez uniquement des données fictives.</p></div><button class="btn" data-act="saveshop">Enregistrer</button></div><div class="cats">${SHOP.map(col).join('')}</div>`;
 }

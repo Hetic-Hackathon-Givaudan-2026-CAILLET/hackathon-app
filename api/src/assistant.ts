@@ -6,7 +6,12 @@
 //   3. rédiger la réponse à partir de la fiche préparée par le calcul.
 // Le calcul (reco.ts) choisit les formules ; le modèle ne fait que lire et
 // rédiger. Chaque étape a un secours sans modèle : l'assistant répond toujours.
-import { complete, type ChatMessage, type JsonSchema } from './ai.js';
+import {
+  complete,
+  journaliser,
+  type ChatMessage,
+  type JsonSchema,
+} from './ai.js';
 import {
   AXES,
   lireMotsCles,
@@ -174,7 +179,10 @@ export async function comprendre(
     }
     return { intention, methode: 'llm' };
   } catch (err) {
-    console.warn('Compréhension LLM impossible, secours par règles :', err);
+    journaliser(
+      'Compréhension par le modèle impossible, secours par règles',
+      err,
+    );
     return {
       intention: comprendreRegles(message, avecSelection),
       methode: 'règles',
@@ -861,7 +869,7 @@ export async function rediger({
     console.warn(`Réponse du modèle écartée (${probleme})`);
   } catch (err) {
     probleme = 'modèle indisponible';
-    console.warn('Rédaction impossible, réponse de secours :', err);
+    journaliser('Rédaction par le modèle impossible, réponse de secours', err);
   }
   return {
     reponse: reponseSecours(intention, reco, false, message),

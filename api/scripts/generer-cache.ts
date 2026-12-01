@@ -8,20 +8,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const API = process.env.API_URL ?? 'http://localhost:3000';
 
 const fichier = (nom: string) => new URL(`../cache/${nom}`, import.meta.url);
-const {
-  demandes,
-  ajustements,
-  ajustables,
-  salutations,
-  questions,
-  questionsGenerales,
-} = JSON.parse(readFileSync(fichier('demandes-demo.json'), 'utf8')) as Record<
-  string,
-  string[]
->;
-
-const catalogue = (await (await fetch(`${API}/api/catalog`)).json()) as {
-  examples: { text: string }[];
+// La même liste que celle que le site propose (GET /api/demo)
+const { demandes, ajustements, suites, questions, salutations } = JSON.parse(
+  readFileSync(fichier('parcours-demo.json'), 'utf8'),
+) as {
+  demandes: string[];
+  ajustements: Record<string, string[]>;
+  suites: string[];
+  questions: string[];
+  salutations: string[];
 };
 
 type Selection = { demande: string; scores: Record<string, number> };
@@ -83,21 +78,22 @@ async function echange(
     : selection;
 }
 
-const exemples = catalogue.examples.map((e) => e.text);
 const selections = new Map<string, Selection>();
-for (const demande of new Set([...exemples, ...ajustables, ...demandes])) {
+for (const demande of demandes) {
   const selection = await echange(demande);
   if (selection) selections.set(demande, selection);
 }
-for (const message of [...salutations, ...questionsGenerales]) {
+for (const message of [...salutations, ...questions]) {
   await echange(message);
 }
-// Suite d'une sélection : un ajustement ou une question, chacun à partir de la
-// sélection de départ
-for (const base of ajustables) {
-  for (const message of [...ajustements, ...questions]) {
-    await echange(message, selections.get(base));
-  }
+// Un ajustement, à partir de la sélection de départ
+for (const [base, ajouts] of Object.entries(ajustements)) {
+  for (const ajout of ajouts) await echange(ajout, selections.get(base));
+}
+// Questions sur une sélection : répondues par le calcul, une seule sélection
+// suffit pour enregistrer la compréhension du message
+for (const message of suites) {
+  await echange(message, selections.get(demandes[0]));
 }
 
 writeFileSync(

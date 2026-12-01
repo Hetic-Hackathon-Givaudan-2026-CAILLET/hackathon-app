@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { AI_SOURCE } from '../ai.js';
+import { AI_SOURCE, origine, origineLecture } from '../ai.js';
 import {
   comprendre,
   rediger,
@@ -68,7 +68,12 @@ assistant.post('/assistant', async (req, res) => {
   const precedente = optText(body, 'demande', DEMANDE_MAX + 1000);
   const avecSelection = scores !== null;
   const { intention, methode } = await comprendre(texte, avecSelection);
-  const base = { intention, comprehension: methode };
+  const base = {
+    intention,
+    comprehension: methode,
+    // Message que le cache ne connaît pas : le front le dit (ADR 0009)
+    horsCache: AI_SOURCE === 'cache' && methode === 'règles',
+  };
 
   if (intention === 'autre') {
     res.json({
@@ -101,12 +106,15 @@ assistant.post('/assistant', async (req, res) => {
   const reco = await recommander(lecture.scores, modele);
   res.json({
     ...base,
+    horsCache:
+      base.horsCache ||
+      (AI_SOURCE === 'cache' && lecture.methode === 'mots-clés'),
     demande,
     recommandation: {
       ...reco,
       methode_lecture: lecture.methode,
       // Absente quand aucun modèle n'a lu la demande (mots-clés)
-      source: lecture.methode === 'llm' ? AI_SOURCE : undefined,
+      ...(lecture.methode === 'llm' && origineLecture()),
     },
     reponse: null,
   });
@@ -131,7 +139,7 @@ assistant.post('/assistant/reponse', async (req, res) => {
   }
   // Même calcul que la sélection affichée : la réponse parle des mêmes formules
   const reco = scores ? await recommander(scores, await modeleActif()) : null;
-  const { reponse, methode } = await rediger({
+  const { reponse, methode, probleme } = await rediger({
     message: texte,
     intention,
     demande: optText(body, 'demande', DEMANDE_MAX + 1000),
@@ -143,6 +151,7 @@ assistant.post('/assistant/reponse', async (req, res) => {
   res.json({
     reponse,
     methode,
-    source: methode === 'modèle' ? AI_SOURCE : undefined,
+    ...(methode === 'modèle' && origine()),
+    horsCache: AI_SOURCE === 'cache' && probleme === 'modèle indisponible',
   });
 });
