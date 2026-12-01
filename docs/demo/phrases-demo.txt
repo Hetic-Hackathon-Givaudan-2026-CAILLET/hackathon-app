@@ -1,0 +1,102 @@
+PHRASES DE LA DÉMO
+Vérifiées le 1er décembre 2026. Copier-coller les phrases telles quelles.
+Majuscules, accents et ponctuation ne comptent pas pour retrouver une réponse,
+mais les mots comptent.
+
+Quelle version est en ligne ? Si le menu de gauche contient « À propos », c'est
+la NOUVELLE (partie A). Sinon, c'est l'ACTUELLE (partie B).
+
+
+=====================================================================
+A. NOUVELLE VERSION (après fusion et déploiement)
+   Vérifiée sur le PC, en mode cache. À rejouer sur le lien public.
+=====================================================================
+
+16 messages préparés. Ils sont aussi proposés en boutons sur le site.
+Cliquer sur « Nouvelle conversation » avant chaque scénario. La première phrase
+se tape sur l'accueil, les suivantes dans le champ du bas.
+Un seul ajustement (« plus ... ») par scénario, et seulement sur le café et la
+bijouterie.
+
+--- Scénario 1 : café (conseillé pour la démo) ---
+1. Je tiens un café et je veux une odeur chaleureuse et gourmande
+   -> Blueberry muffin 83 %
+2. Pourquoi la première ?
+3. plus intense
+   -> Blueberry muffin 91 %
+4. Quel ingrédient est le moins cher ?
+   -> Isobutavan, 417 €/kg
+5. Combien coûte la première ?
+   -> le site dit qu'il n'a pas le prix des formules (voulu)
+
+--- Scénario 2 : bijouterie (conseillé pour la démo) ---
+1. Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.
+   -> Shower gel GM1006 88 %
+2. plus frais
+   -> Shampoo HR1009 81 %
+3. Laquelle est la plus fraîche ?
+
+--- Autres demandes préparées (en réserve) ---
+Je tiens une pharmacie et je veux une odeur propre et très discrète
+   -> Key Lime cream 92 %
+Je gère un hôtel et je veux une odeur propre et fraîche dans le hall
+   -> Key Lime cream 72 %
+Je tiens une boutique de thés et je veux une ambiance fraîche et délicate
+   -> Key Lime cream 76 %
+Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges
+   -> Blueberry muffin 83 %
+Je veux une ambiance gourmande et intense
+   -> Blueberry muffin 94 %
+
+Les quatre questions (pourquoi, la plus fraîche, ingrédient le moins cher,
+prix) marchent après n'importe quelle sélection.
+
+--- Questions générales (sur l'accueil) ---
+Qu'est-ce qu'une odeur hespéridée ?
+C'est quoi un parfum d'ambiance ?
+Bonjour
+
+--- Montrer une demande hors démo (honnêteté) ---
+Taper n'importe quelle autre phrase, par exemple :
+Une odeur de pluie sur la mousse en forêt
+-> le site indique qu'elle ne fait pas partie de la démo.
+
+À dire au jury :
+- aucun modèle ne tourne en ligne : les réponses de qwen2.5:3b sont
+  pré-calculées ;
+- les réponses « Pourquoi », prix et ingrédients sont calculées par le code,
+  sans IA.
+
+
+=====================================================================
+B. VERSION ACTUELLE
+   Vérifiée sur https://hackathon-app-xqif.onrender.com (réponses du cache)
+=====================================================================
+
+« Nouvelle conversation » avant chaque phrase. Cette version ne répond PAS aux
+questions (pourquoi, prix, ingrédients).
+
+1. Je tiens un café et je veux une odeur chaleureuse et gourmande
+   -> Blueberry muffin 83 %
+   puis, dans le champ du bas : plus intense  -> Blueberry muffin 91 %
+2. Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.
+   -> Shower gel GM1006 94 %
+   puis : plus frais  -> Shampoo HR1009 81 %
+3. Je tiens un concept store et je veux une ambiance boisée et intense
+   -> Masculine MM1006 77 %
+4. Je gère un hôtel et je veux une ambiance chaleureuse et boisée
+   -> Masculine MM1006 69 %
+5. Je veux une ambiance fraîche et légère
+   -> Key Lime cream 87 %
+6. Je tiens une pharmacie et je veux une odeur propre et très discrète
+   -> Key Lime cream 92 %
+7. Je tiens un glacier et je veux une odeur de citron et de fraîcheur
+   -> Key Lime cream 72 %
+
+
+=====================================================================
+AVANT DE PASSER
+=====================================================================
+- Ouvrir le lien 10 minutes avant : le réveil prend environ une minute.
+- Faire la démo sur le lien public, pas sur localhost.
+- Plan B : une vidéo du parcours, enregistrée sur le lien public.

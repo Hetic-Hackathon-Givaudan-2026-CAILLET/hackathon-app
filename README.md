@@ -1,5 +1,24 @@
 # Hackathon app
 
+**Application en ligne : <https://hackathon-app-xqif.onrender.com>** (hébergement
+gratuit : environ une minute de réveil après une période sans visite).
+
+**Ce qui est simulé :**
+
+- Aucun modèle d'IA ne tourne en ligne : les réponses de `qwen2.5:3b` sont
+  pré-calculées ([ADR 0009](docs/adr/0009-cache-ia.md)). Le site indique leur
+  origine et signale une demande hors démonstration.
+- Les questions de fait (prix, ingrédients, comparaisons) sont répondues par
+  calcul, sans IA.
+- Compte, connexion, paiement, commandes et livraison sont fictifs. Ne saisissez
+  aucune donnée personnelle réelle.
+- Les photos sont des illustrations, pas des photos des produits.
+
+Le déploiement est décrit dans l'[ADR 0008](docs/adr/0008-deploiement.md), le
+parcours de démonstration dans
+[docs/demo/phrases-demo.txt](docs/demo/phrases-demo.txt) et le contrat d'API
+dans [openapi.yaml](openapi.yaml).
+
 Application de démonstration composée d'un front web, d'une API Node.js,
 d'une base PostgreSQL et d'un modèle de langage local via Ollama.
 
@@ -461,16 +480,20 @@ dans [docs/adr/](docs/adr/) :
 - [0005 : périmètre exclu](docs/adr/0005-perimetre-exclu.md)
 - [0006 : dev container avec Docker Compose](docs/adr/0006-environnement-dev-container.md)
 - [0007 : recommandation Givaudan dans l'API](docs/adr/0007-recommandation-givaudan.md) (proposée)
+- [0008 : déploiement sur Render et Neon](docs/adr/0008-deploiement.md) (proposée)
+- [0009 : cache des réponses de l'IA](docs/adr/0009-cache-ia.md) (proposée)
+- [0010 : un seul modèle de langage](docs/adr/0010-modele-unique.md) (proposée)
 
 En résumé : Node.js 24 et TypeScript pour l'API et le front, Express, Vite,
-PostgreSQL 17 via Compose, et un seul modèle de langage, Ollama (`qwen2.5:3b`),
-en local, sans frais d'API.
-Sont exclus : authentification, limitation de débit, RAG, déploiement de
-production et tests fonctionnels automatisés.
+PostgreSQL via Compose en développement et un seul modèle de langage
+(`qwen2.5:3b`) avec Ollama en local. En ligne : une image sur Render et une base
+Neon, sans frais.
+Sont exclus : authentification, limitation de débit, RAG et tests fonctionnels
+automatisés.
 
 Le service Python FastAPI/Ollama dans `ai/` est une expérimentation distincte :
 il n'est pas lancé par Compose et n'est pas appelé par l'application web/API
-principale, qui appelle directement l'API locale d'Ollama.
+principale.
 
 ## 10. GitHub : équipes, rôles et protection des branches
 

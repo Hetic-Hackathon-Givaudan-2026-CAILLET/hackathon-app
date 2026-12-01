@@ -1,6 +1,7 @@
 # 0002. Appeler un fournisseur d'IA via une API compatible OpenAI
 
-- Statut : acceptée
+- Statut : acceptée, remplacée en partie par [0009](0009-cache-ia.md) en
+  production et par [0010](0010-modele-unique.md) pour le modèle
 - Date : 2026-11-09
 - Décideurs : équipe projet
 
