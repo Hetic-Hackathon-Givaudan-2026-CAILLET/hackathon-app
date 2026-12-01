@@ -9,13 +9,17 @@ import { $, esc } from './util';
 // Tout ce qu'il faut pour afficher la première vue : le catalogue et les
 // données du visiteur
 async function load() {
-  const [dto, user, shop, orders] = await Promise.all([
+  // `me` d'abord : à la première visite, il crée le visiteur et sa commande
+  // fictive, que `orders` doit déjà trouver
+  const user = await api.me();
+  const [dto, demo, shop, orders] = await Promise.all([
     api.catalog(),
-    api.me(),
+    api.demo(),
     api.shop(),
     api.orders(),
   ]);
   setCatalog(dto);
+  state.demo = demo;
   state.user = toUser(user);
   state.shop = shop;
   state.orders = orders;
@@ -23,7 +27,9 @@ async function load() {
 }
 
 async function start() {
-  $('#view').textContent = 'Chargement…';
+  // L'hébergement gratuit s'endort : le premier chargement peut être long
+  $('#view').textContent =
+    'Chargement… Le serveur peut mettre environ une minute à se réveiller.';
   try {
     await load();
   } catch (e) {

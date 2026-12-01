@@ -1,6 +1,9 @@
 import type {
+  AssistantReponse,
+  AssistantResult,
   CatalogDTO,
-  ChatAnalysis,
+  Demo,
+  Intention,
   Order,
   OrderItem,
   RecoResult,
@@ -60,13 +63,24 @@ async function request<T>(path: string, method = 'GET', body?: unknown) {
 
 export const api = {
   catalog: () => request<CatalogDTO>('/api/catalog'),
+  demo: () => request<Demo>('/api/demo'),
   me: () => request<User>('/api/me'),
   saveMe: (user: Partial<User>) => request<User>('/api/me', 'PUT', user),
   shop: () => request<Shop>('/api/shop'),
   saveShop: (shop: Shop) => request<Shop>('/api/shop', 'PUT', shop),
-  // `hint` : ce que l'analyse par mots-clés a déjà repéré, pour ancrer la réponse
-  chat: (message: string, hint: { type: string | null; ambiance: string[] }) =>
-    request<ChatAnalysis>('/api/chat', 'POST', { message, hint }),
+  // Assistant (ADR 0010), en deux temps : comprendre et calculer la sélection,
+  // puis rédiger la réponse. `demande` et `scores` : la sélection affichée.
+  assistant: (body: {
+    message: string;
+    demande?: string;
+    scores?: RecoScores;
+  }) => request<AssistantResult>('/api/assistant', 'POST', body),
+  assistantReponse: (body: {
+    message: string;
+    intention: Exclude<Intention, 'autre'>;
+    demande?: string;
+    scores?: RecoScores;
+  }) => request<AssistantReponse>('/api/assistant/reponse', 'POST', body),
   // Recommandation Givaudan : lecture de la description par le modèle de langage
   recommandation: (description: string) =>
     request<RecoResult>('/api/recommandation', 'POST', { description }),

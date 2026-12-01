@@ -1,12 +1,19 @@
 import { catalog } from './catalog';
 import { resetReco } from './givaudan';
-import type { Derived, Order, Shop, User } from './types';
+import type { Demo, Derived, Order, Shop, User } from './types';
 
 export const state = {
   desc: '',
   extra: '',
-  // Dernière réponse de l'assistant
+  // Demande complète relue par le modèle (demande puis ajustements, ADR 0010)
+  demande: '',
+  // Dernière réponse de l'assistant, et réponse en cours de rédaction
   reply: null as string | null,
+  replyLoading: false,
+  // Origine affichée sous la réponse, et demande absente de la démonstration
+  replyOrigine: '',
+  horsDemo: false,
+  demo: null as Demo | null,
   axes: [] as number[],
   sliders: [] as number[],
   derived: null as Derived | null,
@@ -24,7 +31,11 @@ export const state = {
 export function resetSearch() {
   state.desc = '';
   state.extra = '';
+  state.demande = '';
   state.reply = null;
+  state.replyLoading = false;
+  state.replyOrigine = '';
+  state.horsDemo = false;
   state.derived = null;
   state.axes = catalog.defaultProfile.axes.slice();
   state.sliders = catalog.defaultProfile.vals.slice();
@@ -32,6 +43,5 @@ export function resetSearch() {
   resetReco();
 }
 
-// Texte envoyé au modèle Givaudan : la demande et son complément éventuel
-export const recoDescription = () =>
-  [state.desc, state.extra].filter(Boolean).join('. ');
+// Texte lu par le modèle Givaudan : la demande en cours (ajustements compris)
+export const recoDescription = () => state.demande || state.desc;

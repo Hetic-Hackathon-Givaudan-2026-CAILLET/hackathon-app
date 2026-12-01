@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { AI_SOURCE } from '../ai.js';
+import { origineLecture } from '../ai.js';
 import { asObject, HttpError, optInt, type Json } from '../http.js';
 import { AXES, lire, modeleActif, recommander, type Scores } from '../reco.js';
 
@@ -35,7 +35,7 @@ recommandation.post('/recommandation', async (req, res) => {
     ...(await recommander(scores, modele, f, i)),
     methode_lecture: methode,
     // Absente quand aucun modèle n'a lu la demande (mots-clés)
-    source: methode === 'llm' ? AI_SOURCE : undefined,
+    ...(methode === 'llm' && origineLecture()),
   });
 });
 

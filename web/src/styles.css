@@ -1117,6 +1117,11 @@ input[type='range']::-moz-range-thumb {
   margin: 8px 0;
 }
 
+/* Réponse en cours de rédaction par le modèle */
+.reply.pending {
+  font-style: italic;
+}
+
 /* Zone de saisie de l'assistant : un seul cadre pour le texte et le bouton,
    le même sur l'accueil (plusieurs lignes) et sur la sélection (une ligne) */
 .prompt {
@@ -1454,4 +1459,26 @@ body[data-view='accueil'] .main {
   .flipcard .face {
     transition: none;
   }
+}
+
+/* Transparence sur l'IA (ADR 0009) : visible, neutre, jamais une erreur */
+.origine {
+  font-size: 13px;
+  color: var(--text2);
+  margin: 6px 0;
+}
+.horsdemo {
+  background: var(--subtle);
+  border-radius: 4px;
+  padding: 8px 14px 12px;
+  margin: 8px 0;
+}
+.suggestions {
+  margin: 12px 0;
+}
+.suggestions .chip {
+  text-align: left;
+}
+.formcard h2 + .muted {
+  margin-bottom: 20px;
 }

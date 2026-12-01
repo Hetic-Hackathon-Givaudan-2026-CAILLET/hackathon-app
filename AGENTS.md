@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Application de démonstration : front web (Vite), API Node.js (Express), base PostgreSQL 17 et modèle de langage local via Ollama (`llama3.2:1b`). Le guide d'installation complet est dans [README.md](README.md).
+Application de démonstration : front web (Vite), API Node.js (Express), base PostgreSQL 17 et un seul modèle de langage local via Ollama (`qwen2.5:3b`, ADR 0010). Le guide d'installation complet est dans [README.md](README.md).
 
 ## Décisions déjà prises (ADR)
 
@@ -9,8 +9,15 @@ Les décisions d'architecture sont dans `docs/adr/`. Les citer (par numéro) qua
 - [ADR 0001](docs/adr/0001-postgresql.md) : PostgreSQL 17 lancé par Compose, schéma et données initiales versionnés dans `db/init/`.
 - [ADR 0002](docs/adr/0002-fournisseur-ia.md) : API de chat compatible OpenAI, avec Ollama en local. URL, modèle et clé éventuelle viennent des variables d'environnement, jamais codés en dur.
 - [ADR 0003](docs/adr/0003-stack-applicative.md) : Node.js 24, TypeScript, Express (API) et Vite (front). ESLint, Prettier et la CI garantissent un style commun.
-- [ADR 0004](docs/adr/0004-budget-et-perimetre.md) : budget à zéro, aucun service payant ni envoi de données à un tiers. Hors périmètre : authentification, limitation de débit, RAG, déploiement de production, tests fonctionnels automatisés, service Python `ai/` dans l'application principale.
+- [ADR 0004](docs/adr/0004-budget-zero.md) : budget à zéro, aucun service payant. Les questions envoyées à l'IA ne quittent pas la machine sans décision explicite.
+- [ADR 0005](docs/adr/0005-perimetre-exclu.md) : hors périmètre, authentification et RAG (titre), limitation de débit, tests fonctionnels automatisés et service Python `ai/` dans l'application principale. Son exclusion du déploiement est remplacée par l'ADR 0008.
+- [ADR 0006](docs/adr/0006-environnement-dev-container.md) : dev container avec Docker Compose.
 - [ADR 0007](docs/adr/0007-recommandation-givaudan.md) (proposée) : recommandation Givaudan portée en TypeScript dans l'API (`api/src/reco.ts`), données exportées de `ai/` vers `db/init/005-006` par `python -m reco.exporter_sql`.
+- [ADR 0008](docs/adr/0008-deploiement.md) (proposée) : une image (`Dockerfile`) sur Render, déployée depuis `main`, base PostgreSQL chez Neon.
+- [ADR 0009](docs/adr/0009-cache-ia.md) (proposée) : en ligne, les réponses du modèle sont rejouées depuis `api/cache/reponses-ia.json`, jamais modifiées à la main, et leur origine est affichée.
+- [ADR 0010](docs/adr/0010-modele-unique.md) (proposée) : un seul modèle de langage (`AI_MODEL`, `qwen2.5:3b`) qui comprend, lit et répond (`api/src/assistant.ts`, routes `/api/assistant`) ; le calcul choisit les formules. Remplace `llama3.2:1b` des ADR 0002 et 0004 et `RECO_MODEL` de l'ADR 0007.
+
+Le contrat de l'API est `openapi.yaml` : le mettre à jour avec les routes.
 
 ## Structure
 
@@ -19,6 +26,8 @@ Les décisions d'architecture sont dans `docs/adr/`. Les citer (par numéro) qua
 - `db/init/` : scripts SQL joués au premier démarrage de la base (`001-schema.sql`, `002-seed.sql`, …). `006-givaudan-seed.sql` est généré depuis `ai/`, ne pas le modifier à la main. `db/data/` contient les données locales et est ignoré par git.
 - `ai/` : service Python, hors de l'application principale (ADR 0004).
 - `compose.yaml` : stack de développement (`dev` et `db`).
+- `Dockerfile` : image de production, dont l'API sert aussi `web/dist`.
+- `api/cache/` : réponses enregistrées du modèle et parcours de démonstration (ADR 0009).
 
 ## Commandes
 
@@ -28,6 +37,8 @@ Elles se lancent dans le dev container, à la racine, et une à la fois.
 - `npm run build` : compilation des workspaces.
 - `npm run lint` : ESLint.
 - `npm run format:check` / `npm run format` : Prettier.
+- `npm run cache:generer -w api` : enregistre les réponses du modèle (procédure dans l'ADR 0009), à refaire après un changement de prompt, de modèle ou de données.
+- `npm run evaluer -w api` : mesure l'assistant (ADR 0010).
 
 ## Conventions
 
@@ -39,4 +50,5 @@ Elles se lancent dans le dev container, à la racine, et une à la fois.
 ## Git
 
 - Branche d'intégration : `develop`. Travailler sur des branches `feature/...`.
-- Jalon livré avec un tag (`m1`).
+- `develop` rejoint `main` par pull request ; `main` est la branche à déployer (ADR 0008).
+- Jalons livrés avec un tag ; `m3` se pose sur `main`, sur le commit en production.

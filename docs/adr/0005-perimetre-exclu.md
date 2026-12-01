@@ -1,6 +1,7 @@
 # 0005. Exclure l'authentification, le RAG et le déploiement du périmètre
 
-- Statut : acceptée
+- Statut : acceptée, remplacée en partie par [0008](0008-deploiement.md) pour le
+  déploiement
 - Date : 2026-11-10
 - Décideurs : équipe projet
 

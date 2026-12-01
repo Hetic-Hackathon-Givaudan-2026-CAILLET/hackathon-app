@@ -1,5 +1,24 @@
 # Hackathon app
 
+**Application en ligne : <https://hackathon-app-xqif.onrender.com>** (hébergement
+gratuit : environ une minute de réveil après une période sans visite).
+
+**Ce qui est simulé :**
+
+- Aucun modèle d'IA ne tourne en ligne : les réponses de `qwen2.5:3b` sont
+  pré-calculées ([ADR 0009](docs/adr/0009-cache-ia.md)). Le site indique leur
+  origine et signale une demande hors démonstration.
+- Les questions de fait (prix, ingrédients, comparaisons) sont répondues par
+  calcul, sans IA.
+- Compte, connexion, paiement, commandes et livraison sont fictifs. Ne saisissez
+  aucune donnée personnelle réelle.
+- Les photos sont des illustrations, pas des photos des produits.
+
+Le déploiement est décrit dans l'[ADR 0008](docs/adr/0008-deploiement.md), le
+parcours de démonstration dans
+[docs/demo/phrases-demo.txt](docs/demo/phrases-demo.txt) et le contrat d'API
+dans [openapi.yaml](openapi.yaml).
+
 Application de démonstration composée d'un front web, d'une API Node.js,
 d'une base PostgreSQL et d'un modèle de langage local via Ollama.
 
@@ -17,7 +36,7 @@ Installez les outils suivants :
 - **Git**
 - **Docker Desktop** sur Windows/macOS, ou **Docker Engine et Docker Compose
   v2** sur Linux
-- **Ollama** (le modèle `llama3.2:1b` se télécharge à l'étape 3)
+- **Ollama** (le modèle `qwen2.5:3b`, environ 2 Go, se télécharge à l'étape 3)
 - **Visual Studio Code**
 - L'extension VS Code **Dev Containers**
 
@@ -89,7 +108,7 @@ Dans un terminal sur la machine hôte (pas dans le conteneur), téléchargez le
 modèle (sans ouvrir de session de chat) :
 
 ```sh
-ollama pull llama3.2:1b
+ollama pull qwen2.5:3b
 ```
 
 Vérifiez ensuite que le service Ollama répond (sur macOS et Windows,
@@ -128,7 +147,10 @@ cp api/.env.example api/.env
 ```
 
 La configuration utilise `http://host.docker.internal:11434/v1` et le modèle
-`llama3.2:1b`; aucune clé API n'est nécessaire. `api/.env` est ignoré par Git.
+`qwen2.5:3b`, le seul modèle de l'application (ADR 0010); aucune clé API n'est
+nécessaire. `api/.env` est ignoré par Git. Si votre `api/.env` date d'avant ce
+changement, remplacez `AI_MODEL=llama3.2:1b` par `AI_MODEL=qwen2.5:3b` et
+supprimez la ligne `RECO_MODEL`.
 
 ### Lancer l'application
 
@@ -180,7 +202,7 @@ docker compose exec -u node -w /workspace dev sh -c 'test -f api/.env || cp api/
 ```
 
 Ollama doit être installé et lancé sur la machine hôte, avec le modèle
-`llama3.2:1b` téléchargé (`ollama pull llama3.2:1b`).
+`qwen2.5:3b` téléchargé (`ollama pull qwen2.5:3b`).
 Le répertoire du projet est partagé avec le conteneur, donc `api/.env` est
 visible des deux côtés.
 
@@ -291,19 +313,45 @@ curl -s http://localhost:3000/api/orders \
 
 Résultat attendu : la commande fictive `2026-0412`, créée au premier appel.
 
-### Tester le chatbot du prototype
+### Tester l'assistant
+
+Un seul modèle (`AI_MODEL`) comprend le message, lit la demande en 5 notes et
+rédige la réponse ; le calcul choisit les formules (ADR 0007 et 0009). L'échange
+se fait en deux temps, pour que les formules s'affichent sans attendre le texte :
 
 ```sh
-curl -s -X POST http://localhost:3000/api/chat \
+curl -s -X POST http://localhost:3000/api/assistant \
   -H 'Content-Type: application/json' \
-  -d '{"message":"Je tiens un spa et je veux une ambiance calme et douce","hint":{"type":"spa","ambiance":["apaisant","doux"]}}'
+  -d '{"message":"Je tiens un spa et je veux une ambiance calme et douce"}'
 ```
 
-Résultat attendu : un JSON `{"reply":"…","type":"spa"}`, en 2 à 10 secondes
-selon la machine (le premier appel charge le modèle). `hint` est facultatif : le
-front y envoie ce que son analyse par mots-clés a déjà repéré. L'appel utilise
-le même Ollama que `/api/questions`. S'il est éteint, l'API répond `502` et le
-front continue avec l'analyse par mots-clés seule.
+Résultat attendu : `"intention":"demande"`, la demande et la `recommandation`
+(3 formules, 5 ingrédients). Puis la réponse rédigée, à partir des notes
+renvoyées dans `recommandation.scores_utilises` :
+
+```sh
+curl -s -X POST http://localhost:3000/api/assistant/reponse \
+  -H 'Content-Type: application/json' \
+  -d '{"message":"Je tiens un spa et je veux une ambiance calme et douce","intention":"demande","scores":{"chaleur":2,"fraicheur":7,"floral":4,"boise":1,"intensite":2}}'
+```
+
+Résultat attendu : `{"reponse":"…","methode":"modèle"}`, en quelques secondes
+(environ 3 s mesurées une fois le modèle chargé ; le premier appel le charge et
+prend plus longtemps). Pour un ajustement
+(« plus boisé ») ou une question (« quel ingrédient est le moins cher ? ») sur
+la sélection affichée, le front renvoie aussi `demande` et `scores`. Si Ollama
+est éteint ou si la réponse du modèle est écartée par le garde-fou (chiffre ou
+formule absents de la sélection, tutoiement), l'API répond quand même : règles
+et mots-clés pour comprendre et lire, réponse écrite par le code
+(`"methode":"secours"`).
+
+Pour mesurer l'assistant avec le vrai modèle (Ollama et la base démarrés),
+résultats dans `ai/reports/evaluation_assistant.md` :
+
+```sh
+npm run evaluer -w api                 # tout, environ 5 minutes
+npm run evaluer -w api -- comprehension # ou : lecture, reponses
+```
 
 ## 6. Contrôles de qualité et build
 
@@ -432,15 +480,20 @@ dans [docs/adr/](docs/adr/) :
 - [0005 : périmètre exclu](docs/adr/0005-perimetre-exclu.md)
 - [0006 : dev container avec Docker Compose](docs/adr/0006-environnement-dev-container.md)
 - [0007 : recommandation Givaudan dans l'API](docs/adr/0007-recommandation-givaudan.md) (proposée)
+- [0008 : déploiement sur Render et Neon](docs/adr/0008-deploiement.md) (proposée)
+- [0009 : cache des réponses de l'IA](docs/adr/0009-cache-ia.md) (proposée)
+- [0010 : un seul modèle de langage](docs/adr/0010-modele-unique.md) (proposée)
 
 En résumé : Node.js 24 et TypeScript pour l'API et le front, Express, Vite,
-PostgreSQL 17 via Compose, et Ollama (`llama3.2:1b`) en local, sans frais d'API.
-Sont exclus : authentification, limitation de débit, RAG, déploiement de
-production et tests fonctionnels automatisés.
+PostgreSQL via Compose en développement et un seul modèle de langage
+(`qwen2.5:3b`) avec Ollama en local. En ligne : une image sur Render et une base
+Neon, sans frais.
+Sont exclus : authentification, limitation de débit, RAG et tests fonctionnels
+automatisés.
 
 Le service Python FastAPI/Ollama dans `ai/` est une expérimentation distincte :
 il n'est pas lancé par Compose et n'est pas appelé par l'application web/API
-principale, qui appelle directement l'API locale d'Ollama.
+principale.
 
 ## 10. GitHub : équipes, rôles et protection des branches
 

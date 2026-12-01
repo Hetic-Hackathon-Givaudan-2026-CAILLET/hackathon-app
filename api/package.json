@@ -6,7 +6,8 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "cache:generer": "tsx scripts/generer-cache.ts"
+    "cache:generer": "tsx scripts/generer-cache.ts",
+    "evaluer": "tsx scripts/evaluer.ts"
   },
   "dependencies": {
     "express": "^5.3.0",

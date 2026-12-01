@@ -19,36 +19,40 @@ La démonstration doit pourtant montrer des réponses réelles du modèle.
 
 ## Décision
 
-Nous choisissons l'option 3. Sans `AI_BASE_URL`, l'API lit
-`api/cache/reponses-ia.json` (versionné, copié dans l'image). La clé est le
-SHA-256 du prompt (consigne et exemples) et du texte saisi, normalisé (casse,
-accents, ponctuation et espaces ignorés). Chaque entrée garde le nom du modèle,
-qui ne fait pas partie de la clé : le fichier est régénéré en entier quand le
-modèle change. Les réponses ne sont pas modifiées à la main. L'API indique leur
-origine (`source` : `cache` ou `direct`) et le site l'affiche. Une demande non
-préparée est analysée par mots-clés, et le site le signale.
+Nous choisissons l'option 3.
+
+- Où : `api/cache/reponses-ia.json`, versionné, copié dans l'image et chargé au
+  démarrage. Il est lu quand `AI_BASE_URL` n'est pas définie.
+- Clé : SHA-256 du nom du modèle, du prompt (consigne et exemples) et du dernier
+  message normalisé (casse, accents, ponctuation et espaces ignorés).
+- Valeur : réponse, modèle, empreinte du prompt, date de génération et demande.
+- Remplissage : par script, avec le vrai modèle. Les réponses ne sont jamais
+  modifiées à la main.
+- Transparence : l'API indique l'origine de chaque réponse du modèle (`source` :
+  `cache` ou `direct`, avec le modèle et la date) et signale une demande absente
+  (`horsCache`). Le contrat est décrit dans [openapi.yaml](../../openapi.yaml).
+- Interface : bandeau de démonstration, origine sous chaque réponse, message hors
+  démo avec des phrases à essayer, phrases préparées cliquables près des champs
+  de saisie et page « À propos ».
+- Entrées : 16 messages de démonstration (7 demandes, 2 ajustements, 4
+  questions sur une sélection, 2 questions générales, 1 salutation), dans
+  `api/cache/parcours-demo.json`, lu à la fois par le site et par le script. Ils
+  demandent 36 réponses du modèle.
+
+Le 2026-12-01, le nom du modèle a été ajouté à la clé par un script temporaire,
+sans changer les réponses. Le même jour, le cache est passé de plus de 200
+réponses à 36 : seuls les messages les plus cohérents à la relecture sont gardés.
 
 ## Modèle utilisé pour le cache
 
-Le cache est généré avec `qwen2.5:3b`, le modèle retenu par l'équipe Data, pour
-le chat comme pour la recommandation. Il reste local et gratuit (ADR 0004) ; en
-développement, le modèle par défaut ne change pas.
-
-Comparaison du 2026-11-30 avec `llama3.2:1b`, sur les 37 cas de
-`ai/data/eval/cas_boutiques.csv` absents du prompt (jeux d'entraînement et de
-test confondus : ce n'est pas une évaluation indépendante) :
-
-| Modèle      | Erreur moyenne par note | Formule pertinente en 1re position | Dans les 3 premières |
-| ----------- | ----------------------- | ---------------------------------- | -------------------- |
-| llama3.2:1b | 1,42 / 10               | 14 / 37                            | 28 / 37              |
-| qwen2.5:3b  | 1,43 / 10               | 17 / 37                            | 26 / 37              |
-
-Les scores globaux sont proches. Le choix repose sur la relecture des demandes de
-démonstration, où `qwen2.5:3b` donne des notes et des phrases plus cohérentes.
+Le cache est généré avec le modèle unique de l'application, `qwen2.5:3b`
+(ADR 0010). Il couvre les trois appels de l'assistant : comprendre le message,
+lire la demande et rédiger la réponse. Quand une réponse manque, les secours de
+l'ADR 0010 (règles, mots-clés, réponse écrite par le code) prennent le relais.
 
 ## Générer le cache
 
-Les demandes sont listées dans `api/cache/demandes-demo.json`. Télécharger le
+Les demandes sont listées dans `api/cache/parcours-demo.json`. Télécharger le
 modèle (`ollama pull qwen2.5:3b`). Avec Ollama lancé,
 la base locale prête et `api/.env` renseigné, depuis la racine :
 
@@ -61,7 +65,7 @@ Dans un premier terminal, démarrer l'API en mode enregistrement (arrêter
 `npm run dev` avant) :
 
 ```sh
-AI_CACHE_RECORD=1 AI_MODEL=qwen2.5:3b RECO_MODEL=qwen2.5:3b npm run start -w api
+AI_CACHE_RECORD=1 AI_MODEL=qwen2.5:3b npm run start -w api
 ```
 
 Dans un second :
@@ -80,6 +84,7 @@ Pour essayer le cache sans modèle : `AI_BASE_URL= npm run start -w api`.
 
 - Positives : réponses réelles du modèle en ligne, instantanées, gratuites et
   reproductibles.
-- Négatives, à accepter : ce n'est pas une IA en direct ; seules les demandes
+- Négatives, à accepter : peu de demandes sont couvertes ; ce n'est pas une IA
+  en direct ; seules les demandes
   préparées en profitent ; les erreurs du modèle sont rejouées telles quelles.
 - À revoir si : un modèle peut être hébergé, ou une API hébergée est autorisée.

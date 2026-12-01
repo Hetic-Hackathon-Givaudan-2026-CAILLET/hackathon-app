@@ -31,5 +31,7 @@ export function suivi() {
         <div class="chips"><span>Démonstration · changer d’étape :</span>${catalog.statuses.map((x) => `<button class="chip" data-act="step" data-o="${esc(o.id)}" data-k="${x.code}" aria-pressed="${x.code === o.step}">${x.label}</button>`).join('')}</div></article>`;
     })
     .join('');
-  return `<h1 style="margin-bottom:28px">Suivi des commandes</h1><div class="orders">${cards}</div>`;
+  const vide =
+    '<div class="card empty"><h2>Aucune commande</h2><button class="btn" data-act="newchat">Trouver un parfum</button></div>';
+  return `<h1 style="margin-bottom:28px">Suivi des commandes</h1><div class="orders">${cards || vide}</div>`;
 }

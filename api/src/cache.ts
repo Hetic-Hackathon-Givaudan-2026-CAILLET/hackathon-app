@@ -9,11 +9,28 @@ const FICHIER = fileURLToPath(
   new URL('../cache/reponses-ia.json', import.meta.url),
 );
 
-type Entree = { modele: string; demande: string; reponse: string };
+type Entree = {
+  modele: string;
+  // Empreinte du prompt (consigne et exemples) qui a produit la réponse
+  prompt: string;
+  // Jour de génération, AAAA-MM-JJ
+  date: string;
+  demande: string;
+  reponse: string;
+};
 
 const entrees: Record<string, Entree> = existsSync(FICHIER)
   ? JSON.parse(readFileSync(FICHIER, 'utf8'))
   : {};
+
+// Date des réponses enregistrées, affichée sur le site
+export const infoCache = () => {
+  const dates = Object.values(entrees).map((e) => e.date);
+  return { date: dates.sort().at(-1) };
+};
+
+const empreinte = (valeur: unknown) =>
+  createHash('sha256').update(JSON.stringify(valeur)).digest('hex');
 
 // Majuscules, accents, ponctuation et espaces ne comptent pas
 const normaliser = (texte: string) =>
@@ -24,31 +41,29 @@ const normaliser = (texte: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
 
-// La clé couvre le prompt (consigne et exemples) et la demande normalisée : un
-// prompt modifié invalide ses réponses. `demande` est le texte saisi, sans ce
-// que le code y ajoute (indice du front) : seul ce texte doit distinguer deux
-// demandes.
-function cle(messages: ChatMessage[], demande: string) {
+// La clé couvre le modèle, le prompt (consigne et exemples) et le dernier
+// message normalisé : changer l'un des trois invalide la réponse (ADR 0009)
+function cle(messages: ChatMessage[], modele: string) {
   const prompt = messages.slice(0, -1);
-  return createHash('sha256')
-    .update(JSON.stringify([prompt, normaliser(demande)]))
-    .digest('hex');
+  const demande = normaliser(messages.at(-1)!.content);
+  return empreinte([modele, prompt, demande]);
 }
 
 export const lireCache = (
   messages: ChatMessage[],
-  demande: string,
-): string | undefined => entrees[cle(messages, demande)]?.reponse;
+  modele: string,
+): string | undefined => entrees[cle(messages, modele)]?.reponse;
 
 export function enregistrer(
   messages: ChatMessage[],
-  demande: string,
   modele: string,
   reponse: string,
 ) {
-  entrees[cle(messages, demande)] = {
+  entrees[cle(messages, modele)] = {
     modele,
-    demande,
+    prompt: empreinte(messages.slice(0, -1)).slice(0, 12),
+    date: new Date().toISOString().slice(0, 10),
+    demande: messages.at(-1)!.content,
     reponse,
   };
   writeFileSync(FICHIER, `${JSON.stringify(entrees, null, 2)}\n`);

@@ -1,6 +1,7 @@
 # 0004. Fixer le budget à zéro euro
 
-- Statut : acceptée
+- Statut : acceptée, remplacée en partie par [0010](0010-modele-unique.md) pour
+  le modèle
 - Date : 2026-11-10
 - Décideurs : équipe projet
 

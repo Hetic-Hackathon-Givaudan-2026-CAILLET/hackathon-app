@@ -1,11 +1,17 @@
 // Recommandation de fragrances Givaudan (ADR 0007), portage en TypeScript du
 // modèle de l'équipe Data (ai/reco/) :
-//   1. lecture de la description : LLM (RECO_MODEL), secours par mots-clés ;
+//   1. lecture de la description : le modèle de langage unique de
+//      l'application (AI_MODEL, ADR 0010), secours par mots-clés ;
 //   2. distance euclidienne pondérée entre ces 5 notes et chaque formule ou
 //      ingrédient, avec les poids appris (table reco_modele).
 // Le LLM ne choisit jamais la fragrance : il ne fait que noter la demande.
-import { complete, type ChatMessage } from './ai.js';
-import { RECO_MODEL } from './config.js';
+import {
+  complete,
+  journaliser,
+  type ChatMessage,
+  type JsonSchema,
+} from './ai.js';
+import { AI_MODEL } from './config.js';
 import { db } from './db.js';
 import { HttpError } from './http.js';
 
@@ -163,7 +169,7 @@ Une boutique décrit l'odeur qu'elle veut. Traduis sa description en 5 notes ent
 - intensite : force de l'odeur (0 = à peine perceptible, 10 = très puissante)
 Un axe que la boutique ne mentionne pas reçoit une note basse (0 à 3).
 L'intensité vaut 5 si la boutique ne dit rien sur la force de l'odeur.
-Réponds uniquement avec le JSON demandé : {"chaleur": n, "fraicheur": n, "floral": n, "boise": n, "intensite": n}`;
+Réponds uniquement avec le JSON demandé.`;
 
 // Exemples du jeu d'entraînement (jamais du jeu de test)
 const EXEMPLES: [string, Scores][] = [
@@ -197,11 +203,34 @@ export function valider(brut: string): Scores {
   return scores;
 }
 
+// Même schéma que ai/reco/extraction.py (SCHEMA) : 5 notes entières de 0 à 10.
+// Le modèle ne peut pas renvoyer autre chose ; valider() reste le garde-fou.
+const SCHEMA_NOTES: JsonSchema = {
+  name: 'notes',
+  schema: {
+    type: 'object',
+    properties: Object.fromEntries(
+      AXES.map((a) => [a, { type: 'integer', minimum: 0, maximum: 10 }]),
+    ),
+    required: [...AXES],
+    additionalProperties: false,
+  },
+};
+
+// Format de la réponse demandée au modèle : schéma imposé (comme le moteur
+// Python) ou JSON libre (première version du portage)
+export type FormatLecture = 'schema' | 'json';
+const FORMAT_LECTURE: FormatLecture = 'schema';
+
 // Même demande, même réponse : un appel au LLM par texte distinct
 const cache = new Map<string, Scores>();
 
-async function lireLlm(texte: string, variante: string): Promise<Scores> {
-  const cle = `${RECO_MODEL}|${variante}|${texte}`;
+export async function lireLlm(
+  texte: string,
+  variante: string,
+  format: FormatLecture = FORMAT_LECTURE,
+): Promise<Scores> {
+  const cle = `${AI_MODEL}|${variante}|${format}|${texte}`;
   const connu = cache.get(cle);
   if (connu) return connu;
   const messages: ChatMessage[] = [{ role: 'system', content: CONSIGNE }];
@@ -217,8 +246,8 @@ async function lireLlm(texte: string, variante: string): Promise<Scores> {
     try {
       const scores = valider(
         await complete(messages, {
-          json: true,
-          model: RECO_MODEL,
+          ...(format === 'schema' ? { schema: SCHEMA_NOTES } : { json: true }),
+          maxTokens: 80,
           timeoutMs: 60_000,
         }),
       );
@@ -239,14 +268,14 @@ export async function lire(
   try {
     return { scores: await lireLlm(texte, variante), methode: 'llm' };
   } catch (err) {
-    console.warn('Lecture LLM impossible, secours par mots-clés :', err);
+    journaliser('Lecture par le modèle impossible, secours par mots-clés', err);
     return { scores: lireMotsCles(texte), methode: 'mots-clés' };
   }
 }
 
 // --- 2. Distance et classement (reco/moteur.py) -----------------------------
 
-type Modele = { version: string; variante: string; poids: Scores };
+export type Modele = { version: string; variante: string; poids: Scores };
 
 export async function modeleActif(): Promise<Modele> {
   const { rows } = await db.query(
@@ -299,6 +328,24 @@ function explication(u: Scores, f: Scores) {
 // Identifiant de la formule dans la boutique (même règle dans ai/reco/exporter_sql.py)
 export const produitId = (idFormule: number) => `formule-${idFormule}`;
 
+// Nom affiché dans la boutique : « Blueberry muffin /2 (Givaudan) » -> « Blueberry muffin »
+export const nomCourt = (nom: string) =>
+  nom.replace(/\s*\/\d+\s*\(Givaudan\)\s*$/, '').trim();
+
+// Classement des formules du plus proche au plus éloigné : calcul pur, sans
+// base de données (le site et le script d'évaluation partagent ce code)
+export function classerFormules<F extends Scores & { id: number }>(
+  scores: Scores,
+  formules: F[],
+  poids: Scores,
+) {
+  const w = vecteur(poids);
+  const u = vecteur(scores);
+  return formules
+    .map((f) => ({ f, d: distance(u, vecteur(f), w) }))
+    .sort((a, b) => a.d - b.d || a.f.id - b.f.id);
+}
+
 const COLONNES_AXES = AXES.map((a) => `${a}::float8 AS ${a}`).join(', ');
 
 export async function recommander(
@@ -325,10 +372,10 @@ export async function recommander(
   const w = vecteur(modele.poids);
   const u = vecteur(scores);
 
-  const top = formulesRes.rows
-    .map((f) => ({ f, d: distance(u, vecteur(f), w) }))
-    .sort((a, b) => a.d - b.d || a.f.id - b.f.id)
-    .slice(0, topFormules);
+  const top = classerFormules(scores, formulesRes.rows, modele.poids).slice(
+    0,
+    topFormules,
+  );
 
   const formules = top.map(({ f, d }, i) => ({
     rang: i + 1,
@@ -350,7 +397,7 @@ export async function recommander(
 
   // À distance égale : d'abord les ingrédients des formules recommandées, puis
   // ceux dont on connaît le prix
-  let ingredients: object[] = [];
+  let ingredients: IngredientReco[] = [];
   if (topIngredients > 0) {
     const { rows } = await db.query<{ cle: string }>(
       'SELECT DISTINCT cle FROM givaudan_formule_ingredients WHERE formule_id = ANY($1)',
@@ -389,3 +436,13 @@ export async function recommander(
       'Prix de détail revendeur pour 100 g pur, convertis en EUR : indicatifs, ce ne sont pas les tarifs Givaudan.',
   };
 }
+
+export type IngredientReco = {
+  nom: string;
+  famille: string;
+  correspondance_pct: number;
+  utilise_dans_une_formule_recommandee: boolean;
+  prix_indicatif_eur_kg: number | null;
+};
+
+export type Recommandation = Awaited<ReturnType<typeof recommander>>;
