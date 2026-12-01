@@ -26,20 +26,44 @@
         <img src="/images/logo.png" alt="Givaudan" />
       </button>
       <div class="hright">
-        <button class="hbtn" data-act="go" data-to="compte" aria-label="Compte">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
+        <!-- Le suivi est rangé sous « Compte » : au survol, au clavier ou d'un appui -->
+        <div class="menu" id="menuCompte">
+          <button
+            class="hbtn"
+            id="btnCompte"
+            data-act="menu-compte"
+            aria-label="Compte"
+            aria-haspopup="true"
+            aria-expanded="false"
           >
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-          </svg>
-          <span class="t" id="acctLabel">Compte</span>
-        </button>
-        <button class="hbtn" data-act="go" data-to="panier" aria-label="Panier">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+            </svg>
+            <span class="t" id="acctLabel">Compte</span>
+            <span class="badge" data-colis hidden>0</span>
+          </button>
+          <div class="sousmenu">
+            <button data-act="go" data-to="compte">Mon compte</button>
+            <button data-act="go" data-to="suivi">
+              Suivi des commandes
+              <span class="pastille" data-colis hidden>0</span>
+            </button>
+          </div>
+        </div>
+        <button
+          class="hbtn"
+          id="btnPanier"
+          data-act="go"
+          data-to="panier"
+          aria-label="Panier"
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -59,7 +83,7 @@
     <div class="layout">
       <nav class="side" aria-label="Navigation principale">
         <button class="navbtn" data-act="newchat" data-nav="accueil">
-          Nouvelle conversation
+          Trouver une fragrance
         </button>
         <button
           class="navbtn"
@@ -69,8 +93,13 @@
         >
           Paramétrer votre boutique
         </button>
-        <button class="navbtn" data-act="go" data-to="suivi" data-nav="suivi">
-          Suivi des commandes
+        <button
+          class="navbtn"
+          data-act="go"
+          data-to="diffuseurs"
+          data-nav="diffuseurs"
+        >
+          Choisir son diffuseur
         </button>
         <button
           class="navbtn"

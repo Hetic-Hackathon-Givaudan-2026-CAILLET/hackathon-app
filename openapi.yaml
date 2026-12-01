@@ -65,12 +65,12 @@ paths:
                 allOf:
                   - $ref: '#/components/schemas/Origine'
                   - type: object
-                    required: [demandes, ajustements, suites, questions]
+                    required: [demandes, modifications, suites, questions]
                     properties:
                       demandes: { type: array, items: { type: string } }
-                      ajustements:
+                      modifications:
                         type: object
-                        description: Ajustements préparés, par demande de départ
+                        description: Mots à ajouter à une demande préparée
                         additionalProperties:
                           type: array
                           items: { type: string }
@@ -193,6 +193,91 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Recommandation' }
         '400': { $ref: '#/components/responses/Erreur' }
+  /api/diffusion:
+    get:
+      summary: Valeurs SIMULÉES pour estimer les quantités (ADR 0011)
+      responses:
+        '200':
+          description: Valeurs de diffusion inventées pour la démonstration
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - surfaceParDiffuseur
+                  - mlParJourMin
+                  - mlParJourMax
+                  - joursParMois
+                  - prixLitre
+                  - simule
+                properties:
+                  surfaceParDiffuseur: { type: integer, description: m² }
+                  mlParJourMin: { type: number }
+                  mlParJourMax: { type: number }
+                  joursParMois: { type: integer }
+                  prixLitre: { type: number, description: euros }
+                  simule: { type: boolean, const: true }
+        '503': { $ref: '#/components/responses/Erreur' }
+  /api/samples:
+    parameters: [{ $ref: '#/components/parameters/Visiteur' }]
+    get:
+      summary: Kits d'échantillons du visiteur
+      responses:
+        '200':
+          description: Liste des kits
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Kit' }
+    post:
+      summary: Demander un kit de démonstration (rien n'est expédié)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [boutique, adresse, email, items]
+              properties:
+                boutique: { type: string, maxLength: 120 }
+                adresse: { type: string, maxLength: 200 }
+                email: { type: string, format: email, maxLength: 200 }
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 3
+                  items: { type: string }
+      responses:
+        '201':
+          description: Kit créé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Kit' }
+        '400': { $ref: '#/components/responses/Erreur' }
+  /api/samples/{reference}/status:
+    parameters:
+      - $ref: '#/components/parameters/Visiteur'
+      - { name: reference, in: path, required: true, schema: { type: string } }
+    patch:
+      summary: Changer l'étape d'un kit (démonstration)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [requested, shipped, received] }
+      responses:
+        '200':
+          description: Kit mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Kit' }
+        '400': { $ref: '#/components/responses/Erreur' }
+        '404': { $ref: '#/components/responses/Erreur' }
   /api/me:
     parameters: [{ $ref: '#/components/parameters/Visiteur' }]
     get:
@@ -327,6 +412,18 @@ components:
             properties:
               error: { type: string }
   schemas:
+    Kit:
+      type: object
+      required: [id, status, boutique, adresse, email, createdAt, items]
+      properties:
+        id: { type: string, description: Numéro affiché, par exemple ECH-100 }
+        status: { type: string, enum: [requested, shipped, received] }
+        boutique: { type: string }
+        adresse: { type: string }
+        email: { type: string }
+        createdAt: { type: string, format: date-time }
+        receivedAt: { type: [string, 'null'], format: date-time }
+        items: { type: array, items: { type: string } }
     Origine:
       type: object
       properties:

@@ -1,42 +1,71 @@
-PHRASES DE LA DÉMO
-Vérifiées le 1er décembre 2026. Copier-coller les phrases telles quelles.
-Majuscules, accents et ponctuation ne comptent pas pour retrouver une réponse,
-mais les mots comptent.
+DÉMO : SCÉNARIO D'ADRIEN
+Parcours vérifié le 1er décembre 2026 sur le PC, sans modèle (comme en ligne),
+dans un navigateur simulé. À REJOUER SUR LE LIEN PUBLIC après mise en ligne :
+les animations et la mise en page restent à vérifier à l'œil.
 
-Quelle version est en ligne ? Si le menu de gauche contient « À propos », c'est
-la NOUVELLE (partie A). Sinon, c'est l'ACTUELLE (partie B).
+Copier-coller les phrases telles quelles. Majuscules, accents et ponctuation ne
+comptent pas pour retrouver une réponse, mais les mots comptent.
+
+Avant de commencer : fenêtre de navigation privée (aucune ancienne recherche ni
+ancien kit), puis « Trouver une fragrance ».
 
 
 =====================================================================
-A. NOUVELLE VERSION (après fusion et déploiement)
-   Vérifiée sur le PC, en mode cache. À rejouer sur le lien public.
+LE PARCOURS PRINCIPAL
 =====================================================================
 
-16 messages préparés. Ils sont aussi proposés en boutons sur le site.
-Cliquer sur « Nouvelle conversation » avant chaque scénario. La première phrase
-se tape sur l'accueil, les suivantes dans le champ du bas.
-Un seul ajustement (« plus ... ») par scénario, et seulement sur le café et la
-bijouterie.
+1. ACCUEIL : coller la phrase, puis « Trouver mon parfum »
 
---- Scénario 1 : café (conseillé pour la démo) ---
-1. Je tiens un café et je veux une odeur chaleureuse et gourmande
+Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant
+
+   -> éprouvettes, puis 3 cartes de dos qui scintillent
+   -> passer la souris sur chacune pour la révéler
+   -> AP Roll-on UR1007 78 %, Mango peach 78 %, Feminine FG1006 71 %
+   -> sous les cartes : la phrase et « Ce que l'outil a compris »
+
+2. QUESTION (bouton sous la phrase) : Pourquoi la première ?
+
+3. AFFINER : « Modifier », puis le bouton
+   « + Je voudrais quelque chose de plus boisé », puis
+   « Mettre à jour ma sélection »
+   -> AP Roll-on UR1007 72 %, Masculine MM1006 70 %, Feminine FM1006 64 %
+   -> comparer avec la pastille « Version d'origine », puis revenir
+   -> ici, l'explication est écrite par le site, sans IA (le dire si demandé)
+
+4. CURSEURS (facultatif) : en déplacer un. Les cartes se retournent, puis se
+   dévoilent seules au relâchement.
+
+5. KIT : « Recevoir mes échantillons »
+   Boutique : Atelier Floc
+   Adresse : 1 rue de la Démo, Lyon
+   E-mail : demo@example.fr
+
+6. DIFFUSEUR : répondre « Non »
+   -> le concentré exige un appareil ; ouvrir l'article
+
+7. SUIVI : passer la souris sur « Compte » > « Suivi des commandes »
+   -> la pastille indique les colis en route
+   -> ouvrir « Démonstration : changer d'étape » sous le kit, cliquer
+      « Expédié », puis « Reçu »
+   -> « Reçu le ... » et « Commander en volume »
+
+8. PANIER : « Commander en volume », puis ouvrir le panier
+   Surface : 20 m² ; durée : 3 mois ; diffuseur : Non
+   -> 1 diffuseur à prévoir, 117 à 195 ml, 7 à 12 € par mois
+   -> ouvrir « Voir le détail du calcul »
+
+
+=====================================================================
+AUTRES PHRASES PRÉPARÉES (en réserve)
+=====================================================================
+Cliquer sur « Trouver une fragrance » avant chacune.
+
+Je tiens un café et je veux une odeur chaleureuse et gourmande
    -> Blueberry muffin 83 %
-2. Pourquoi la première ?
-3. plus intense
-   -> Blueberry muffin 91 %
-4. Quel ingrédient est le moins cher ?
-   -> Isobutavan, 417 €/kg
-5. Combien coûte la première ?
-   -> le site dit qu'il n'a pas le prix des formules (voulu)
-
---- Scénario 2 : bijouterie (conseillé pour la démo) ---
-1. Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.
+   ajout préparé : « plus intense » -> Blueberry muffin 92 %
+Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.
    -> Shower gel GM1006 88 %
-2. plus frais
-   -> Shampoo HR1009 81 %
-3. Laquelle est la plus fraîche ?
-
---- Autres demandes préparées (en réserve) ---
+   ajout préparé : « plus frais » -> Shampoo HR1009 83 %
 Je tiens une pharmacie et je veux une odeur propre et très discrète
    -> Key Lime cream 92 %
 Je gère un hôtel et je veux une odeur propre et fraîche dans le hall
@@ -48,50 +77,28 @@ Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges
 Je veux une ambiance gourmande et intense
    -> Blueberry muffin 94 %
 
-Les quatre questions (pourquoi, la plus fraîche, ingrédient le moins cher,
-prix) marchent après n'importe quelle sélection.
+Questions sur une sélection (boutons) : Pourquoi la première ? ; Laquelle est la
+plus fraîche ? ; Quel ingrédient est le moins cher ? ; Combien coûte la
+première ?
+Sur l'accueil, toutes les phrases sont aussi cliquables dans
+« Phrases de la démo ».
 
---- Questions générales (sur l'accueil) ---
-Qu'est-ce qu'une odeur hespéridée ?
-C'est quoi un parfum d'ambiance ?
-Bonjour
+Questions générales (accueil) : Qu'est-ce qu'une odeur hespéridée ? ; C'est quoi
+un parfum d'ambiance ? ; Bonjour
 
---- Montrer une demande hors démo (honnêteté) ---
-Taper n'importe quelle autre phrase, par exemple :
+Montrer une demande hors démo (honnêteté) :
 Une odeur de pluie sur la mousse en forêt
--> le site indique qu'elle ne fait pas partie de la démo.
-
-À dire au jury :
-- aucun modèle ne tourne en ligne : les réponses de qwen2.5:3b sont
-  pré-calculées ;
-- les réponses « Pourquoi », prix et ingrédients sont calculées par le code,
-  sans IA.
 
 
 =====================================================================
-B. VERSION ACTUELLE
-   Vérifiée sur https://hackathon-app-xqif.onrender.com (réponses du cache)
+À DIRE AU JURY
 =====================================================================
-
-« Nouvelle conversation » avant chaque phrase. Cette version ne répond PAS aux
-questions (pourquoi, prix, ingrédients).
-
-1. Je tiens un café et je veux une odeur chaleureuse et gourmande
-   -> Blueberry muffin 83 %
-   puis, dans le champ du bas : plus intense  -> Blueberry muffin 91 %
-2. Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.
-   -> Shower gel GM1006 94 %
-   puis : plus frais  -> Shampoo HR1009 81 %
-3. Je tiens un concept store et je veux une ambiance boisée et intense
-   -> Masculine MM1006 77 %
-4. Je gère un hôtel et je veux une ambiance chaleureuse et boisée
-   -> Masculine MM1006 69 %
-5. Je veux une ambiance fraîche et légère
-   -> Key Lime cream 87 %
-6. Je tiens une pharmacie et je veux une odeur propre et très discrète
-   -> Key Lime cream 92 %
-7. Je tiens un glacier et je veux une odeur de citron et de fraîcheur
-   -> Key Lime cream 72 %
+- Aucun modèle ne tourne en ligne : les réponses de qwen2.5:3b sont
+  pré-calculées.
+- Les réponses sur les prix, les ingrédients et les comparaisons sont calculées
+  par le code, sans IA.
+- Les valeurs de diffusion et de coût sont inventées pour la démonstration.
+- L'envoi et la réception des échantillons sont simulés.
 
 
 =====================================================================

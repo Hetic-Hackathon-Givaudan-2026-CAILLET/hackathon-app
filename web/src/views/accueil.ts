@@ -1,12 +1,18 @@
-import { examplesHTML, replyHTML } from '../components';
-import { demandesDeDepart, puces } from '../origine';
+import { boutonEffacer, examplesHTML, replyHTML } from '../components';
+import { phrasesDemoHTML } from '../origine';
 import { state } from '../state';
 import { esc } from '../util';
 
 export function accueil() {
-  return `<div class="hero"><div><h1>Bonjour ! Parlez-moi de votre boutique et de ce que vous voulez que vos clients ressentent.</h1>
-      <div class="card composer"><label for="desc" class="lbl" style="font-weight:500;font-size:14px">Décrivez votre boutique</label>
-      <ol class="guide" id="guide" aria-label="Pour vous aider à décrire votre demande"><li>Quelle est votre boutique ?</li><li>Qui sont vos clients types ?</li><li>Que souhaitez-vous provoquer chez vos clients ?</li></ol>
+  const reprise = state.actuelle
+    ? '<p class="reprise"><button class="linkbtn" data-act="go" data-to="selection">← Reprendre ma dernière sélection</button></p>'
+    : '';
+  // Les exemples du catalogue ne servent que si le modèle répond en direct : en
+  // mode cache, les phrases de la démo les remplacent
+  const exemples = state.demo?.source === 'cache' ? '' : examplesHTML();
+  return `<div class="hero">${reprise}<h1>Bonjour ! Parlez-moi de votre boutique et de ce que vous voulez que vos clients ressentent.</h1>
+      <div class="card composer"><label for="desc" class="sr">Décrivez votre boutique</label>
+      <p class="guide" id="guide">Votre boutique, vos clients, ce que vous voulez leur faire ressentir.</p>
       <div class="prompt"><textarea id="desc" aria-describedby="guide" rows="3" placeholder="Ex. : Je dirige une boutique de thés et je souhaite une ambiance chaleureuse et apaisante.">${esc(state.desc)}</textarea>
-      <div class="prompt-foot"><span class="hint">Entrée pour envoyer · Maj + Entrée pour un retour à la ligne</span><button class="btn" data-act="find">Trouver mon parfum</button></div></div>${puces('Phrases de la démo :', demandesDeDepart())}${replyHTML()}</div>${examplesHTML()}</div></div>`;
+      <div class="prompt-foot"><span class="prompt-actions">${boutonEffacer()}<button class="btn" data-act="find">Trouver mon parfum</button></span></div></div>${replyHTML()}${phrasesDemoHTML()}</div>${exemples}</div>`;
 }

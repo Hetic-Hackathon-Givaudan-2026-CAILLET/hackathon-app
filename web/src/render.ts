@@ -1,6 +1,7 @@
-import { ensureReco } from './givaudan';
+import { ensureReco, fermerDetails } from './givaudan';
 import { bandeauTexte } from './origine';
 import { recoDescription, state } from './state';
+import { colisEnRoute } from './suiviColis';
 import { $, esc } from './util';
 import { VIEWS } from './views';
 
@@ -14,6 +15,12 @@ export function render() {
   const v = current();
   // Avant le gabarit : la zone de réponse dépend de la vue affichée
   document.body.dataset.view = v;
+  if (state.prev !== v) {
+    fermerDetails();
+    fermerMenu();
+    if (v !== 'echantillons') state.kitConfirme = null;
+    if (v !== 'selection') state.brouillon = null;
+  }
   $('#view').innerHTML = VIEWS[v]();
   const bandeau = bandeauTexte();
   $('#bandeau').textContent = bandeau;
@@ -29,11 +36,26 @@ export function render() {
   badge.hidden = n === 0;
   badge.textContent = String(n);
   $('#acctLabel').textContent = state.user?.prenom || 'Compte';
+  // Pastille : un colis est en route
+  const colis = colisEnRoute();
+  document.querySelectorAll<HTMLElement>('[data-colis]').forEach((el) => {
+    el.hidden = colis === 0;
+    el.textContent = String(colis);
+  });
+  $('#btnCompte').setAttribute(
+    'aria-label',
+    colis ? `Compte, ${colis} colis en route` : 'Compte',
+  );
   if (state.prev !== v) {
     window.scrollTo(0, 0);
     if (state.prev !== null) $('#view').focus({ preventScroll: true });
   }
   state.prev = v;
+}
+
+export function fermerMenu() {
+  document.getElementById('menuCompte')?.classList.remove('ouvert');
+  document.getElementById('btnCompte')?.setAttribute('aria-expanded', 'false');
 }
 
 export function go(v: string) {

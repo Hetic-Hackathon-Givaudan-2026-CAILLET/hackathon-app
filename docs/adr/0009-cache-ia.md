@@ -34,14 +34,19 @@ Nous choisissons l'option 3.
 - Interface : bandeau de démonstration, origine sous chaque réponse, message hors
   démo avec des phrases à essayer, phrases préparées cliquables près des champs
   de saisie et page « À propos ».
-- Entrées : 16 messages de démonstration (7 demandes, 2 ajustements, 4
+- Entrées : 18 messages de démonstration (8 demandes, 3 demandes modifiées, 4
   questions sur une sélection, 2 questions générales, 1 salutation), dans
   `api/cache/parcours-demo.json`, lu à la fois par le site et par le script. Ils
-  demandent 36 réponses du modèle.
+  demandent 42 réponses du modèle.
+- Demande modifiée : le visiteur ajoute des mots préparés à sa propre phrase,
+  qui est relue en entier. Une phrase réécrite autrement sort de la
+  démonstration.
 
 Le 2026-12-01, le nom du modèle a été ajouté à la clé par un script temporaire,
 sans changer les réponses. Le même jour, le cache est passé de plus de 200
 réponses à 36 : seuls les messages les plus cohérents à la relecture sont gardés.
+Puis le parcours du test utilisateur a été ajouté, sans changer les réponses
+déjà enregistrées.
 
 ## Modèle utilisé pour le cache
 

@@ -98,7 +98,8 @@ est inchangé.
 - Base : `db/init/` n'est pas joué chez Neon. Les six scripts sont appliqués une
   fois, dans l'ordre, avec
   `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f <script>`. Données synthétiques
-  uniquement.
+  uniquement. Exception : l'API rejoue au démarrage les ajouts arrivés ensuite
+  ([ADR 0011](0011-echantillons-et-estimation.md)).
 - IA : le cache de l'ADR 0009. Seules les demandes préparées reçoivent une
   réponse du modèle ; pour les autres, le site le dit et se rabat sur des règles
   et des mots-clés.

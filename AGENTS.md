@@ -16,6 +16,7 @@ Les décisions d'architecture sont dans `docs/adr/`. Les citer (par numéro) qua
 - [ADR 0008](docs/adr/0008-deploiement.md) (proposée) : une image (`Dockerfile`) sur Render, déployée depuis `main`, base PostgreSQL chez Neon.
 - [ADR 0009](docs/adr/0009-cache-ia.md) (proposée) : en ligne, les réponses du modèle sont rejouées depuis `api/cache/reponses-ia.json`, jamais modifiées à la main, et leur origine est affichée.
 - [ADR 0010](docs/adr/0010-modele-unique.md) (proposée) : un seul modèle de langage (`AI_MODEL`, `qwen2.5:3b`) qui comprend, lit et répond (`api/src/assistant.ts`, routes `/api/assistant`) ; le calcul choisit les formules. Remplace `llama3.2:1b` des ADR 0002 et 0004 et `RECO_MODEL` de l'ADR 0007.
+- [ADR 0011](docs/adr/0011-echantillons-et-estimation.md) (proposée) : kit d'échantillons, quantités estimées avec des valeurs de diffusion simulées, et `db/init/007` rejoué par l'API au démarrage.
 
 Le contrat de l'API est `openapi.yaml` : le mettre à jour avec les routes.
 
@@ -23,8 +24,8 @@ Le contrat de l'API est `openapi.yaml` : le mettre à jour avec les routes.
 
 - `api/` : API Express en TypeScript (`api/src/index.ts`).
 - `web/` : front Vite en TypeScript.
-- `db/init/` : scripts SQL joués au premier démarrage de la base (`001-schema.sql`, `002-seed.sql`, …). `006-givaudan-seed.sql` est généré depuis `ai/`, ne pas le modifier à la main. `db/data/` contient les données locales et est ignoré par git.
-- `ai/` : service Python, hors de l'application principale (ADR 0004).
+- `db/init/` : scripts SQL joués au premier démarrage de la base (`001-schema.sql`, `002-seed.sql`, …). `006-givaudan-seed.sql` est généré depuis `ai/`, ne pas le modifier à la main. `007-retours-demo.sql`, qui ne fait qu'ajouter, est aussi rejoué au démarrage de l'API (ADR 0011). `db/data/` contient les données locales et est ignoré par git.
+- `ai/` : service Python, hors de l'application principale (ADR 0005).
 - `compose.yaml` : stack de développement (`dev` et `db`).
 - `Dockerfile` : image de production, dont l'API sert aussi `web/dist`.
 - `api/cache/` : réponses enregistrées du modèle et parcours de démonstration (ADR 0009).

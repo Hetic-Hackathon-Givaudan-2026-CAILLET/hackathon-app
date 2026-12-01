@@ -9,11 +9,11 @@ const API = process.env.API_URL ?? 'http://localhost:3000';
 
 const fichier = (nom: string) => new URL(`../cache/${nom}`, import.meta.url);
 // La même liste que celle que le site propose (GET /api/demo)
-const { demandes, ajustements, suites, questions, salutations } = JSON.parse(
+const { demandes, modifications, suites, questions, salutations } = JSON.parse(
   readFileSync(fichier('parcours-demo.json'), 'utf8'),
 ) as {
   demandes: string[];
-  ajustements: Record<string, string[]>;
+  modifications: Record<string, string[]>;
   suites: string[];
   questions: string[];
   salutations: string[];
@@ -86,9 +86,12 @@ for (const demande of demandes) {
 for (const message of [...salutations, ...questions]) {
   await echange(message);
 }
-// Un ajustement, à partir de la sélection de départ
-for (const [base, ajouts] of Object.entries(ajustements)) {
-  for (const ajout of ajouts) await echange(ajout, selections.get(base));
+// Demande modifiée : le visiteur ajoute des mots à sa propre phrase, qui est
+// relue en entier. Même assemblage que le site (web/src/origine.ts, completer).
+for (const [base, ajouts] of Object.entries(modifications)) {
+  for (const ajout of ajouts) {
+    await echange(`${base.replace(/[.\s]+$/, '')}. ${ajout}`);
+  }
 }
 // Questions sur une sélection : répondues par le calcul, une seule sélection
 // suffit pour enregistrer la compréhension du message

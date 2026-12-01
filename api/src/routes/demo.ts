@@ -6,8 +6,9 @@ import { origine } from '../ai.js';
 export const demo = Router();
 
 // Parcours de démonstration préparés (ADR 0009) : le site les propose près des
-// champs de saisie. `demandes` ouvrent une sélection, `ajustements` et `suites`
-// (questions) la complètent, `questions` se posent avant toute sélection.
+// champs de saisie. `demandes` ouvrent une sélection. `modifications` sont les
+// mots ajoutés à la phrase d'une demande pour la modifier. `suites` sont les
+// questions sur une sélection, `questions` celles posées avant toute sélection.
 const parcours = JSON.parse(
   readFileSync(
     fileURLToPath(new URL('../../cache/parcours-demo.json', import.meta.url)),
@@ -15,8 +16,8 @@ const parcours = JSON.parse(
   ),
 ) as {
   demandes: string[];
-  // Ajustements préparés, par demande de départ
-  ajustements: Record<string, string[]>;
+  // Compléments préparés, par demande de départ
+  modifications: Record<string, string[]>;
   suites: string[];
   questions: string[];
 };
