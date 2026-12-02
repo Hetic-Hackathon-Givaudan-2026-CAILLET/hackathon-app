@@ -18,7 +18,9 @@ LE PARCOURS PRINCIPAL
 
 Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant
 
-   -> éprouvettes, puis 3 cartes de dos qui scintillent
+   -> éprouvettes, puis 3 cartes de dos qui scintillent ; les 3 curseurs
+      montent en fondu sous les cartes (chaleureux/raffiné, etc. : ils
+      changent selon la phrase)
    -> passer la souris sur chacune pour la révéler
    -> AP Roll-on UR1007 78 %, Mango peach 78 %, Feminine FG1006 71 %
    -> sous les cartes : la phrase et « Ce que l'outil a compris »
@@ -32,8 +34,9 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    -> comparer avec la pastille « Version d'origine », puis revenir
    -> ici, l'explication est écrite par le site, sans IA (le dire si demandé)
 
-4. CURSEURS (facultatif) : en déplacer un. Les cartes se retournent, puis se
-   dévoilent seules au relâchement.
+4. CURSEURS (facultatif) : en tirer un sans le lâcher. Les cartes se
+   retournent et le mot visé grossit. Au relâchement : éprouvettes, puis les
+   cartes se dévoilent seules. La mention devient « Curseurs réglés à la main ».
 
 5. KIT : « Recevoir mes échantillons »
    Boutique : Atelier Floc

@@ -41,7 +41,8 @@ async function load() {
     state.origine = recherche.origine;
     state.actuelle = recherche.actuelle;
     applyDerived(derive(recherche.desc));
-    setReco(recherche.actuelle.data, recoDescription(), true);
+    const { data, reglage } = recherche.actuelle;
+    setReco(data, recoDescription(), true, reglage);
     garderRecherche(recherche);
   }
 }
