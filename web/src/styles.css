@@ -2671,9 +2671,46 @@ h6 {
 /* US-55 : prix d'un flacon près du nom sur les cartes ; prix, quantité et
    sous-total sur chaque ligne du panier */
 .flip-flacon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
   font-size: var(--t-12);
-  color: var(--text);
+  line-height: 1.2;
+  color: var(--text2);
   white-space: nowrap;
+}
+.flip-flacon b {
+  font-size: var(--t-14);
+  font-weight: 500;
+  color: var(--text);
+}
+.flip-actions {
+  flex-wrap: nowrap;
+}
+
+/* Titre de l'accueil : « parfum » et « boutique » se soulignent d'un trait qui
+   se trace, l'un après l'autre */
+.mot-effet {
+  background: linear-gradient(currentcolor, currentcolor) no-repeat 0 100% / 0
+    2px;
+  padding-bottom: 2px;
+  animation: trace-mot 0.8s cubic-bezier(0.45, 0, 0.2, 1) 0.5s forwards;
+}
+.mot-effet + .mot-effet,
+.mot-effet:last-of-type {
+  animation-delay: 1s;
+}
+@keyframes trace-mot {
+  to {
+    background-size: 100% 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mot-effet {
+    animation: none;
+    background-size: 100% 2px;
+  }
 }
 .line-achat {
   display: flex;
