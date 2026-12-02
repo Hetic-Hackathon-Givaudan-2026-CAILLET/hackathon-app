@@ -46,7 +46,6 @@ export const state = {
   kitConfirme: null as string | null,
   // Réponses qui servent à estimer les quantités. Texte vide : pas de réponse
   estimation: {
-    surface: '',
     mois: 3,
     equipe: '' as '' | 'oui' | 'non',
     nombre: '1',

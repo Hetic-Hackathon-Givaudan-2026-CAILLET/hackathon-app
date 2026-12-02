@@ -233,7 +233,7 @@ function majEstimations() {
 }
 
 function saisirEstimation(champ: HTMLInputElement) {
-  const cle = champ.dataset.est as 'surface' | 'mois' | 'nombre';
+  const cle = champ.dataset.est as 'mois' | 'nombre';
   if (cle === 'mois') state.estimation.mois = Number(champ.value);
   else state.estimation[cle] = champ.value;
   majEstimations();
