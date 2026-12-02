@@ -2730,3 +2730,25 @@ h6 {
   opacity: 0.35;
   cursor: default;
 }
+
+/* Petite flèche à côté de « Votre demande » : elle montre que le bloc s'ouvre,
+   et se retourne quand il est ouvert */
+.demande-titre {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.demande-fleche {
+  flex: none;
+  color: var(--text2);
+  transition: transform 0.3s ease;
+}
+.demande:hover .demande-fleche,
+.demande:focus-within .demande-fleche {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .demande-fleche {
+    transition: none;
+  }
+}
