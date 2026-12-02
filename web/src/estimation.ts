@@ -111,17 +111,6 @@ export function estimationLigneHTML() {
     <details class="est-detail"><summary>Voir le détail du calcul</summary><ul><li><b>Nombre de diffuseurs :</b> ${diffuseurs}.</li><li><b>Jours de diffusion :</b> ${d.joursParMois} jours par mois, soit ${r.jours} jours sur ${dureeLabel(s.mois)}.</li><li><b>Parfum consommé :</b> un diffuseur utilise de ${nombre(d.mlParJourMin, 2)} à ${nombre(d.mlParJourMax, 2)} ml (millilitres) par jour. Avec ${appareils(r.utilises)} pendant ${r.jours} jours, cela fait ${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml.</li><li><b>Coût par mois :</b> la quantité d’un mois multipliée par le prix du litre (${nombre(d.prixLitre)} €).</li><li><b>À savoir :</b> chaque parfum est calculé comme s’il était diffusé seul. Ces chiffres sont inventés pour la démonstration : ils ne viennent ni de Givaudan ni d’un fabricant de diffuseurs, et aucun prix ne vous engage.</li></ul></details>`;
 }
 
-// Sur chaque carte : la quantité et le prix pour la durée choisie, au millilitre
-// près (US-52). Les chiffres suivent la phrase d'estimation.
-export function prixCarteHTML() {
-  const d = state.diffusion;
-  const s = saisie();
-  if (!d || 'manque' in s) return '';
-  const r = estimer(d, s.surface, s.mois, s.installes);
-  const ml = d.prixLitre / 1000;
-  return `<span>${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml pour ${dureeLabel(s.mois)}</span><span>${nombre(r.mlMin * ml)} à ${nombre(r.mlMax * ml)} € · ${nombre(ml, 2)} € le ml</span>`;
-}
-
 // La fin de la phrase d'estimation : le nombre de flacons
 function resumeHTML() {
   const d = state.diffusion;
@@ -158,9 +147,6 @@ export function majEstimations() {
   document
     .querySelectorAll('[data-est-ligne]')
     .forEach((el) => (el.innerHTML = estimationLigneHTML()));
-  document
-    .querySelectorAll('[data-est-carte]')
-    .forEach((el) => (el.innerHTML = prixCarteHTML()));
   document
     .querySelectorAll('[data-est-resume]')
     .forEach((el) => (el.innerHTML = resumeHTML()));

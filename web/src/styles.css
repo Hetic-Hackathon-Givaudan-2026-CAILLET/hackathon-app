@@ -1662,9 +1662,6 @@ input[type='range']::-moz-range-thumb {
   padding: 16px;
   flex: 1;
 }
-.flip-name {
-  font-size: var(--t-18);
-}
 .flip-actions {
   display: flex;
   flex-wrap: wrap;
@@ -2343,8 +2340,7 @@ input[type='range']::-moz-range-thumb {
 .line h3,
 .otop h3,
 .article h2,
-.reco-head h3,
-.flip-name {
+.reco-head h3 {
   font-size: var(--t-18);
 }
 .kit h3 {
@@ -2392,7 +2388,6 @@ h5,
 h6 {
   padding-bottom: 1rem;
 }
-.flip-name,
 .reco-head h3,
 .line h3,
 .otop h3,
@@ -2514,18 +2509,6 @@ h6 {
 .est-erreur[hidden] {
   display: none;
 }
-.flip-prix {
-  display: flex;
-  flex-direction: column;
-  margin: 6px 0 0;
-  font-size: var(--t-12);
-  line-height: 1.35;
-  color: var(--text);
-}
-.flip-prix:empty {
-  display: none;
-}
-
 /* Curseurs centrés dans la page */
 .reco-curseurs {
   width: 100%;
@@ -2568,7 +2551,7 @@ h6 {
   min-height: 0;
 }
 .flip-photo {
-  height: clamp(44px, 10.5vh, 120px);
+  height: clamp(60px, 15vh, 175px);
 }
 .flip-info {
   padding: clamp(8px, 1.8vh, 16px) 16px;
@@ -2601,17 +2584,13 @@ h6 {
   .flip-info .hint {
     line-height: 1.2;
   }
-  .flip-prix {
-    margin-top: 2px;
-    line-height: 1.25;
-  }
 }
 @media (max-height: 600px) and (min-width: 701px) {
   .reco-panneau h2 {
     display: none;
   }
   .flip-photo {
-    height: 36px;
+    height: 56px;
   }
 }
 
@@ -2671,9 +2650,88 @@ h6 {
 /* US-55 : prix d'un flacon près du nom sur les cartes ; prix, quantité et
    sous-total sur chaque ligne du panier */
 .flip-flacon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0 4px;
+  min-width: 0;
+  margin-left: auto;
   font-size: var(--t-12);
+  line-height: 1.2;
+  text-align: right;
   color: var(--text);
-  white-space: nowrap;
+}
+.flip-flacon b {
+  font-size: var(--t-16);
+  font-weight: 600;
+}
+.flip-actions {
+  align-items: center;
+}
+/* US-56 : le nom se pose sur l'image, en haut à gauche, sur un dégradé sombre
+   qui le garde lisible sur une image claire comme sombre (blanc sur au moins
+   #595959 : plus de 7:1) ; deux lignes au plus */
+.flip-photo {
+  position: relative;
+  overflow: hidden;
+}
+.flip-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgb(0 0 0 / 70%) 0%,
+    rgb(0 0 0 / 55%) 35%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+.flip-nom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: var(--t-18);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.flip-actions {
+  flex-wrap: nowrap;
+}
+
+/* Titre de l'accueil : « parfum » et « boutique » se soulignent d'un trait qui
+   se trace, l'un après l'autre */
+.mot-effet {
+  background: linear-gradient(currentcolor, currentcolor) no-repeat 0 100% / 0
+    2px;
+  padding-bottom: 2px;
+  animation: trace-mot 0.8s cubic-bezier(0.45, 0, 0.2, 1) 0.5s forwards;
+}
+.mot-effet + .mot-effet,
+.mot-effet:last-of-type {
+  animation-delay: 1s;
+}
+@keyframes trace-mot {
+  to {
+    background-size: 100% 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mot-effet {
+    animation: none;
+    background-size: 100% 2px;
+  }
 }
 .line-achat {
   display: flex;
@@ -2692,4 +2750,26 @@ h6 {
 .qty button:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+/* Petite flèche à côté de « Votre demande » : elle montre que le bloc s'ouvre,
+   et se retourne quand il est ouvert */
+.demande-titre {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.demande-fleche {
+  flex: none;
+  color: var(--text2);
+  transition: transform 0.3s ease;
+}
+.demande:hover .demande-fleche,
+.demande:focus-within .demande-fleche {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .demande-fleche {
+    transition: none;
+  }
 }

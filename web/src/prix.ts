@@ -26,3 +26,12 @@ export function prixFlaconHTML() {
   const p = prixFlacon();
   return p === null ? SUR_DEMANDE : `${euros(p)} / flacon ${FLACON_ML} ml`;
 }
+
+// Sur la carte, à droite du bouton : montant, puis « / flacon 100 ml » qui passe
+// dessous quand la place manque
+export function prixCarteFlaconHTML() {
+  const p = prixFlacon();
+  return p === null
+    ? `<b>${SUR_DEMANDE}</b>`
+    : `<b>${euros(p)}</b> <span>/ flacon ${FLACON_ML} ml</span>`;
+}

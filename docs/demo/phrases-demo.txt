@@ -8,7 +8,7 @@ comptent pas pour retrouver une réponse, mais les mots comptent.
 
 Avant de commencer : fenêtre de navigation privée (aucune ancienne recherche ni
 ancien kit), puis « Trouver une fragrance ».
-L'accueil montre le titre « C’est donner un parfum à votre boutique » juste au-dessus
+L'accueil montre le titre « Donner un parfum à votre boutique » juste au-dessus
 du chat, sous l'en-tête blanc (pas de bandeau noir).
 
 
@@ -63,11 +63,10 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    -> cliquer « 1 diffuseur », taper 3 (Entrée valide, Échap annule) ; 0 ou 51
       affichent « Indiquez un nombre de diffuseurs entre 1 et 50. »
    -> « Sans diffuseur ? » : ouvre directement la page « Comment bien choisir son diffuseur ? »
-   Sur chaque carte : « 117 à 195 ml pour 3 mois » et « 21 à 35 € · 0,18 € le ml »,
-   qui suivent la phrase.
    Puis ouvrir le panier : l'article choisi et le prix estimé s'y retrouvent.
 
-   Prix : chaque carte affiche « 18,00 € / flacon 100 ml » près du nom. Dans le
+   Cartes : le nom est posé sur l'image, en haut à gauche ; le prix « 18,00 € /
+   flacon 100 ml » est à droite du bouton « Ajouter au panier ». Dans le
    panier : prix du flacon, quantité (− / +), sous-total par ligne et total.
 
    « Votre demande » : en bas de la page, réduite à son titre ; elle se déplie

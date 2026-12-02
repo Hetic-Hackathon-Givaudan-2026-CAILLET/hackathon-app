@@ -113,7 +113,7 @@ function demandeInner() {
       )
     : [];
   // Le titre reste seul à l'écran : le reste se déplie au survol ou au focus
-  return `<div class="demande-tete"><label for="desc" class="lbl">Votre demande</label><span class="hint demande-aide" aria-hidden="true">Survolez ou touchez pour modifier</span></div>
+  return `<div class="demande-tete"><span class="demande-titre"><label for="desc" class="lbl">Votre demande</label><svg class="demande-fleche" aria-hidden="true" viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg></span><span class="hint demande-aide" aria-hidden="true">Survolez ou touchez pour modifier</span></div>
     <div class="demande-corps"><div class="demande-corps-int"><div class="prompt${edition ? '' : ' fige'}"><textarea id="desc" rows="${lignes}" placeholder="Décrivez votre boutique et l’ambiance recherchée"${edition ? '' : ' readonly'}>${esc(phrase)}</textarea>
       <div class="prompt-foot"><span class="hint">${edition ? 'Entrée pour envoyer · Maj + Entrée pour un retour à la ligne' : state.vueOrigine ? 'Votre première version, pour comparer' : ''}</span><span class="prompt-actions">${actions}</span></div></div>
     ${ajouts.length ? `<div class="chips suggestions"><span>Ajouter à votre phrase :</span>${ajouts.map((a) => `<button type="button" class="chip" data-act="completer" data-texte="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>` : ''}</div></div>`;
