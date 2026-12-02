@@ -5,7 +5,6 @@ import {
   demandesDeDepart,
   exemplesProposes,
   horsDemoHTML,
-  info,
   modificationsDisponibles,
   suitesDisponibles,
 } from './origine';
@@ -49,7 +48,7 @@ function replyInner() {
     return chargementHTML('L’assistant rédige sa réponse…', 'compact');
   }
   const reponse = state.reply
-    ? `<p class="reply"><span class="sr">Assistant : </span>${esc(state.reply)}</p>${state.replyOrigine ? info(state.replyOrigine) : ''}`
+    ? `<p class="reply"><span class="sr">Assistant : </span>${esc(state.reply)}</p>`
     : '';
   if (!state.horsDemo) return reponse;
   const selection = document.body.dataset.view === 'selection';

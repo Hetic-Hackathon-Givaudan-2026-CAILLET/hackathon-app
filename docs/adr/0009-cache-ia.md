@@ -31,9 +31,10 @@ Nous choisissons l'option 3.
 - Transparence : l'API indique l'origine de chaque réponse du modèle (`source` :
   `cache` ou `direct`, avec le modèle et la date) et signale une demande absente
   (`horsCache`). Le contrat est décrit dans [openapi.yaml](../../openapi.yaml).
-- Interface : bandeau de démonstration, origine sous chaque réponse, message hors
-  démo avec des phrases à essayer, phrases préparées cliquables près des champs
-  de saisie et page « À propos ».
+- Interface : l'origine des réponses est dite dans la page « À propos » ; le
+  bandeau et les mentions sous les réponses ont été retirés à la demande de
+  l'équipe produit (US-49). Message hors démo avec des phrases à essayer, phrases
+  préparées cliquables près des champs de saisie.
 - Entrées : 18 messages de démonstration (8 demandes, 3 demandes modifiées, 4
   questions sur une sélection, 2 questions générales, 1 salutation), dans
   `api/cache/parcours-demo.json`, lu à la fois par le site et par le script. Ils

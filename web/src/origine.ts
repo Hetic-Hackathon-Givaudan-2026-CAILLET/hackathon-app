@@ -1,25 +1,10 @@
 import { pli } from './pli';
 import { state } from './state';
-import type { Origine } from './types';
 import { esc } from './util';
 
-// Ce que le visiteur voit est dit (ADR 0009) : source de chaque réponse, demande
-// hors démonstration et phrases préparées. Tout vient de l'API.
-
-const jour = (iso: string) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', {
-    day: 'numeric',
-    month: 'long',
-  });
-
-export function libelleOrigine({ source, modele, date }: Origine) {
-  if (source === 'direct') return `Générée en direct · modèle ${modele}`;
-  return [
-    'Réponse pré-calculée',
-    `modèle ${modele}`,
-    ...(date ? [jour(date)] : []),
-  ].join(' · ');
-}
+// Demande hors démonstration et phrases préparées. Tout vient de l'API. La
+// source des réponses n'est plus affichée sous les réponses : elle reste dite
+// dans « À propos » (ADR 0009).
 
 export const info = (texte: string) =>
   `<p class="origine"><span aria-hidden="true">ⓘ</span> ${esc(texte)}</p>`;
