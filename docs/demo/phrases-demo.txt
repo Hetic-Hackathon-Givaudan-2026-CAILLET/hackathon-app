@@ -63,7 +63,10 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    -> cliquer « 1 diffuseur », taper 3 (Entrée valide, Échap annule) ; 0 ou 51
       affichent « Indiquez un nombre de diffuseurs entre 1 et 50. »
    -> « Sans diffuseur ? » : ouvre directement la page « Comment bien choisir son diffuseur ? »
-   Puis ouvrir le panier : l'article choisi et le prix estimé s'y retrouvent.
+   Puis « Ajouter au panier » : la quantité vient de la phrase (3 mois, 1 diffuseur
+   -> 2 flacons, 6 mois -> 4 flacons, sans diffuseur -> 1 flacon). Dans le panier :
+   « 2 flacons · 200 ml » et « Environ 3 mois » ; − / + par flacon de 100 ml
+   (3 flacons -> environ 4 mois, 1 flacon -> environ 1 mois).
 
    Cartes : le nom est posé sur l'image, en haut à gauche ; le prix « 18,00 € /
    flacon 100 ml » est à droite du bouton « Ajouter au panier ». Dans le

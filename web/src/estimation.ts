@@ -111,6 +111,33 @@ export function estimationLigneHTML() {
     <details class="est-detail"><summary>Voir le détail du calcul</summary><ul><li><b>Nombre de diffuseurs :</b> ${diffuseurs}.</li><li><b>Jours de diffusion :</b> ${d.joursParMois} jours par mois, soit ${r.jours} jours sur ${dureeLabel(s.mois)}.</li><li><b>Parfum consommé :</b> un diffuseur utilise de ${nombre(d.mlParJourMin, 2)} à ${nombre(d.mlParJourMax, 2)} ml (millilitres) par jour. Avec ${appareils(r.utilises)} pendant ${r.jours} jours, cela fait ${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml.</li><li><b>Coût par mois :</b> la quantité d’un mois multipliée par le prix du litre (${nombre(d.prixLitre)} €).</li><li><b>À savoir :</b> chaque parfum est calculé comme s’il était diffusé seul. Ces chiffres sont inventés pour la démonstration : ils ne viennent ni de Givaudan ni d’un fabricant de diffuseurs, et aucun prix ne vous engage.</li></ul></details>`;
 }
 
+// Consommation d'un mois, en ml, au haut de la fourchette ; null sans diffuseur
+function consommationMensuelleMax(): number | null {
+  const d = state.diffusion;
+  const s = saisie();
+  if (!d || 'manque' in s || s.installes === null) return null;
+  return s.installes * d.mlParJourMax * d.joursParMois;
+}
+
+// Nombre de flacons à l'ajout au panier (US-57) : le haut de la fourchette de la
+// phrase d'estimation, arrondi au flacon supérieur. Sans diffuseur : un flacon.
+export function flaconsConseilles() {
+  const d = state.diffusion;
+  const s = saisie();
+  if (!d || 'manque' in s || s.installes === null) return 1;
+  const r = estimer(d, s.surface, s.mois, s.installes);
+  return Math.min(99, Math.max(1, Math.ceil(r.mlMax / FLACON_ML)));
+}
+
+// Pour combien de temps la quantité du panier suffit, arrondi au mois inférieur
+export function dureeCouverte(ml: number) {
+  const mensuel = consommationMensuelleMax();
+  if (mensuel === null)
+    return 'Un diffuseur est nécessaire pour estimer la durée';
+  const mois = Math.floor(ml / mensuel + 1e-9);
+  return mois < 1 ? 'Moins d’un mois' : `Environ ${mois} mois`;
+}
+
 // La fin de la phrase d'estimation : le nombre de flacons
 function resumeHTML() {
   const d = state.diffusion;
