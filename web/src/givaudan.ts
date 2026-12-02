@@ -341,8 +341,6 @@ function majResultats(data: RecoResult) {
   if (cartes) cartes.innerHTML = cartesHTML(data);
   const origine = document.getElementById('reco-origine');
   if (origine) origine.innerHTML = info(lecture());
-  const kit = document.getElementById('reco-kit');
-  if (kit) kit.innerHTML = kitHTML(data);
   const bas = document.getElementById('reco-ingredients');
   if (bas) bas.innerHTML = ingredientsInnerHTML();
 }
@@ -432,8 +430,8 @@ export function fermerDetails() {
   document.getElementById('details')?.remove();
 }
 
-// L'échantillon, avant la commande en volume : c'est la proposition mise en avant
-function kitHTML(d: RecoResult) {
+// L'échantillon, proposé au moment de la commande (panier)
+export function kitHTML(d: RecoResult) {
   const ids = d.formules.map((f) => f.produit_id);
   const kit = state.kits.find((k) => ids.every((id) => k.items.includes(id)));
   if (kit) {
@@ -488,8 +486,7 @@ function recoInnerHTML() {
   // Les cartes d'abord, les curseurs montent dessous ; sur petit écran, ils
   // passent au-dessus pour que les cartes restent visibles pendant le réglage
   return `<div class="reco-corps">${head}<div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML(reco.data)}</div><div id="reco-attente"></div></div>
-    <div class="reco-panneau${classeEntree()}"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-origine">${info(lecture())}</div></div>
-    <div id="reco-kit">${kitHTML(reco.data)}</div></div>`;
+    <div class="reco-panneau${classeEntree()}"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-origine">${info(lecture())}</div></div></div>`;
 }
 
 // Curseurs du modèle, formules Givaudan recommandées et ingrédients

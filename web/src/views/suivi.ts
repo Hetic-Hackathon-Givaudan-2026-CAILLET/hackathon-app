@@ -79,5 +79,5 @@ export function suivi() {
   const echantillons = state.kits.length
     ? `<h2 class="suivi-titre">Mes échantillons</h2><div class="orders">${kits()}</div><h2 class="suivi-titre">Mes commandes</h2>`
     : '';
-  return `<h1 style="margin-bottom:28px">Suivi des commandes</h1>${echantillons}<div class="orders">${cards || vide}</div>`;
+  return `<h1 style="margin-bottom:12px">Suivi des commandes</h1>${echantillons}<div class="orders">${cards || vide}</div>`;
 }

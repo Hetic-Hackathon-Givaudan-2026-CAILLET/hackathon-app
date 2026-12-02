@@ -6,7 +6,7 @@ import { setReco } from './givaudan';
 import { chargementHTML } from './loader';
 import { garderRecherche, relireRecherche } from './memoire';
 import { applyDerived, derive } from './recommend';
-import { render } from './render';
+import { majEntete, render } from './render';
 import { recoDescription, resetSearch, state } from './state';
 import { $, esc } from './util';
 
@@ -64,6 +64,7 @@ async function start() {
   }
   bindEvents();
   window.addEventListener('hashchange', render);
+  window.addEventListener('scroll', majEntete, { passive: true });
   render();
 }
 
