@@ -1,5 +1,4 @@
 import { catalog } from './catalog';
-import { imageProduit } from './images';
 import { chargementHTML } from './loader';
 import {
   completer,
@@ -17,11 +16,8 @@ import { esc } from './util';
 // Image du produit : la photo de la fragrance, la même que sur sa carte. Sans
 // photo, un visuel par défaut garde la mise en page.
 export function photo(p: Product, cls = '') {
-  const img = p.image
-    ? { src: p.image, focus: p.imageFocus }
-    : imageProduit(p.id);
-  return img
-    ? `<div class="photo ${cls}"><img src="${img.src}" style="object-position:${img.focus ?? '50% 50%'}" alt="${esc(p.name)}"></div>`
+  return p.image
+    ? `<div class="photo ${cls}"><img src="${esc(p.image)}" style="object-position:${esc(p.imageFocus ?? '50% 50%')}" alt="${esc(p.name)}"></div>`
     : `<div class="photo ph ${cls}"><span>${esc(p.tags[0] ?? p.name)}</span></div>`;
 }
 

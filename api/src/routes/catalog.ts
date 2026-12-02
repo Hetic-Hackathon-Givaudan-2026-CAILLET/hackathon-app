@@ -12,11 +12,16 @@ catalog.get('/catalog', async (_req, res) => {
         `SELECT id, left_pole AS left, right_pole AS right, short_name AS name
          FROM axes ORDER BY id`,
       ),
-      // Les produits sont les formules Givaudan (db/init/006, issu de ai/data/raw)
+      // Les parfums : le catalogue de l'équipe (db/init/008), avec leur position
+      // sur chacun des six axes (v, dans l'ordre de la table axes). Les formules
+      // Givaudan de 006 n'ont pas de position : elles ne sont pas proposées.
       db.query(
-        `SELECT id, name, ref, description AS desc, tags,
-                image, image_focus AS "imageFocus"
-         FROM products WHERE active ORDER BY position`,
+        `SELECT p.id, p.name, p.ref, p.description AS desc, p.tags,
+                p.image, p.image_focus AS "imageFocus",
+                COALESCE(array_agg(s.score::float8 ORDER BY s.axis_id)
+                  FILTER (WHERE s.axis_id IS NOT NULL), '{}') AS v
+         FROM products p LEFT JOIN product_scores s ON s.product_id = p.id
+         WHERE p.active GROUP BY p.id ORDER BY p.position`,
       ),
       db.query(
         `SELECT label, pattern, flags, axes, vals, is_default AS "isDefault"

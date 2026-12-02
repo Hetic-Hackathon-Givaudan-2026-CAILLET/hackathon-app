@@ -1,5 +1,4 @@
-import { ensureReco, fermerDetails } from './givaudan';
-import { bandeauTexte } from './origine';
+import { ensureReco } from './givaudan';
 import { recoDescription, state } from './state';
 import { colisEnRoute } from './suiviColis';
 import { $, esc } from './util';
@@ -16,15 +15,11 @@ export function render() {
   // Avant le gabarit : la zone de réponse dépend de la vue affichée
   document.body.dataset.view = v;
   if (state.prev !== v) {
-    fermerDetails();
     fermerMenu();
     if (v !== 'echantillons') state.kitConfirme = null;
     if (v !== 'selection') state.brouillon = null;
   }
   $('#view').innerHTML = VIEWS[v]();
-  const bandeau = bandeauTexte();
-  $('#bandeau').textContent = bandeau;
-  $('#bandeau').hidden = !bandeau;
   // Recommandation Givaudan de la demande affichée (chargée en arrière-plan)
   if (v === 'selection') ensureReco(recoDescription());
   document.querySelectorAll<HTMLElement>('.navbtn').forEach((b) => {

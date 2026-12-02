@@ -62,12 +62,6 @@ export function phrasesDemoHTML() {
     : '';
 }
 
-export function bandeauTexte() {
-  return state.demo?.source === 'cache'
-    ? 'Version de démonstration : certaines réponses de l’IA sont pré-calculées. En production, elles seraient générées en direct.'
-    : '';
-}
-
 // En mode cache, seuls les exemples préparés sont proposés : les autres
 // mèneraient à une réponse hors démonstration. Renvoie chaque exemple avec son
 // rang dans le catalogue.

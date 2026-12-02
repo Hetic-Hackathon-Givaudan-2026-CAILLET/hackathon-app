@@ -82,7 +82,14 @@ export function estimationLigneHTML() {
   const d = state.diffusion;
   const s = saisie();
   if (!d) return '<p class="hint">Estimation indisponible pour le moment.</p>';
-  if ('manque' in s) return `<p class="hint">${s.manque}</p>`;
+  if ('manque' in s) {
+    // Dans le panier, il n'y a plus de champ : on renvoie vers le simulateur
+    const lien =
+      document.body.dataset.view === 'panier'
+        ? ' <button type="button" class="linkbtn" data-act="go" data-to="selection">Renseigner ma quantité</button>'
+        : '';
+    return `<p class="hint">${s.manque}${lien}</p>`;
+  }
   const r = estimer(d, s.surface, s.mois, s.installes);
   const appareils = (n: number) => `${n} diffuseur${n > 1 ? 's' : ''}`;
   const alerte =
@@ -91,4 +98,25 @@ export function estimationLigneHTML() {
       : '';
   return `<dl class="est-chiffres"><div><dt>Diffuseurs ${s.installes === null ? 'à prévoir' : 'installés'}</dt><dd>${r.utilises}</dd></div><div><dt>Concentré pour ${s.mois} mois</dt><dd>${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml</dd></div><div><dt>Coût par mois</dt><dd>${nombre(r.coutMoisMin)} à ${nombre(r.coutMoisMax)} €</dd></div></dl>${alerte}
     <details class="est-detail"><summary>Voir le détail du calcul</summary><ul><li><b>Nombre de diffuseurs :</b> un diffuseur parfume environ ${d.surfaceParDiffuseur} m². Pour ${nombre(s.surface)} m², il en faut ${appareils(r.conseilles)}.</li><li><b>Jours de diffusion :</b> ${d.joursParMois} jours par mois, soit ${r.jours} jours sur ${s.mois} mois.</li><li><b>Parfum consommé :</b> un diffuseur utilise de ${nombre(d.mlParJourMin, 2)} à ${nombre(d.mlParJourMax, 2)} ml (millilitres) par jour. Avec ${appareils(r.utilises)} pendant ${r.jours} jours, cela fait ${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml.</li><li><b>Coût par mois :</b> la quantité d’un mois multipliée par le prix du litre (${nombre(d.prixLitre)} €).</li><li><b>À savoir :</b> chaque parfum est calculé comme s’il était diffusé seul. Ces chiffres sont inventés pour la démonstration : ils ne viennent ni de Givaudan ni d’un fabricant de diffuseurs, et aucun prix ne vous engage.</li></ul></details>`;
+}
+
+// Simulateur de quantité, sous les curseurs de la sélection : durée, diffuseur
+// (et combien) et surface, pour connaître le coût avant d'ajouter au panier
+export function simulateurHTML() {
+  const { surface, mois } = state.estimation;
+  return `<section class="simulateur" aria-labelledby="sim-titre"><h3 id="sim-titre">Estimer ma quantité</h3>
+    <div class="sim-champs">
+      <div class="field"><label for="est-surface">Surface (m²)</label><input id="est-surface" class="input court" type="number" min="1" step="any" inputmode="decimal" placeholder="20" value="${esc(surface || state.shop.surface)}" data-est="surface"></div>
+      <div class="field"><label for="est-mois">Durée</label><select id="est-mois" class="input court" data-est="mois">${DUREES.map((d) => `<option value="${d}"${d === mois ? ' selected' : ''}>${d} mois</option>`).join('')}</select></div>
+      ${questionDiffuseur()}
+    </div>
+    <div class="est" data-est-ligne aria-live="polite">${estimationLigneHTML()}</div>
+    <p class="hint">${MENTION_SIMULEE}</p></section>`;
+}
+
+// Redessine le simulateur sans toucher au reste de la sélection
+export function majSimulateur() {
+  const el = document.getElementById('reco-simulateur');
+  if (el) el.innerHTML = simulateurHTML();
+  return !!el;
 }

@@ -27,14 +27,15 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    -> une fois les 3 cartes retournées, les 3 curseurs se créent leur place
       AU-DESSUS des cartes (chaleureux/raffiné, etc. : ils changent selon la
       phrase)
-   -> AP Roll-on UR1007, Mango peach, Feminine FG1006
+      avec, juste dessous, le simulateur de quantité
+   -> Gingembre, Cannelle, Ambre
    -> sous les cartes : le bloc « Votre demande » (la phrase, avec les
       boutons « Modifier » et d'effacement, de même taille)
 
 2. AFFINER : « Modifier », puis le bouton
    « + Je voudrais quelque chose de plus boisé », puis
    « Mettre à jour ma sélection »
-   -> AP Roll-on UR1007, Masculine MM1006, Feminine FM1006
+   -> Fève tonka, Cèdre, Ambre
 
 3. CURSEURS (facultatif) : en tirer un sans le lâcher. Les cartes se
    retournent et le mot visé grossit. Au relâchement : éprouvettes, puis les
@@ -56,10 +57,12 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
       « Expédié », puis « Reçu »
    -> « Reçu le ... » et « Ajouter au panier »
 
-7. PANIER : revenir au panier
+7. SIMULATEUR DE QUANTITÉ : sous les curseurs de la sélection
    Surface : 20 m² ; durée : 3 mois ; diffuseur : Non
    -> 1 diffuseur à prévoir, 117 à 195 ml, 7 à 12 € par mois
    -> ouvrir « Voir le détail du calcul »
+   Puis ouvrir le panier : l'article choisi et le prix estimé s'y retrouvent,
+   sans le simulateur
 
 
 =====================================================================
@@ -68,21 +71,21 @@ AUTRES PHRASES PRÉPARÉES (en réserve)
 Cliquer sur « Trouver une fragrance » avant chacune.
 
 Je tiens un café et je veux une odeur chaleureuse et gourmande
-   -> Blueberry muffin
-   ajout préparé : « plus intense » -> Blueberry muffin
+   -> Caramel, Vanille, Cannelle
+   ajout préparé : « plus intense » -> Cannelle, Gingembre, Ambre
 Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.
-   -> Shower gel GM1006
-   ajout préparé : « plus frais » -> Shampoo HR1009
+   -> Figue, Rose poudrée, Fleur d’oranger
+   ajout préparé : « plus frais » -> Fleur d’oranger, Thé vert, Bergamote
 Je tiens une pharmacie et je veux une odeur propre et très discrète
-   -> Key Lime cream
+   -> Figue, Thé vert, Fleur d’oranger
 Je gère un hôtel et je veux une odeur propre et fraîche dans le hall
-   -> Key Lime cream
+   -> Mandarine, Figue, Thé vert
 Je tiens une boutique de thés et je veux une ambiance fraîche et délicate
-   -> Key Lime cream
+   -> Figue, Mandarine, Fleur d’oranger
 Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges
-   -> Blueberry muffin
+   -> Caramel, Cannelle, Fève tonka
 Je veux une ambiance gourmande et intense
-   -> Blueberry muffin
+   -> Cannelle, Gingembre, Ambre
 
 Sur l'accueil, toutes les phrases sont aussi cliquables dans
 « Phrases de la démo ».

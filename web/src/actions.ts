@@ -2,15 +2,13 @@ import { api, ApiError } from './api';
 import { volerVersPanier } from './animation';
 import { catalog } from './catalog';
 import { updateDemande, updateReply } from './components';
-import { estimationLigneHTML } from './estimation';
+import { estimationLigneHTML, majSimulateur } from './estimation';
 import { applyDerived, derive, exampleText } from './recommend';
 import {
-  fermerDetails,
   loadReco,
   MESSAGE_CURSEURS,
   moveRecoSlider,
   noterVersion,
-  ouvrirDetails,
   reco,
   releaseRecoSlider,
   revealCard,
@@ -451,8 +449,6 @@ const actions: Record<string, Action> = {
   reload: () => location.reload(),
   'reco-retry': () => loadReco(recoDescription()),
   reveal: (t) => revealCard(t.closest<HTMLElement>('.flipcard')!),
-  details: (t) => ouvrirDetails(Number(t.dataset.id)),
-  'fermer-details': fermerDetails,
   kit: demanderKit,
   'kit-step': async (t) => {
     try {
@@ -469,7 +465,7 @@ const actions: Record<string, Action> = {
   },
   equipe: (t) => {
     state.estimation.equipe = t.dataset.v as 'oui' | 'non';
-    render();
+    if (!majSimulateur()) render();
     document
       .querySelector<HTMLElement>(
         `[data-act="equipe"][data-v="${t.dataset.v}"]`,

@@ -1,7 +1,7 @@
 // Guide général, sans marque ni caractéristique d'un produit réel. À relire par
 // l'équipe Product.
 export function diffuseurs() {
-  return `<article class="card article"><h1>Bien choisir son diffuseur</h1>
+  return `<article class="card article article-centre"><h1>Bien choisir son diffuseur</h1>
     <p class="muted">Un concentré de parfum d’ambiance ne s’utilise pas seul : un diffuseur le disperse dans la pièce. Voici les questions à vous poser.</p>
     <h2>1. Quelle surface à parfumer ?</h2><p>Mesurez la pièce que vos clients traversent, pas la réserve. Une petite boutique ouverte demande souvent un seul appareil ; une grande surface, plusieurs pièces ou une belle hauteur sous plafond en demandent davantage.</p>
     <h2>2. Quelle technique ?</h2><ul><li><b>Nébulisation :</b> le concentré est transformé en brume très fine, sans eau ni chaleur. Elle porte loin et son intensité se règle.</li><li><b>Ventilation :</b> l’air passe sur un support imprégné. Elle est simple, souvent silencieuse, adaptée aux petits volumes.</li><li><b>Ultrasons :</b> le parfum est dispersé avec de l’eau. Vérifiez que l’appareil et le concentré sont compatibles.</li></ul>
