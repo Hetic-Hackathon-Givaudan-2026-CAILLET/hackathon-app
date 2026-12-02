@@ -2284,7 +2284,7 @@ input[type='range']::-moz-range-thumb {
   gap: 16px;
 }
 .reco-grid .flipcard {
-  min-height: 270px;
+  min-height: 310px;
 }
 .flip-photo {
   height: 120px;
@@ -2455,57 +2455,63 @@ h6 {
   margin-inline: auto;
 }
 
-/* Simulateur de quantité, sous les curseurs : compact, tout tient à l'écran */
-.simulateur {
-  margin: 12px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  text-align: left;
-}
-.simulateur h3 {
-  padding-bottom: 8px;
-  font-size: var(--t-16);
+/* Phrase d'estimation, entre les curseurs et les cartes : discrète, sans titre
+   ni cadre, champs soulignés, centrée sur une ligne qui passe à la ligne si
+   l'écran est étroit */
+.phrase-est {
+  margin: 4px 0 0;
+  font-size: var(--t-14);
+  color: var(--text2);
   text-align: center;
 }
-.sim-champs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 8px 20px;
-}
-.sim-champs .field {
+.phrase-est p {
   margin: 0;
 }
-.sim-champs .field > label,
-.sim-champs .lbl {
-  font-size: var(--t-12);
+.phrase-est select,
+.phrase-est .est-nombre,
+.phrase-est .est-saisie {
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentcolor;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
 }
-.sim-champs .input.court {
-  width: 120px;
+.phrase-est select {
+  appearance: none;
+  padding-right: 2px;
 }
-.sim-champs .avis {
-  flex-basis: 100%;
-  margin: 0;
+.phrase-est .est-saisie {
+  width: 3.2ch;
+  text-align: center;
+  cursor: text;
 }
-.simulateur .est {
-  margin-top: 8px;
+.phrase-est [data-est-resume] {
+  color: var(--text);
+  font-weight: 500;
 }
-.simulateur .est-chiffres {
-  justify-content: center;
-  margin: 0;
+.phrase-est .linkbtn {
+  font-size: inherit;
 }
-.simulateur .hint {
+.est-erreur {
   margin-top: 4px;
-  font-size: var(--t-12);
-  text-align: center;
+  color: var(--err-texte);
 }
-
-/* Le simulateur est juste au-dessus des cartes, sous les curseurs */
-.reco-sim .simulateur {
-  margin: 0;
-  padding-top: 0;
-  border-top: 0;
+.est-erreur[hidden] {
+  display: none;
+}
+.flip-prix {
+  display: flex;
+  flex-direction: column;
+  margin: 6px 0 0;
+  font-size: var(--t-12);
+  line-height: 1.35;
+  color: var(--text);
+}
+.flip-prix:empty {
+  display: none;
 }
 
 /* Curseurs centrés dans la page */

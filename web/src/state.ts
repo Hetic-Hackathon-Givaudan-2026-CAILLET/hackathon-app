@@ -47,7 +47,7 @@ export const state = {
   // Réponses qui servent à estimer les quantités. Texte vide : pas de réponse
   estimation: {
     mois: 3,
-    equipe: '' as '' | 'oui' | 'non',
+    equipe: 'oui' as '' | 'oui' | 'non',
     nombre: '1',
   },
 };
