@@ -6,7 +6,7 @@ import {
   MENTION_SIMULEE,
   questionDiffuseur,
 } from '../estimation';
-import { echantillonRecu, jourReception } from '../givaudan';
+import { echantillonRecu, jourReception, kitHTML, reco } from '../givaudan';
 import { state } from '../state';
 import { esc } from '../util';
 
@@ -30,5 +30,6 @@ export function panier() {
       return `<div class="card line">${photo(p)}<div><h3>${esc(p.name)}</h3><span class="ref">Formule Givaudan ${p.ref}</span>${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : '<span class="hint">Pas encore senti : <button class="linkbtn" data-act="go" data-to="echantillons">recevoir l’échantillon</button></span>'}</div><button class="linkbtn rm" data-act="remove" data-id="${id}">Retirer</button><div class="est" data-est-ligne aria-live="polite">${estimationLigneHTML()}</div></div>`;
     })
     .join('');
-  return `${stepsHeader('Panier')}${criteres()}<div class="lines">${lines}</div><div class="card sum"><div class="row"><span>Prix de la commande</span><b style="font-weight:500">Sur devis</b></div><p class="hint">Démonstration : aucun paiement ni livraison.</p><button class="btn" data-act="checkout">Commander</button></div>`;
+  const kit = reco.data?.formules.length ? kitHTML(reco.data) : '';
+  return `${stepsHeader('Panier')}${criteres()}<div class="lines">${lines}</div>${kit}<div class="card sum"><div class="row"><span>Prix de la commande</span><b style="font-weight:500">Sur devis</b></div><p class="hint">Démonstration : aucun paiement ni livraison.</p><button class="btn" data-act="checkout">Commander</button></div>`;
 }

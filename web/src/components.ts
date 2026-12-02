@@ -7,7 +7,6 @@ import {
   horsDemoHTML,
   info,
   modificationsDisponibles,
-  puces,
   suitesDisponibles,
 } from './origine';
 import { state } from './state';
@@ -93,22 +92,8 @@ export function compris(s: RecoScores) {
   return mots.join(', ');
 }
 
-function versionsHTML() {
-  const { origine, actuelle, vueOrigine } = state;
-  if (!origine || !actuelle) return '';
-  const memes =
-    origine.desc === actuelle.desc &&
-    JSON.stringify(origine.data.scores_utilises) ===
-      JSON.stringify(actuelle.data.scores_utilises);
-  if (memes) return '';
-  const pastille = (v: 'origine' | 'actuelle', texte: string, on: boolean) =>
-    `<button type="button" class="chip" data-act="version" data-v="${v}" aria-pressed="${on}">${texte}</button>`;
-  return `<div class="chips versions"><span>Comparer :</span>${pastille('origine', 'Version d’origine', vueOrigine)}${pastille('actuelle', 'Version actuelle', !vueOrigine)}</div>`;
-}
-
 // La phrase du visiteur, sous les cartes : une seule façon d'affiner, la modifier
 function demandeInner() {
-  const vue = state.vueOrigine ? state.origine : state.actuelle;
   const edition = state.brouillon !== null && !state.vueOrigine;
   const phrase = edition
     ? state.brouillon!
@@ -129,13 +114,11 @@ function demandeInner() {
   return `<label for="desc" class="lbl">Votre demande</label>
     <div class="prompt${edition ? '' : ' fige'}"><textarea id="desc" rows="${lignes}" placeholder="Décrivez votre boutique et l’ambiance recherchée"${edition ? '' : ' readonly'}>${esc(phrase)}</textarea>
       <div class="prompt-foot"><span class="hint">${edition ? 'Entrée pour envoyer · Maj + Entrée pour un retour à la ligne' : state.vueOrigine ? 'Votre première version, pour comparer' : ''}</span><span class="prompt-actions">${actions}</span></div></div>
-    ${ajouts.length ? `<div class="chips suggestions"><span>Ajouter à votre phrase :</span>${ajouts.map((a) => `<button type="button" class="chip" data-act="completer" data-texte="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>` : ''}
-    ${vue ? `<p class="compris"><b>Compris :</b> ${esc(compris(vue.data.scores_utilises))}.</p>` : ''}
-    ${versionsHTML()}`;
+    ${ajouts.length ? `<div class="chips suggestions"><span>Ajouter à votre phrase :</span>${ajouts.map((a) => `<button type="button" class="chip" data-act="completer" data-texte="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div>` : ''}`;
 }
 
 export function demandeHTML() {
-  return `<section class="card demande"><div id="demande">${demandeInner()}</div>${state.vueOrigine ? '' : replyHTML()}${puces('Questions :', suitesDisponibles())}</section>`;
+  return `<section class="card demande"><div id="demande">${demandeInner()}</div></section>`;
 }
 
 export function updateDemande() {

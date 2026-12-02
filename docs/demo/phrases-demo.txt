@@ -8,6 +8,8 @@ comptent pas pour retrouver une réponse, mais les mots comptent.
 
 Avant de commencer : fenêtre de navigation privée (aucune ancienne recherche ni
 ancien kit), puis « Trouver une fragrance ».
+L'accueil s'ouvre sur un bandeau sombre : l'en-tête y est transparent (logo et
+liens blancs) et redevient blanc au survol ou en descendant dans la page.
 
 
 =====================================================================
@@ -25,36 +27,34 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
       (nom, correspondance, description courte, « Ajouter au panier » ;
       ni pourcentage ni numéro sur les cartes)
    -> AP Roll-on UR1007, Mango peach, Feminine FG1006
-   -> sous les cartes : la phrase et « Ce que l'outil a compris »
+   -> sous les cartes : le bloc « Votre demande » (la phrase, avec les
+      boutons « Modifier » et d'effacement, de même taille)
 
-2. QUESTION (bouton sous la phrase) : Pourquoi la première ?
-
-3. AFFINER : « Modifier », puis le bouton
+2. AFFINER : « Modifier », puis le bouton
    « + Je voudrais quelque chose de plus boisé », puis
    « Mettre à jour ma sélection »
    -> AP Roll-on UR1007, Masculine MM1006, Feminine FM1006
-   -> comparer avec la pastille « Version d'origine », puis revenir
-   -> ici, l'explication est écrite par le site, sans IA (le dire si demandé)
 
-4. CURSEURS (facultatif) : en tirer un sans le lâcher. Les cartes se
+3. CURSEURS (facultatif) : en tirer un sans le lâcher. Les cartes se
    retournent et le mot visé grossit. Au relâchement : éprouvettes, puis les
    cartes se dévoilent seules. La mention devient « Curseurs réglés à la main ».
 
-5. KIT : « Recevoir mes échantillons »
+4. KIT : « Ajouter au panier » sur un parfum, ouvrir le panier, puis
+   « Recevoir mes échantillons » (bloc au-dessus de « Commander »)
    Boutique : Atelier Floc
    Adresse : 1 rue de la Démo, Lyon
    E-mail : demo@example.fr
 
-6. DIFFUSEUR : répondre « Non »
+5. DIFFUSEUR : répondre « Non »
    -> le concentré exige un appareil ; ouvrir l'article
 
-7. SUIVI : passer la souris sur « Compte » > « Suivi des commandes »
+6. SUIVI : passer la souris sur « Compte » > « Suivi des commandes »
    -> la pastille indique les colis en route
    -> ouvrir « Démonstration : changer d'étape » sous le kit, cliquer
       « Expédié », puis « Reçu »
    -> « Reçu le ... » et « Ajouter au panier »
 
-8. PANIER : « Ajouter au panier », puis ouvrir le panier
+7. PANIER : revenir au panier
    Surface : 20 m² ; durée : 3 mois ; diffuseur : Non
    -> 1 diffuseur à prévoir, 117 à 195 ml, 7 à 12 € par mois
    -> ouvrir « Voir le détail du calcul »
@@ -82,9 +82,6 @@ Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges
 Je veux une ambiance gourmande et intense
    -> Blueberry muffin
 
-Questions sur une sélection (boutons) : Pourquoi la première ? ; Laquelle est la
-plus fraîche ? ; Quel ingrédient est le moins cher ? ; Combien coûte la
-première ?
 Sur l'accueil, toutes les phrases sont aussi cliquables dans
 « Phrases de la démo ».
 
