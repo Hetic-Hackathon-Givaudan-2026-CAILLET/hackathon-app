@@ -66,19 +66,37 @@ export const reco: RecoState = {
 // (db/init/006-givaudan-seed.sql).
 const PHOTOS: Record<number, string> = {
   1: 'caramel', // Blueberry muffin : gourmand
-  2: 'vanille', // Fabric conditioner : floral doux
+  2: 'musc', // Fabric conditioner : linge doux, musc
   3: 'mandarine', // Grenadine mandarin
   4: 'bergamote', // Key Lime cream : agrumes
-  5: 'ambre', // Mango peach : fruité chaud
+  5: 'mandarine', // Mango peach : fruit juteux (pas de photo de mangue)
   6: 'benjoin', // Quince rum : floral et chaleureux
   7: 'theVert', // Shampoo : floral et herbes
   8: 'oranger', // Shower gel : fleurs blanches
   9: 'figue', // Vert de figue basilic
   10: 'rose', // Feminine FG : floral
-  11: 'musc', // Feminine FM : floral musqué
+  11: 'vanille', // Feminine FM : floral musqué, fleurs blanches
   12: 'cedre', // Masculine : boisé
   13: 'vetiver', // AP Roll-on : boisé et frais
 };
+// Description courte de chaque fragrance (1 à 2 lignes sur la carte), écrite
+// d'après le nom et les familles de la formule
+const DESCRIPTIONS: Record<number, string> = {
+  1: 'Myrtille gourmande, comme un muffin sorti du four.',
+  2: 'Floral doux et propre, comme du linge frais.',
+  3: 'Mandarine acidulée et grenadine, vive et sucrée.',
+  4: 'Citron vert frais et crémeux, très pétillant.',
+  5: 'Mangue et pêche juteuses, fruitées et douces.',
+  6: 'Coing floral et chaleureux, une pointe de rhum.',
+  7: 'Floral et herbacé, une fraîcheur propre et vive.',
+  8: 'Fleurs blanches et musc, doux et enveloppant.',
+  9: 'Figue verte et basilic, floral frais et naturel.',
+  10: 'Cologne florale et musquée, féminine et élégante.',
+  11: 'Floral musqué aux notes boisées, rond et féminin.',
+  12: 'Bois profonds et intenses, une signature masculine.',
+  13: 'Fraîcheur boisée et florale, légère et propre.',
+};
+
 // Image commune pour les formules sans photo adaptée
 const SAMPLE_IMAGE = '/images/sample.svg';
 
@@ -108,12 +126,33 @@ function poser(card: HTMLElement, revelee: boolean) {
   card.querySelector('.face-recto')?.toggleAttribute('inert', !revelee);
 }
 
-// Une carte qui se révèle entraîne les autres : toutes se montrent ensemble
+// Les curseurs se créent leur place au-dessus des cartes une fois les trois
+// cartes retournées. Durées en phase avec styles.css (retournement et décalage).
+let curseursOuverts = false;
+let minuteurCurseurs: ReturnType<typeof setTimeout> | undefined;
+const DUREE_RETOURNEMENT = 900;
+const DECALAGE_CARTES = 450;
+
+function ouvrirCurseurs() {
+  curseursOuverts = true;
+  document.querySelector('.reco-panneau')?.classList.add('ouvert');
+}
+
+// Une carte qui se révèle entraîne les autres : elles se retournent une par
+// une, de la gauche vers la droite
 function reveler() {
-  document.querySelectorAll<HTMLElement>('.flipcard').forEach((card) => {
+  const cartes = [...document.querySelectorAll<HTMLElement>('.flipcard')];
+  cartes.forEach((card) => {
     revelees.add(Number(card.dataset.id));
     poser(card, true);
   });
+  if (!curseursOuverts && cartes.length) {
+    clearTimeout(minuteurCurseurs);
+    minuteurCurseurs = setTimeout(
+      ouvrirCurseurs,
+      (cartes.length - 1) * DECALAGE_CARTES + DUREE_RETOURNEMENT + 100,
+    );
+  }
 }
 
 // Clic, toucher ou clavier sur le dos d'une carte
@@ -136,6 +175,8 @@ export function survolCarte() {
 // Cartes de dos : elles apparaissent puis scintillent chacune à leur tour
 function retournerTout() {
   revelees.clear();
+  curseursOuverts = false;
+  clearTimeout(minuteurCurseurs);
   survolPermisA = Date.now() + 900;
 }
 
@@ -182,7 +223,10 @@ export function setReco(
   version++;
   enReglage = false;
   retournerTout();
-  if (revelee) data.formules.forEach((f) => revelees.add(f.id_formule));
+  if (revelee) {
+    data.formules.forEach((f) => revelees.add(f.id_formule));
+    curseursOuverts = true;
+  }
   finEntree = revelee ? 0 : Date.now() + DUREE_ENTREE;
   Object.assign(reco, {
     status: 'ok',
@@ -202,6 +246,8 @@ export function resetReco() {
   ticket++;
   enReglage = false;
   revelees.clear();
+  curseursOuverts = false;
+  clearTimeout(minuteurCurseurs);
   Object.assign(reco, {
     status: 'idle',
     description: '',
@@ -275,7 +321,6 @@ export function moveRecoSlider(champ: HTMLInputElement) {
   // Un recalcul en cours est périmé
   ticket++;
   relache = false;
-  attente(null);
   finEntree = 0;
   if (enReglage) return;
   enReglage = true;
@@ -284,11 +329,6 @@ export function moveRecoSlider(champ: HTMLInputElement) {
     .querySelectorAll<HTMLElement>('.flipcard')
     .forEach((c) => poser(c, false));
 }
-
-const attente = (texte: string | null) => {
-  const el = document.getElementById('reco-attente');
-  if (el) el.innerHTML = texte ? chargementHTML(texte, 'flottant') : '';
-};
 
 // Curseur relâché : recalcul sans modèle de langage, puis les cartes se
 // dévoilent d'elles-mêmes, chacune à leur tour. Appelée à la fois à la fin du
@@ -299,7 +339,6 @@ export async function releaseRecoSlider() {
   relacherMots();
   const t = ++ticket;
   const scores = { ...reco.scores };
-  attente('Nouvel assemblage en cours…');
   let data: RecoResult | null = null;
   try {
     [data] = await Promise.all([
@@ -310,7 +349,6 @@ export async function releaseRecoSlider() {
     console.warn('Recommandation indisponible :', e);
   }
   if (t !== ticket) return;
-  attente(null);
   enReglage = false;
   relache = false;
   if (data) {
@@ -388,7 +426,11 @@ function commanderHTML(f: RecoFormule, recu: boolean) {
 
 function formuleHTML(f: RecoFormule, i: number) {
   const nom = esc(nomFormule(f));
-  const desc = esc(catalog.productsById[f.produit_id]?.desc ?? f.application);
+  const desc = esc(
+    DESCRIPTIONS[f.id_formule] ??
+      catalog.productsById[f.produit_id]?.desc ??
+      f.application,
+  );
   const on = revelees.has(f.id_formule);
   const recu = echantillonRecu(f.produit_id);
   const dos = `<button type="button" class="face face-dos" data-act="reveal" aria-label="Révéler la proposition ${f.rang}"${on ? ' inert' : ''}>
@@ -430,16 +472,20 @@ export function fermerDetails() {
   document.getElementById('details')?.remove();
 }
 
-// L'échantillon, proposé au moment de la commande (panier)
-export function kitHTML(d: RecoResult) {
-  const ids = d.formules.map((f) => f.produit_id);
+// L'échantillon, proposé au moment de la commande (panier) : uniquement les
+// fragrances choisies, c'est-à-dire celles du panier
+export function kitHTML() {
+  const ids = Object.keys(state.cart);
   const kit = state.kits.find((k) => ids.every((id) => k.items.includes(id)));
   if (kit) {
     const recu = kit.status === 'received';
     return `<div class="kit"><div><h3>${recu ? 'Vos échantillons sont arrivés' : 'Votre kit est demandé'}</h3><p>Kit n° ${esc(kit.id)}</p></div><button class="btn grand" data-act="go" data-to="suivi">Suivre mes échantillons</button></div>`;
   }
-  const n = ids.length;
-  return `<div class="kit"><div><h3>Sentez avant de choisir</h3><p>${n > 1 ? `Recevez les ${n} touches` : 'Recevez la touche'} à sentir dans votre boutique.</p></div><button class="btn grand" data-act="go" data-to="echantillons">Recevoir mes échantillons</button></div>`;
+  const noms = ids
+    .map((id) => catalog.productsById[id]?.name)
+    .filter(Boolean)
+    .map((n) => esc(n));
+  return `<div class="kit"><div><h3>Sentez avant de choisir</h3><p>Recevez ${ids.length > 1 ? 'les échantillons' : 'l’échantillon'} de ${noms.join(', ')} dans votre boutique.</p></div><button class="btn grand" data-act="go" data-to="echantillons">Recevoir mes échantillons</button></div>`;
 }
 
 function cartesHTML(d: RecoResult) {
@@ -483,10 +529,10 @@ function recoInnerHTML() {
   if (reco.status === 'error' || !reco.data || !reco.reglage) {
     return `${head}<p class="hint" role="status">${esc(reco.error ?? 'Recommandation indisponible.')}</p><button class="btn ghost small" data-act="reco-retry">Réessayer</button>`;
   }
-  // Les cartes d'abord, les curseurs montent dessous ; sur petit écran, ils
-  // passent au-dessus pour que les cartes restent visibles pendant le réglage
-  return `<div class="reco-corps">${head}<div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML(reco.data)}</div><div id="reco-attente"></div></div>
-    <div class="reco-panneau${classeEntree()}"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-origine">${info(lecture())}</div></div></div>`;
+  // Les curseurs sont au-dessus des cartes : fermés d'abord, ils se créent leur
+  // place quand les cartes sont retournées
+  return `<div class="reco-corps">${head}<div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-origine">${info(lecture())}</div></div></div>
+    <div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML(reco.data)}</div></div></div>`;
 }
 
 // Curseurs du modèle, formules Givaudan recommandées et ingrédients
