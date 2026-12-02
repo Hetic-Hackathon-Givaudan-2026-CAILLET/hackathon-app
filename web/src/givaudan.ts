@@ -14,7 +14,7 @@ import {
 } from './curseurs';
 import { chargementHTML, patienter } from './loader';
 import { classer, type Proposition } from './classement';
-import { prixCarteHTML, simulateurHTML } from './estimation';
+import { simulateurHTML } from './estimation';
 import { prixCarteFlaconHTML } from './prix';
 import { garderRecherche } from './memoire';
 import { state } from './state';
@@ -360,9 +360,8 @@ function carteHTML(
       <img src="/images/logo.png" alt=""><span class="dos-rang">Proposition ${rang}</span><span class="hint">Survolez ou touchez pour révéler</span>
     </button>`;
   const recto = `<div class="face face-recto"${on ? '' : ' inert'}>
-      <span class="flip-photo"><img src="${esc(produit.image ?? SAMPLE_IMAGE)}" style="object-position:${esc(produit.imageFocus ?? '50% 50%')}" alt=""></span>
-      <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<h3 class="flip-name">${esc(produit.name)}</h3><span class="hint">${matchLabel(correspondance_pct)}</span><p class="flip-desc">${esc(produit.desc)}</p>
-        <p class="flip-prix" data-est-carte>${prixCarteHTML()}</p>
+      <div class="flip-photo"><img src="${esc(produit.image ?? SAMPLE_IMAGE)}" style="object-position:${esc(produit.imageFocus ?? '50% 50%')}" alt=""><h3 class="flip-nom">${esc(produit.name)}</h3></div>
+      <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<span class="hint">${matchLabel(correspondance_pct)}</span><p class="flip-desc">${esc(produit.desc)}</p>
         <div class="flip-actions">${commanderHTML(produit, recu !== null)}<span class="flip-flacon">${prixCarteFlaconHTML()}</span></div></div>
     </div>`;
   return `<article class="flipcard${on ? ' is-revealed' : ''}" data-id="${esc(produit.id)}" style="--i:${i}">${dos}${recto}</article>`;
