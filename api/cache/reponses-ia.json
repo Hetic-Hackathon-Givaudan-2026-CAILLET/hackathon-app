@@ -1,0 +1,296 @@
+{
+  "d63dec647269dcd2ad1293b01330271534ac0a3fd770927559d24385aa207c04": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "b7c7bcb1b878f8485c24597748996be9223402de85edd23f8fb12bf852343be6": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-11-30",
+    "demande": "Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.",
+    "reponse": "{\"chaleur\":2,\"fraicheur\":1,\"floral\":9,\"boise\":1,\"intensite\":3}"
+  },
+  "263b7d8e1eb31dab084384b951cc0fc5efb6eb9e1049fcef2c04ec0b49cd616e": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-11-30",
+    "demande": "FICHE\nDEMANDE : Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.\nNotes de la demande sur 10 : chaleur 2, fraîcheur 1, floral 9, boisé 1, intensité 3.\nPoints forts de la demande : floral 9.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Shower gel GM1006\n- Correspondance avec la demande : 88 %\n- Sur les points forts de la demande : floral 9 (demandé : 9)\n- Profil sur 10 : chaleur 3, fraîcheur 3, floral 9, boisé 1, intensité 5\n- Familles olfactives : Floral 67 % · Musqué 10 % · Fruité 7 %\n- Ingrédients Givaudan principaux : Florosa · Ethyl Linalool · Sandalore\n- Usage d'origine : Gel douche, dosé à 1 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Ionone Beta · Manzanate · Ethyl Methyl-2-Butyrate\nFormule 2 : Shampoo HR1009\n- Correspondance avec la demande : 86 %\n- Sur les points forts de la demande : floral 9 (demandé : 9)\n- Profil sur 10 : chaleur 1, fraîcheur 4, floral 9, boisé 1, intensité 4\n- Familles olfactives : Floral 70 % · Aromatique (herbes) 13 % · Hespéridé (agrumes) 8 %\n- Ingrédients Givaudan principaux : Dimetol · Methyl Pamplemousse · Citral Lemarome N\n- Usage d'origine : Shampooing, dosé à 0,50 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Citral Lemarome N · Manzanate\nFormule 3 : Fabric conditioner LR1007\n- Correspondance avec la demande : 85 %\n- Sur les points forts de la demande : floral 8 (demandé : 9)\n- Profil sur 10 : chaleur 4, fraîcheur 2, floral 8, boisé 1, intensité 5\n- Familles olfactives : Floral 55 % · Fruité 13 % · Musqué 9 %\n- Ingrédients Givaudan principaux : Nectaryl · Jasmacyclene · Ionone Beta\n- Usage d'origine : Adoucissant textile, dosé à 1 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ionone Beta\nComparaison des formules : la plus chaude est Fabric conditioner LR1007 ; la plus fraîche est Shampoo HR1009 ; la plus florale est Shower gel GM1006 ; la plus boisée est Fabric conditioner LR1007 ; la plus intense est Fabric conditioner LR1007.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Florhydral (famille Floral) : 1344 €/kg\n- Dimetol (famille Floral) : prix inconnu\n- Florosa (famille Floral) : prix inconnu\n- Jasmacyclene (famille Floral) : prix inconnu\n- Rosyrane Super (famille Floral) : prix inconnu\nSeul Florhydral a un prix connu (1344 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Elle est florale et discrète, avec un profil adapté à la demande élégante."
+  },
+  "c0b0de84d6871586c2c3d8c503d8780dfdc7031f0eb432315dab1f7c1a47b2ab": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Je tiens un café et je veux une odeur chaleureuse et gourmande",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "cad0b2d0580df37d17818163b3516a8d104daee36c25d62f92462ae89ba16876": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-11-30",
+    "demande": "Je tiens un café et je veux une odeur chaleureuse et gourmande",
+    "reponse": "{\"chaleur\":9,\"fraicheur\":1,\"floral\":1,\"boise\":1,\"intensite\":5}"
+  },
+  "2aef624bab51dac8ca05685261183b0725d77c3e2a9be23327765738f776f4e3": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-11-30",
+    "demande": "FICHE\nDEMANDE : Je tiens un café et je veux une odeur chaleureuse et gourmande\nNotes de la demande sur 10 : chaleur 9, fraîcheur 1, floral 1, boisé 1, intensité 5.\nPoints forts de la demande : chaleur 9.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Blueberry muffin\n- Correspondance avec la demande : 83 %\n- Sur les points forts de la demande : chaleur 10 (demandé : 9)\n- Profil sur 10 : chaleur 10, fraîcheur 1, floral 3, boisé 0, intensité 8\n- Familles olfactives : Fruité 48 % · Gourmand 32 % · Floral 18 %\n- Ingrédients Givaudan principaux : Berryflor · Ionone Beta · Methyl Laitone 10%/Tec\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ionone Beta · Methyl Anthranilate · Ethyl Methyl-2-Butyrate\nFormule 2 : Grenadine mandarin\n- Correspondance avec la demande : 80 %\n- Sur les points forts de la demande : chaleur 6 (demandé : 9)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 5, boisé 0, intensité 6\n- Familles olfactives : Fruité 40 % · Floral 31 % · Musqué 19 %\n- Ingrédients Givaudan principaux : Strawberry Pure · Anisyl Acetate · Peonile\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Anisyl Acetate\nFormule 3 : Mango peach\n- Correspondance avec la demande : 79 %\n- Sur les points forts de la demande : chaleur 6 (demandé : 9)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 2, boisé 3, intensité 7\n- Familles olfactives : Fruité 31 % · Floral 18 % · Boisé 15 %\n- Ingrédients Givaudan principaux : Nectaryl · Methyl Laitone 10%/Tec · Berryflor\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Methyl Anthranilate\nComparaison des formules : la plus chaude est Blueberry muffin ; la plus fraîche est Mango peach ; la plus florale est Grenadine mandarin ; la plus boisée est Mango peach ; la plus intense est Blueberry muffin.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Isobutavan (famille Gourmand) : 417 €/kg\n- Methyl Laitone 10%/DPG (famille Gourmand) : prix inconnu\n- Ultravanil 80%/DPG (famille Gourmand) : 2376 €/kg\n- Jasmonyl LG (famille Lactonique) : prix inconnu\n- Cosmone (famille Musqué) : prix inconnu\nLe moins cher : Isobutavan (417 €/kg) ; le plus cher : Ultravanil 80%/DPG (2376 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Chaleureuse et gourmande, elle correspond parfaitement avec la chaleur élevée requise."
+  },
+  "28d91e39b3573b943394ad8fc67d46c10f206641b2d861de32772454450fe856": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Je tiens une boutique de thés et je veux une ambiance fraîche et délicate",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "e5904163f3b7fa7c06edf8c9b0370df2c4f5ed9c094c271327cd832c29e13120": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-11-30",
+    "demande": "Je tiens une boutique de thés et je veux une ambiance fraîche et délicate",
+    "reponse": "{\"chaleur\":1,\"fraicheur\":9,\"floral\":2,\"boise\":1,\"intensite\":4}"
+  },
+  "b9dae9a5cde4ed4c37e9e916876051f31dcd617b8be033bcc8f059812d4c4f45": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-11-30",
+    "demande": "FICHE\nDEMANDE : Je tiens une boutique de thés et je veux une ambiance fraîche et délicate\nNotes de la demande sur 10 : chaleur 1, fraîcheur 9, floral 2, boisé 1, intensité 4.\nPoints forts de la demande : fraîcheur 9.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Key Lime cream\n- Correspondance avec la demande : 76 %\n- Sur les points forts de la demande : fraîcheur 10 (demandé : 9)\n- Profil sur 10 : chaleur 0, fraîcheur 10, floral 0, boisé 0, intensité 0\n- Familles olfactives : Hespéridé (agrumes) 52 % · Floral 16 % · Vert 10 %\n- Ingrédients Givaudan principaux : Methyl Laitone 10%/Tec · Dimetol · Lime Oxide\n- Usage d'origine : Solution alcoolique à 2 %\nFormule 2 : Shampoo HR1009\n- Correspondance avec la demande : 73 %\n- Sur les points forts de la demande : fraîcheur 4 (demandé : 9)\n- Profil sur 10 : chaleur 1, fraîcheur 4, floral 9, boisé 1, intensité 4\n- Familles olfactives : Floral 70 % · Aromatique (herbes) 13 % · Hespéridé (agrumes) 8 %\n- Ingrédients Givaudan principaux : Dimetol · Methyl Pamplemousse · Citral Lemarome N\n- Usage d'origine : Shampooing, dosé à 0,50 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Citral Lemarome N · Manzanate\nFormule 3 : AP Roll-on UR1007\n- Correspondance avec la demande : 71 %\n- Sur les points forts de la demande : fraîcheur 5 (demandé : 9)\n- Profil sur 10 : chaleur 1, fraîcheur 5, floral 1, boisé 5, intensité 5\n- Familles olfactives : Floral 28 % · Boisé 26 % · Frais 22 %\n- Ingrédients Givaudan principaux : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222\n- Usage d'origine : Déodorant roll-on, dosé à 1 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222 · Oakmoss Givco 214\nComparaison des formules : la plus chaude est AP Roll-on UR1007 ; la plus fraîche est Key Lime cream ; la plus florale est Shampoo HR1009 ; la plus boisée est AP Roll-on UR1007 ; la plus intense est AP Roll-on UR1007.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Spirogalbanone Pure (famille Vert) : 8622 €/kg\n- Pharaone 10%/DPG (famille Vert) : prix inconnu\n- Rhubafuran (famille Vert) : prix inconnu\n- Melonal (famille Vert) : 411 €/kg\n- Stemone (famille Vert) : 242 €/kg\nLe moins cher : Stemone (242 €/kg) ; le plus cher : Spirogalbanone Pure (8622 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Key Lime cream, fraîcheur maximale et sans boisé, convient parfaitement à votre demande délicate et fraîche."
+  },
+  "da6a28141c34f4faf5767aa3a1861f377d23113df3c62e1c8d6707201032e23f": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Je gère un hôtel et je veux une odeur propre et fraîche dans le hall",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "b823d8ec4d822f55bab626b9956dd46a16012428d8ff209c1d82834519d5945a": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-11-30",
+    "demande": "Je gère un hôtel et je veux une odeur propre et fraîche dans le hall",
+    "reponse": "{\"chaleur\":1,\"fraicheur\":9,\"floral\":1,\"boise\":1,\"intensite\":5}"
+  },
+  "162143e229ab4b391b371083e2eee6808e1e6da7d7f8736ab628e9a0d8b69b8e": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-11-30",
+    "demande": "FICHE\nDEMANDE : Je gère un hôtel et je veux une odeur propre et fraîche dans le hall\nNotes de la demande sur 10 : chaleur 1, fraîcheur 9, floral 1, boisé 1, intensité 5.\nPoints forts de la demande : fraîcheur 9.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Key Lime cream\n- Correspondance avec la demande : 72 %\n- Sur les points forts de la demande : fraîcheur 10 (demandé : 9)\n- Profil sur 10 : chaleur 0, fraîcheur 10, floral 0, boisé 0, intensité 0\n- Familles olfactives : Hespéridé (agrumes) 52 % · Floral 16 % · Vert 10 %\n- Ingrédients Givaudan principaux : Methyl Laitone 10%/Tec · Dimetol · Lime Oxide\n- Usage d'origine : Solution alcoolique à 2 %\nFormule 2 : AP Roll-on UR1007\n- Correspondance avec la demande : 71 %\n- Sur les points forts de la demande : fraîcheur 5 (demandé : 9)\n- Profil sur 10 : chaleur 1, fraîcheur 5, floral 1, boisé 5, intensité 5\n- Familles olfactives : Floral 28 % · Boisé 26 % · Frais 22 %\n- Ingrédients Givaudan principaux : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222\n- Usage d'origine : Déodorant roll-on, dosé à 1 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222 · Oakmoss Givco 214\nFormule 3 : Shampoo HR1009\n- Correspondance avec la demande : 70 %\n- Sur les points forts de la demande : fraîcheur 4 (demandé : 9)\n- Profil sur 10 : chaleur 1, fraîcheur 4, floral 9, boisé 1, intensité 4\n- Familles olfactives : Floral 70 % · Aromatique (herbes) 13 % · Hespéridé (agrumes) 8 %\n- Ingrédients Givaudan principaux : Dimetol · Methyl Pamplemousse · Citral Lemarome N\n- Usage d'origine : Shampooing, dosé à 0,50 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Citral Lemarome N · Manzanate\nComparaison des formules : la plus chaude est AP Roll-on UR1007 ; la plus fraîche est Key Lime cream ; la plus florale est Shampoo HR1009 ; la plus boisée est AP Roll-on UR1007 ; la plus intense est AP Roll-on UR1007.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Spirogalbanone Pure (famille Vert) : 8622 €/kg\n- Pharaone 10%/DPG (famille Vert) : prix inconnu\n- Rhubafuran (famille Vert) : prix inconnu\n- Melonal (famille Vert) : 411 €/kg\n- Stemone (famille Vert) : 242 €/kg\nLe moins cher : Stemone (242 €/kg) ; le plus cher : Spirogalbanone Pure (8622 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Key Lime cream, fraîcheur maximale avec une chaleur très faible."
+  },
+  "e7cbbddaa8db596d2b4ddc7e80dcf34a19ff616ceef8ca17dc32c7c1079bdf50": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "794282ec6bc670406c892d11cab91b5c318b4ecaafac08fba4e5621db3bafee7": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-11-30",
+    "demande": "Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges",
+    "reponse": "{\"chaleur\":9,\"fraicheur\":1,\"floral\":2,\"boise\":1,\"intensite\":5}"
+  },
+  "be7966c0de5344ede971906f85987f6624f17d850c59c40389bc74912593b385": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-11-30",
+    "demande": "FICHE\nDEMANDE : Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges\nNotes de la demande sur 10 : chaleur 9, fraîcheur 1, floral 2, boisé 1, intensité 5.\nPoints forts de la demande : chaleur 9.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Blueberry muffin\n- Correspondance avec la demande : 83 %\n- Sur les points forts de la demande : chaleur 10 (demandé : 9)\n- Profil sur 10 : chaleur 10, fraîcheur 1, floral 3, boisé 0, intensité 8\n- Familles olfactives : Fruité 48 % · Gourmand 32 % · Floral 18 %\n- Ingrédients Givaudan principaux : Berryflor · Ionone Beta · Methyl Laitone 10%/Tec\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ionone Beta · Methyl Anthranilate · Ethyl Methyl-2-Butyrate\nFormule 2 : Grenadine mandarin\n- Correspondance avec la demande : 82 %\n- Sur les points forts de la demande : chaleur 6 (demandé : 9)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 5, boisé 0, intensité 6\n- Familles olfactives : Fruité 40 % · Floral 31 % · Musqué 19 %\n- Ingrédients Givaudan principaux : Strawberry Pure · Anisyl Acetate · Peonile\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Anisyl Acetate\nFormule 3 : Mango peach\n- Correspondance avec la demande : 79 %\n- Sur les points forts de la demande : chaleur 6 (demandé : 9)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 2, boisé 3, intensité 7\n- Familles olfactives : Fruité 31 % · Floral 18 % · Boisé 15 %\n- Ingrédients Givaudan principaux : Nectaryl · Methyl Laitone 10%/Tec · Berryflor\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Methyl Anthranilate\nComparaison des formules : la plus chaude est Blueberry muffin ; la plus fraîche est Mango peach ; la plus florale est Grenadine mandarin ; la plus boisée est Mango peach ; la plus intense est Blueberry muffin.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Isobutavan (famille Gourmand) : 417 €/kg\n- Methyl Laitone 10%/DPG (famille Gourmand) : prix inconnu\n- Ultravanil 80%/DPG (famille Gourmand) : 2376 €/kg\n- Jasmonyl LG (famille Lactonique) : prix inconnu\n- Cosmone (famille Musqué) : prix inconnu\nLe moins cher : Isobutavan (417 €/kg) ; le plus cher : Ultravanil 80%/DPG (2376 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Gourmande et chaude, elle correspond parfaitement aux exigences de chaleur élevée."
+  },
+  "b226eaf554f92baccc17f89772d4694a84f1d64f0f11b223b0a792a8f44395fc": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Je tiens une pharmacie et je veux une odeur propre et très discrète",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "a1ee3d8d9c193cd70326e8343bccf07fa868ce465a06f8e9c318d4bf0e2c8b93": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-11-30",
+    "demande": "Je tiens une pharmacie et je veux une odeur propre et très discrète",
+    "reponse": "{\"chaleur\":1,\"fraicheur\":10,\"floral\":1,\"boise\":1,\"intensite\":1}"
+  },
+  "cdc0026bbcb88fbe02d441077c44362b31dd52a03a2fe71e969669057b9ad1b3": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-11-30",
+    "demande": "FICHE\nDEMANDE : Je tiens une pharmacie et je veux une odeur propre et très discrète\nNotes de la demande sur 10 : chaleur 1, fraîcheur 10, floral 1, boisé 1, intensité 1.\nPoints forts de la demande : fraîcheur 10.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Key Lime cream\n- Correspondance avec la demande : 92 %\n- Sur les points forts de la demande : fraîcheur 10 (demandé : 10)\n- Profil sur 10 : chaleur 0, fraîcheur 10, floral 0, boisé 0, intensité 0\n- Familles olfactives : Hespéridé (agrumes) 52 % · Floral 16 % · Vert 10 %\n- Ingrédients Givaudan principaux : Methyl Laitone 10%/Tec · Dimetol · Lime Oxide\n- Usage d'origine : Solution alcoolique à 2 %\nFormule 2 : Shampoo HR1009\n- Correspondance avec la demande : 65 %\n- Sur les points forts de la demande : fraîcheur 4 (demandé : 10)\n- Profil sur 10 : chaleur 1, fraîcheur 4, floral 9, boisé 1, intensité 4\n- Familles olfactives : Floral 70 % · Aromatique (herbes) 13 % · Hespéridé (agrumes) 8 %\n- Ingrédients Givaudan principaux : Dimetol · Methyl Pamplemousse · Citral Lemarome N\n- Usage d'origine : Shampooing, dosé à 0,50 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Citral Lemarome N · Manzanate\nFormule 3 : AP Roll-on UR1007\n- Correspondance avec la demande : 61 %\n- Sur les points forts de la demande : fraîcheur 5 (demandé : 10)\n- Profil sur 10 : chaleur 1, fraîcheur 5, floral 1, boisé 5, intensité 5\n- Familles olfactives : Floral 28 % · Boisé 26 % · Frais 22 %\n- Ingrédients Givaudan principaux : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222\n- Usage d'origine : Déodorant roll-on, dosé à 1 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222 · Oakmoss Givco 214\nComparaison des formules : la plus chaude est AP Roll-on UR1007 ; la plus fraîche est Key Lime cream ; la plus florale est Shampoo HR1009 ; la plus boisée est AP Roll-on UR1007 ; la plus intense est AP Roll-on UR1007.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Methyl Pamplemousse (famille Hespéridé (agrumes)) : 333 €/kg\n- Dimethyl Octenone (famille Hespéridé (agrumes)) : prix inconnu\n- Lemonile (famille Hespéridé (agrumes)) : prix inconnu\n- Lime Oxide (famille Hespéridé (agrumes)) : prix inconnu\n- Citrathal TECH (famille Hespéridé (agrumes)) : prix inconnu\nSeul Methyl Pamplemousse a un prix connu (333 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Key Lime cream, fraîcheur parfaite pour une odeur propre et discrète."
+  },
+  "ad053acb3a616c61edff01cfb76aead10a140a2b50884ee0479f8c1b510c3414": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Je veux une ambiance gourmande et intense",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "d5e599a96ca7ce43f53f7d26ce01faf7bfc4d54e7e5e7c3cd7cb8b58497d5c68": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-11-30",
+    "demande": "Je veux une ambiance gourmande et intense",
+    "reponse": "{\"chaleur\":9,\"fraicheur\":1,\"floral\":2,\"boise\":1,\"intensite\":8}"
+  },
+  "8b5e8d64bf70cd2dc6e2babae244dc71c5990b7bc6310b6a35a9395fc55e18f6": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-11-30",
+    "demande": "FICHE\nDEMANDE : Je veux une ambiance gourmande et intense\nNotes de la demande sur 10 : chaleur 9, fraîcheur 1, floral 2, boisé 1, intensité 8.\nPoints forts de la demande : chaleur 9, intensité 8.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Blueberry muffin\n- Correspondance avec la demande : 94 %\n- Sur les points forts de la demande : chaleur 10 (demandé : 9), intensité 8 (demandé : 8)\n- Profil sur 10 : chaleur 10, fraîcheur 1, floral 3, boisé 0, intensité 8\n- Familles olfactives : Fruité 48 % · Gourmand 32 % · Floral 18 %\n- Ingrédients Givaudan principaux : Berryflor · Ionone Beta · Methyl Laitone 10%/Tec\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ionone Beta · Methyl Anthranilate · Ethyl Methyl-2-Butyrate\nFormule 2 : Mango peach\n- Correspondance avec la demande : 80 %\n- Sur les points forts de la demande : chaleur 6 (demandé : 9), intensité 7 (demandé : 8)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 2, boisé 3, intensité 7\n- Familles olfactives : Fruité 31 % · Floral 18 % · Boisé 15 %\n- Ingrédients Givaudan principaux : Nectaryl · Methyl Laitone 10%/Tec · Berryflor\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Methyl Anthranilate\nFormule 3 : Grenadine mandarin\n- Correspondance avec la demande : 78 %\n- Sur les points forts de la demande : chaleur 6 (demandé : 9), intensité 6 (demandé : 8)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 5, boisé 0, intensité 6\n- Familles olfactives : Fruité 40 % · Floral 31 % · Musqué 19 %\n- Ingrédients Givaudan principaux : Strawberry Pure · Anisyl Acetate · Peonile\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Anisyl Acetate\nComparaison des formules : la plus chaude est Blueberry muffin ; la plus fraîche est Mango peach ; la plus florale est Grenadine mandarin ; la plus boisée est Mango peach ; la plus intense est Blueberry muffin.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Isobutavan (famille Gourmand) : 417 €/kg\n- Methyl Laitone 10%/DPG (famille Gourmand) : prix inconnu\n- Ultravanil 80%/DPG (famille Gourmand) : 2376 €/kg\n- Givescone (famille Épicé) : 1054 €/kg\n- Methyl Diantilis (famille Épicé) : 538 €/kg\nLe moins cher : Isobutavan (417 €/kg) ; le plus cher : Ultravanil 80%/DPG (2376 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Gourmande et intense, elle correspond parfaitement avec la demande, offrant une forte chaleur."
+  },
+  "b062b569b5521e7e137eb84c9bc63f0529391ae1569470dc9d25f6ed2757137a": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Bonjour",
+    "reponse": "{\"intention\":\"autre\"}"
+  },
+  "b677ccbabe7249b9cfe36f8798a27e3f4396393aaa8b19daefa79e1dc036d80d": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : Qu'est-ce qu'une odeur hespéridée ?",
+    "reponse": "{\"intention\":\"question\"}"
+  },
+  "9b4fb540c1c04a82fce155902d13ec04ab704a2f4e2de3c7eda9e5982664e9d9": {
+    "modele": "qwen2.5:3b",
+    "prompt": "5bdaf9a8c14f",
+    "date": "2026-11-30",
+    "demande": "Qu'est-ce qu'une odeur hespéridée ?",
+    "reponse": "Une odeur hespéridée rappelle les agrumes frais comme le citron, la bergamote, l'orange ou le pamplemousse : elle est fraîche, pétillante et légère."
+  },
+  "50021a9bc69aa0911187c69c8466f12697459a9e258db4646e08cbfefc9634c9": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : non\nMessage : C'est quoi un parfum d'ambiance ?",
+    "reponse": "{\"intention\":\"question\"}"
+  },
+  "6e8ad1f9d56041cd3c69180dadec9ab1e259728f814700dde98f6356c1e0229c": {
+    "modele": "qwen2.5:3b",
+    "prompt": "5bdaf9a8c14f",
+    "date": "2026-11-30",
+    "demande": "C'est quoi un parfum d'ambiance ?",
+    "reponse": "Un parfum d'ambiance est un parfum diffusé dans un lieu pour créer une atmosphère et une identité olfactive, sans être porté sur la peau."
+  },
+  "cb063cbdc8c786546ae09671466d7dbcf1ac3613bb9406ef94b091c190cda951": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : oui\nMessage : Pourquoi la première ?",
+    "reponse": "{\"intention\":\"question\"}"
+  },
+  "cbc4a73546ecb85b8a2b16db61b43a7de33fab2c796d437da7089efc2d7864c7": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : oui\nMessage : Laquelle est la plus fraîche ?",
+    "reponse": "{\"intention\":\"question\"}"
+  },
+  "e60def7a296c9e9eb21adfe26122dc355f728764b131bd0380891d2ea50df8e6": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : oui\nMessage : Quel ingrédient est le moins cher ?",
+    "reponse": "{\"intention\":\"question\"}"
+  },
+  "c906da6c8622679868a0d349e0cb7d828bc14725fd4bba08bf9bf991fcd09b2b": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-11-30",
+    "demande": "Sélection affichée : oui\nMessage : Combien coûte la première ?",
+    "reponse": "{\"intention\":\"question\"}"
+  },
+  "1981a67b7582a599fe4fc71ad3db1dfe1d5139687010d44afa1bfd6f2650c36c": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-12-01",
+    "demande": "Sélection affichée : non\nMessage : Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "02a6c2a282107b9d59bedc1a7f106b25f21f331755b22337a3a99fc481473926": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-12-01",
+    "demande": "Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant",
+    "reponse": "{\"chaleur\":5,\"fraicheur\":8,\"floral\":1,\"boise\":5,\"intensite\":7}"
+  },
+  "2cbebadeacf432dc20ecf4e9a9460079d0de8d7b9e58d79c17bdae58a3e7f358": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-12-01",
+    "demande": "FICHE\nDEMANDE : Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant\nNotes de la demande sur 10 : chaleur 5, fraîcheur 8, floral 1, boisé 5, intensité 7.\nPoints forts de la demande : fraîcheur 8, intensité 7.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : AP Roll-on UR1007\n- Correspondance avec la demande : 78 %\n- Sur les points forts de la demande : fraîcheur 5 (demandé : 8), intensité 5 (demandé : 7)\n- Profil sur 10 : chaleur 1, fraîcheur 5, floral 1, boisé 5, intensité 5\n- Familles olfactives : Floral 28 % · Boisé 26 % · Frais 22 %\n- Ingrédients Givaudan principaux : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222\n- Usage d'origine : Déodorant roll-on, dosé à 1 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222 · Oakmoss Givco 214\nFormule 2 : Mango peach\n- Correspondance avec la demande : 78 %\n- Sur les points forts de la demande : fraîcheur 3 (demandé : 8), intensité 7 (demandé : 7)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 2, boisé 3, intensité 7\n- Familles olfactives : Fruité 31 % · Floral 18 % · Boisé 15 %\n- Ingrédients Givaudan principaux : Nectaryl · Methyl Laitone 10%/Tec · Berryflor\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Methyl Anthranilate\nFormule 3 : Feminine FG1006\n- Correspondance avec la demande : 71 %\n- Sur les points forts de la demande : fraîcheur 2 (demandé : 8), intensité 6 (demandé : 7)\n- Profil sur 10 : chaleur 5, fraîcheur 2, floral 6, boisé 3, intensité 6\n- Familles olfactives : Floral 45 % · Musqué 20 % · Boisé 16 %\n- Ingrédients Givaudan principaux : Ethyl Linalool · Ethyl Linalyl Acetate · Cosmone\n- Usage d'origine : Eau de Cologne femme, 15 % dans alcool à 90°\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Ethyl Linalyl Acetate · Irisone Alpha\nComparaison des formules : la plus chaude est Mango peach ; la plus fraîche est AP Roll-on UR1007 ; la plus florale est Feminine FG1006 ; la plus boisée est AP Roll-on UR1007 ; la plus intense est Mango peach.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Herboxane (famille Aromatique (herbes)) : prix inconnu\n- Amyl Vinyl Carbinol (famille Aromatique (herbes)) : prix inconnu\n- Celery Ketone (famille Aromatique (herbes)) : prix inconnu\n- Adoxal (famille Aldéhydé) : 484 €/kg\n- Aldehyde Iso C 11 (famille Aldéhydé) : prix inconnu\nSeul Adoxal a un prix connu (484 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "AP Roll-on UR1007, fraîche et intense, convient parfaitement à votre demande dynamique."
+  },
+  "950d53bd1e15d3aa6b8a9e91a3d871588e38650781a807c7bcb4d20dcd3d0336": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-12-01",
+    "demande": "Sélection affichée : non\nMessage : Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant. Je voudrais quelque chose de plus boisé",
+    "reponse": "{\"intention\":\"demande\"}"
+  },
+  "d9194f2379e680a51faa6308816bbf357c232b03ae1db7bf02e435a203c99f44": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-12-01",
+    "demande": "Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant. Je voudrais quelque chose de plus boisé",
+    "reponse": "{\"chaleur\":4,\"fraicheur\":1,\"floral\":1,\"boise\":9,\"intensite\":5}"
+  },
+  "60a3ac1346b772a2ff62e0449dff0e45fd736fce4a89360eaf25849f98a68aff": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-12-01",
+    "demande": "FICHE\nDEMANDE : Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant. Je voudrais quelque chose de plus boisé\nNotes de la demande sur 10 : chaleur 4, fraîcheur 1, floral 1, boisé 9, intensité 5.\nPoints forts de la demande : boisé 9.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : AP Roll-on UR1007\n- Correspondance avec la demande : 72 %\n- Sur les points forts de la demande : boisé 5 (demandé : 9)\n- Profil sur 10 : chaleur 1, fraîcheur 5, floral 1, boisé 5, intensité 5\n- Familles olfactives : Floral 28 % · Boisé 26 % · Frais 22 %\n- Ingrédients Givaudan principaux : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222\n- Usage d'origine : Déodorant roll-on, dosé à 1 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Isoraldeine 70 · Geranium Givco 222 · Oakmoss Givco 214\nFormule 2 : Masculine MM1006\n- Correspondance avec la demande : 70 %\n- Sur les points forts de la demande : boisé 10 (demandé : 9)\n- Profil sur 10 : chaleur 6, fraîcheur 0, floral 0, boisé 10, intensité 10\n- Familles olfactives : Boisé 63 % · Floral 24 % · Hespéridé (agrumes) 9 %\n- Ingrédients Givaudan principaux : Methyl Pamplemousse · Ethyl Linalool · Cosmone\n- Usage d'origine : Eau de Cologne homme, 8 % dans alcool à 90°\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Karanal · Methyl Anthranilate · Oakmoss Givco 214/3\nFormule 3 : Feminine FM1006\n- Correspondance avec la demande : 64 %\n- Sur les points forts de la demande : boisé 3 (demandé : 9)\n- Profil sur 10 : chaleur 5, fraîcheur 2, floral 5, boisé 3, intensité 7\n- Familles olfactives : Floral 43 % · Musqué 25 % · Boisé 18 %\n- Ingrédients Givaudan principaux : Ethyl Linalool · Florosa · Methyl Pamplemousse\n- Usage d'origine : Eau de Cologne femme, 15 % dans alcool à 90°\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Manzanate · Dimethyl Anthranilate\nComparaison des formules : la plus chaude est Masculine MM1006 ; la plus fraîche est AP Roll-on UR1007 ; la plus florale est Feminine FM1006 ; la plus boisée est Masculine MM1006 ; la plus intense est Masculine MM1006.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Orcinyl 3 (famille Mousse (chypre)) : prix inconnu\n- Javanol (famille Boisé) : 1183 €/kg\n- Boisiris (famille Boisé) : 1344 €/kg\n- Cetonal (famille Boisé) : 2400 €/kg\n- Okoumal (famille Boisé) : 1258 €/kg\nLe moins cher : Javanol (1183 €/kg) ; le plus cher : Cetonal (2400 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Boisé et boisé, elle convient parfaitement à votre demande dynamique et attrayante."
+  },
+  "246273117abc202bb9324ab9013afd8265bacf1dd9ef06c7a39e764cecc6dc5a": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-12-01",
+    "demande": "Sélection affichée : non\nMessage : Je tiens un café et je veux une odeur chaleureuse et gourmande. Je voudrais quelque chose de plus intense",
+    "reponse": "{\"intention\":\"ajustement\"}"
+  },
+  "981416719ff3a1681c658e705eaaab44b96a6c54b5531431beebb43f95d68a31": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-12-01",
+    "demande": "Je tiens un café et je veux une odeur chaleureuse et gourmande. Je voudrais quelque chose de plus intense",
+    "reponse": "{\"chaleur\":9,\"fraicheur\":1,\"floral\":1,\"boise\":1,\"intensite\":8}"
+  },
+  "33881e7c1fdd3d04f53bd746cbd04c545de9a1810da1157e45f46d74e0144df8": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-12-01",
+    "demande": "FICHE\nDEMANDE : Je tiens un café et je veux une odeur chaleureuse et gourmande. Je voudrais quelque chose de plus intense\nNotes de la demande sur 10 : chaleur 9, fraîcheur 1, floral 1, boisé 1, intensité 8.\nPoints forts de la demande : chaleur 9, intensité 8.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Blueberry muffin\n- Correspondance avec la demande : 92 %\n- Sur les points forts de la demande : chaleur 10 (demandé : 9), intensité 8 (demandé : 8)\n- Profil sur 10 : chaleur 10, fraîcheur 1, floral 3, boisé 0, intensité 8\n- Familles olfactives : Fruité 48 % · Gourmand 32 % · Floral 18 %\n- Ingrédients Givaudan principaux : Berryflor · Ionone Beta · Methyl Laitone 10%/Tec\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ionone Beta · Methyl Anthranilate · Ethyl Methyl-2-Butyrate\nFormule 2 : Mango peach\n- Correspondance avec la demande : 80 %\n- Sur les points forts de la demande : chaleur 6 (demandé : 9), intensité 7 (demandé : 8)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 2, boisé 3, intensité 7\n- Familles olfactives : Fruité 31 % · Floral 18 % · Boisé 15 %\n- Ingrédients Givaudan principaux : Nectaryl · Methyl Laitone 10%/Tec · Berryflor\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Methyl Anthranilate\nFormule 3 : Grenadine mandarin\n- Correspondance avec la demande : 77 %\n- Sur les points forts de la demande : chaleur 6 (demandé : 9), intensité 6 (demandé : 8)\n- Profil sur 10 : chaleur 6, fraîcheur 3, floral 5, boisé 0, intensité 6\n- Familles olfactives : Fruité 40 % · Floral 31 % · Musqué 19 %\n- Ingrédients Givaudan principaux : Strawberry Pure · Anisyl Acetate · Peonile\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Anisyl Acetate\nComparaison des formules : la plus chaude est Blueberry muffin ; la plus fraîche est Mango peach ; la plus florale est Grenadine mandarin ; la plus boisée est Mango peach ; la plus intense est Blueberry muffin.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Isobutavan (famille Gourmand) : 417 €/kg\n- Methyl Laitone 10%/DPG (famille Gourmand) : prix inconnu\n- Ultravanil 80%/DPG (famille Gourmand) : 2376 €/kg\n- Givescone (famille Épicé) : 1054 €/kg\n- Methyl Diantilis (famille Épicé) : 538 €/kg\nLe moins cher : Isobutavan (417 €/kg) ; le plus cher : Ultravanil 80%/DPG (2376 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Chaleureuse et intense, elle correspond parfaitement à votre demande."
+  },
+  "d477babdc65f64c18d5de639d01d08c0715134146b61254ddf5601caae3957cb": {
+    "modele": "qwen2.5:3b",
+    "prompt": "546e2393dd5c",
+    "date": "2026-12-01",
+    "demande": "Sélection affichée : non\nMessage : Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes. Je voudrais quelque chose de plus frais",
+    "reponse": "{\"intention\":\"ajustement\"}"
+  },
+  "9c9becfdd6b5f94e28bd3f411d7c0840924f113c2940913dd0c8a7f307c983de": {
+    "modele": "qwen2.5:3b",
+    "prompt": "18c3db8d7ad0",
+    "date": "2026-12-01",
+    "demande": "Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes. Je voudrais quelque chose de plus frais",
+    "reponse": "{\"chaleur\":3,\"fraicheur\":8,\"floral\":9,\"boise\":1,\"intensite\":4}"
+  },
+  "9f0f17eaac93449ffe6bc674f4715ba022f2d5366dc308464a44f9440d7f5e38": {
+    "modele": "qwen2.5:3b",
+    "prompt": "b7692f1fea7c",
+    "date": "2026-12-01",
+    "demande": "FICHE\nDEMANDE : Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes. Je voudrais quelque chose de plus frais\nNotes de la demande sur 10 : chaleur 3, fraîcheur 8, floral 9, boisé 1, intensité 4.\nPoints forts de la demande : fraîcheur 8, floral 9.\n\nSÉLECTION calculée par le site, de la plus proche à la moins proche :\nFormule 1 : Shampoo HR1009\n- Correspondance avec la demande : 83 %\n- Sur les points forts de la demande : fraîcheur 4 (demandé : 8), floral 9 (demandé : 9)\n- Profil sur 10 : chaleur 1, fraîcheur 4, floral 9, boisé 1, intensité 4\n- Familles olfactives : Floral 70 % · Aromatique (herbes) 13 % · Hespéridé (agrumes) 8 %\n- Ingrédients Givaudan principaux : Dimetol · Methyl Pamplemousse · Citral Lemarome N\n- Usage d'origine : Shampooing, dosé à 0,50 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Citral Lemarome N · Manzanate\nFormule 2 : Shower gel GM1006\n- Correspondance avec la demande : 80 %\n- Sur les points forts de la demande : fraîcheur 3 (demandé : 8), floral 9 (demandé : 9)\n- Profil sur 10 : chaleur 3, fraîcheur 3, floral 9, boisé 1, intensité 5\n- Familles olfactives : Floral 67 % · Musqué 10 % · Fruité 7 %\n- Ingrédients Givaudan principaux : Florosa · Ethyl Linalool · Sandalore\n- Usage d'origine : Gel douche, dosé à 1 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalool · Ionone Beta · Manzanate · Ethyl Methyl-2-Butyrate\nFormule 3 : Vert de figue basilic\n- Correspondance avec la demande : 77 %\n- Sur les points forts de la demande : fraîcheur 3 (demandé : 8), floral 9 (demandé : 9)\n- Profil sur 10 : chaleur 4, fraîcheur 3, floral 9, boisé 0, intensité 5\n- Familles olfactives : Floral 63 % · Fruité 12 % · Gourmand 8 %\n- Ingrédients Givaudan principaux : Hexyl Salicylate · Ethyl Linalyl Acetate · Ethyl Linalool\n- Usage d'origine : Solution alcoolique à 2 %\n- Attention : Contient des ingrédients Givaudan absents du catalogue 2024 : Ethyl Linalyl Acetate · Ethyl Linalool\nComparaison des formules : la plus chaude est Vert de figue basilic ; la plus fraîche est Shampoo HR1009 ; la plus florale est Shower gel GM1006 ; la plus boisée est Shower gel GM1006 ; la plus intense est Vert de figue basilic.\n\nINGRÉDIENTS GIVAUDAN encore vendus, proches de la demande :\n- Adoxal (famille Aldéhydé) : 484 €/kg\n- Aldehyde Iso C 11 (famille Aldéhydé) : prix inconnu\n- Decenal-4-Trans (famille Aldéhydé) : prix inconnu\n- Herbanate (famille Fruité) : prix inconnu\n- Nectaryl (famille Fruité) : 446 €/kg\nLe moins cher : Nectaryl (446 €/kg) ; le plus cher : Adoxal (484 €/kg).\nCes prix sont des prix de détail de revendeurs, pour 100 g pur : indicatifs, ce ne sont pas des tarifs Givaudan.\n\nINFORMATIONS NON DISPONIBLES : le prix des formules, les tarifs de Givaudan et toute information sur l'entreprise Givaudan (chiffres, résultats, histoire).",
+    "reponse": "Elle est fraîche et florale, répondant à la demande en frais et en floralité."
+  }
+}

@@ -1,0 +1,473 @@
+# Contrat de l'API (ADR 0009). Sources : api/src/index.ts et api/src/routes/.
+openapi: 3.1.0
+info:
+  title: API de recommandation de parfums d'ambiance (prototype Givaudan)
+  version: 1.0.0
+  description: >
+    En production, aucun modèle ne tourne : les réponses du modèle viennent d'un
+    cache. Chaque réponse produite par le modèle indique son origine (`source`).
+servers:
+  - url: https://hackathon-app-xqif.onrender.com
+    description: Production
+  - url: http://localhost:3000
+    description: Développement
+
+paths:
+  /api/health:
+    get:
+      summary: État de l'API et de la base
+      responses:
+        '200':
+          description: L'API répond et la base est joignable
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, db]
+                properties:
+                  status: { type: string, const: ok }
+                  db: { type: string, description: Version de PostgreSQL }
+  /api/catalog:
+    get:
+      summary: Données de référence du front
+      responses:
+        '200':
+          description: Axes, produits, types de boutique, vocabulaire, exemples
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - axes
+                  - products
+                  - shopTypes
+                  - lexicon
+                  - examples
+                  - orderSteps
+                  - orderStatuses
+                properties:
+                  axes: { type: array, items: { type: object } }
+                  products:
+                    type: array
+                    description: >-
+                      Parfums (db/init/008) avec leur position `v` sur les six axes
+                      (ordre de `axes`, de 0 à 1). Les formules Givaudan sans position
+                      (v vide) ne sont pas proposées (ADR 0013).
+                    items: { type: object }
+                  shopTypes: { type: array, items: { type: object } }
+                  lexicon: { type: array, items: { type: object } }
+                  examples: { type: array, items: { type: object } }
+                  orderSteps: { type: array, items: { type: string } }
+                  orderStatuses: { type: array, items: { type: object } }
+  /api/demo:
+    get:
+      summary: Mode de l'IA et parcours de démonstration préparés
+      responses:
+        '200':
+          description: Origine des réponses et phrases préparées
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Origine'
+                  - type: object
+                    required: [demandes, modifications, suites, questions]
+                    properties:
+                      demandes: { type: array, items: { type: string } }
+                      modifications:
+                        type: object
+                        description: Mots à ajouter à une demande préparée
+                        additionalProperties:
+                          type: array
+                          items: { type: string }
+                      suites: { type: array, items: { type: string } }
+                      questions: { type: array, items: { type: string } }
+  /api/assistant:
+    post:
+      summary: Comprendre un message, noter la demande et classer les formules
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, minLength: 1, maxLength: 1000 }
+                demande:
+                  type: string
+                  description: Demande de la sélection affichée
+                scores: { $ref: '#/components/schemas/Notes' }
+      responses:
+        '200':
+          description: Ce qui a été compris, et la sélection s'il y a lieu
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - intention
+                  - comprehension
+                  - horsCache
+                  - demande
+                  - recommandation
+                  - reponse
+                properties:
+                  intention: { $ref: '#/components/schemas/Intention' }
+                  comprehension: { type: string, enum: [llm, règles] }
+                  horsCache: { $ref: '#/components/schemas/HorsCache' }
+                  demande: { type: [string, 'null'] }
+                  recommandation:
+                    oneOf:
+                      - $ref: '#/components/schemas/Recommandation'
+                      - type: 'null'
+                  reponse: { type: [string, 'null'] }
+        '400': { $ref: '#/components/responses/Erreur' }
+  /api/assistant/reponse:
+    post:
+      summary: Rédiger la réponse affichée
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message, intention]
+              properties:
+                message: { type: string, minLength: 1, maxLength: 1000 }
+                intention:
+                  type: string
+                  enum: [demande, ajustement, question]
+                demande: { type: string }
+                scores:
+                  $ref: '#/components/schemas/Notes'
+                  description: Requis pour une demande ou un ajustement
+      responses:
+        '200':
+          description: La réponse et son origine
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Origine'
+                  - type: object
+                    required: [reponse, methode, horsCache]
+                    properties:
+                      reponse: { type: string }
+                      methode:
+                        type: string
+                        enum: [modèle, calcul, secours]
+                        description: >
+                          `source`, `modele` et `date` ne sont présents que pour
+                          la méthode `modèle`
+                      horsCache: { $ref: '#/components/schemas/HorsCache' }
+        '400': { $ref: '#/components/responses/Erreur' }
+  /api/recommandation:
+    post:
+      summary: Description libre vers les formules les plus proches
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [description]
+              properties:
+                description: { type: string, minLength: 3, maxLength: 1000 }
+                ajustements: { type: object }
+                top_formules: { type: integer, minimum: 1, maximum: 13 }
+                top_ingredients: { type: integer, minimum: 0, maximum: 20 }
+      responses:
+        '200':
+          description: Notes lues et classement
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Recommandation' }
+        '400': { $ref: '#/components/responses/Erreur' }
+  /api/recommandation/curseurs:
+    post:
+      summary: Recalculer le classement à partir des curseurs, sans modèle
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Notes' }
+      responses:
+        '200':
+          description: Classement
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Recommandation' }
+        '400': { $ref: '#/components/responses/Erreur' }
+  /api/diffusion:
+    get:
+      summary: Valeurs SIMULÉES pour estimer les quantités (ADR 0011)
+      responses:
+        '200':
+          description: Valeurs de diffusion inventées pour la démonstration
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - surfaceParDiffuseur
+                  - mlParJourMin
+                  - mlParJourMax
+                  - joursParMois
+                  - prixLitre
+                  - simule
+                properties:
+                  surfaceParDiffuseur: { type: integer, description: m² }
+                  mlParJourMin: { type: number }
+                  mlParJourMax: { type: number }
+                  joursParMois: { type: integer }
+                  prixLitre: { type: number, description: euros }
+                  simule: { type: boolean, const: true }
+        '503': { $ref: '#/components/responses/Erreur' }
+  /api/samples:
+    parameters: [{ $ref: '#/components/parameters/Visiteur' }]
+    get:
+      summary: Kits d'échantillons du visiteur
+      responses:
+        '200':
+          description: Liste des kits
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Kit' }
+    post:
+      summary: Demander un kit de démonstration (rien n'est expédié)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [boutique, adresse, email, items]
+              properties:
+                boutique: { type: string, maxLength: 120 }
+                adresse: { type: string, maxLength: 200 }
+                email: { type: string, format: email, maxLength: 200 }
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 3
+                  items: { type: string }
+      responses:
+        '201':
+          description: Kit créé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Kit' }
+        '400': { $ref: '#/components/responses/Erreur' }
+  /api/samples/{reference}/status:
+    parameters:
+      - $ref: '#/components/parameters/Visiteur'
+      - { name: reference, in: path, required: true, schema: { type: string } }
+    patch:
+      summary: Changer l'étape d'un kit (démonstration)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [requested, shipped, received] }
+      responses:
+        '200':
+          description: Kit mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Kit' }
+        '400': { $ref: '#/components/responses/Erreur' }
+        '404': { $ref: '#/components/responses/Erreur' }
+  /api/me:
+    parameters: [{ $ref: '#/components/parameters/Visiteur' }]
+    get:
+      summary: Profil de démonstration du visiteur
+      responses:
+        '200': { $ref: '#/components/responses/Objet' }
+        '400': { $ref: '#/components/responses/Erreur' }
+    put:
+      summary: Enregistrer le profil de démonstration (données fictives)
+      requestBody: { $ref: '#/components/requestBodies/Objet' }
+      responses:
+        '200': { $ref: '#/components/responses/Objet' }
+        '400': { $ref: '#/components/responses/Erreur' }
+        '409': { $ref: '#/components/responses/Erreur' }
+  /api/shop:
+    parameters: [{ $ref: '#/components/parameters/Visiteur' }]
+    get:
+      summary: Fiche boutique du visiteur
+      responses:
+        '200': { $ref: '#/components/responses/Objet' }
+    put:
+      summary: Remplacer la fiche boutique
+      requestBody: { $ref: '#/components/requestBodies/Objet' }
+      responses:
+        '200': { $ref: '#/components/responses/Objet' }
+        '400': { $ref: '#/components/responses/Erreur' }
+  /api/orders:
+    parameters: [{ $ref: '#/components/parameters/Visiteur' }]
+    get:
+      summary: Commandes fictives du visiteur
+      responses:
+        '200':
+          description: Liste des commandes
+          content:
+            application/json:
+              schema: { type: array, items: { type: object } }
+    post:
+      summary: Créer une commande de démonstration, sans paiement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [items]
+              properties:
+                items:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: object
+                    required: [id, qty]
+                    properties:
+                      id: { type: string }
+                      qty: { type: integer, minimum: 1, maximum: 99 }
+      responses:
+        '201': { $ref: '#/components/responses/Objet' }
+        '400': { $ref: '#/components/responses/Erreur' }
+  /api/orders/{reference}/status:
+    parameters:
+      - $ref: '#/components/parameters/Visiteur'
+      - { name: reference, in: path, required: true, schema: { type: string } }
+    patch:
+      summary: Changer l'étape d'une commande (démonstration)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Objet' }
+        '400': { $ref: '#/components/responses/Erreur' }
+        '404': { $ref: '#/components/responses/Erreur' }
+  /api/questions:
+    description: Réservée au développement, répond 404 en production (ADR 0008)
+    get:
+      summary: Dix dernières questions
+      responses:
+        '200':
+          description: Liste
+          content:
+            application/json:
+              schema: { type: array, items: { type: object } }
+        '404': { $ref: '#/components/responses/Erreur' }
+    post:
+      summary: Poser une question au modèle et l'enregistrer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string }
+      responses:
+        '201': { $ref: '#/components/responses/Objet' }
+        '404': { $ref: '#/components/responses/Erreur' }
+
+components:
+  parameters:
+    Visiteur:
+      name: X-Customer-Id
+      in: header
+      required: true
+      description: UUID généré par le navigateur, sans authentification
+      schema: { type: string, format: uuid }
+  requestBodies:
+    Objet:
+      required: true
+      content:
+        application/json:
+          schema: { type: object }
+  responses:
+    Objet:
+      description: Objet JSON
+      content:
+        application/json:
+          schema: { type: object }
+    Erreur:
+      description: Erreur avec un message en français
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            properties:
+              error: { type: string }
+  schemas:
+    Kit:
+      type: object
+      required: [id, status, boutique, adresse, email, createdAt, items]
+      properties:
+        id: { type: string, description: Numéro affiché, par exemple ECH-100 }
+        status: { type: string, enum: [requested, shipped, received] }
+        boutique: { type: string }
+        adresse: { type: string }
+        email: { type: string }
+        createdAt: { type: string, format: date-time }
+        receivedAt: { type: [string, 'null'], format: date-time }
+        items: { type: array, items: { type: string } }
+    Origine:
+      type: object
+      properties:
+        source:
+          type: string
+          enum: [cache, direct]
+        modele: { type: string }
+        date:
+          type: string
+          format: date
+          description: Jour de génération des réponses du cache
+    HorsCache:
+      type: boolean
+      description: La demande ne fait pas partie de la démonstration
+    Intention:
+      type: string
+      enum: [demande, ajustement, question, autre]
+    Notes:
+      type: object
+      required: [chaleur, fraicheur, floral, boise, intensite]
+      properties:
+        chaleur: { type: integer, minimum: 0, maximum: 10 }
+        fraicheur: { type: integer, minimum: 0, maximum: 10 }
+        floral: { type: integer, minimum: 0, maximum: 10 }
+        boise: { type: integer, minimum: 0, maximum: 10 }
+        intensite: { type: integer, minimum: 0, maximum: 10 }
+    Recommandation:
+      type: object
+      required: [scores_utilises, formules, ingredients, modele, note_prix]
+      properties:
+        scores_utilises: { $ref: '#/components/schemas/Notes' }
+        formules: { type: array, items: { type: object } }
+        ingredients: { type: array, items: { type: object } }
+        modele:
+          type: object
+          description: Modèle de classement de l'équipe Data
+        note_prix: { type: string }
+        methode_lecture: { type: string, enum: [llm, mots-clés] }
+        source: { type: string, enum: [cache, direct] }
+        modele_langage: { type: string }
+        date: { type: string, format: date }
