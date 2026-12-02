@@ -19,8 +19,7 @@ export const state = {
   // Dernière réponse de l'assistant, et réponse en cours de rédaction
   reply: null as string | null,
   replyLoading: false,
-  // Origine affichée sous la réponse, et demande absente de la démonstration
-  replyOrigine: '',
+  // Demande absente de la démonstration
   horsDemo: false,
   demo: null as Demo | null,
   // La phrase se modifie sous les cartes : texte en cours de frappe, ou null
@@ -58,7 +57,6 @@ export function resetSearch() {
   state.demande = '';
   state.reply = null;
   state.replyLoading = false;
-  state.replyOrigine = '';
   state.horsDemo = false;
   state.brouillon = null;
   state.origine = null;

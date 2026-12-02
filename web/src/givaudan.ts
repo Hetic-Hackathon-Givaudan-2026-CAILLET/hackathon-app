@@ -17,7 +17,6 @@ import { classer, type Proposition } from './classement';
 import { prixCarteHTML, simulateurHTML } from './estimation';
 import { prixFlaconHTML } from './prix';
 import { garderRecherche } from './memoire';
-import { info, libelleOrigine } from './origine';
 import { state } from './state';
 import { type RecoResult, type RecoScores, type Product } from './types';
 import { esc } from './util';
@@ -304,7 +303,6 @@ export async function releaseRecoSlider() {
     // La réponse de l'assistant parlait de l'ancienne sélection
     if (state.reply || state.replyLoading) {
       state.reply = MESSAGE_CURSEURS;
-      state.replyOrigine = '';
       state.horsDemo = false;
       state.replyLoading = false;
       updateReply();
@@ -320,8 +318,6 @@ export async function releaseRecoSlider() {
 function majResultats() {
   const cartes = document.getElementById('reco-results');
   if (cartes) cartes.innerHTML = cartesHTML();
-  const origine = document.getElementById('reco-origine');
-  if (origine) origine.innerHTML = info(lecture());
 }
 
 // --- Gabarits ---------------------------------------------------------------
@@ -365,9 +361,9 @@ function carteHTML(
     </button>`;
   const recto = `<div class="face face-recto"${on ? '' : ' inert'}>
       <span class="flip-photo"><img src="${esc(produit.image ?? SAMPLE_IMAGE)}" style="object-position:${esc(produit.imageFocus ?? '50% 50%')}" alt=""></span>
-      <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<div class="flip-tete"><h3 class="flip-name">${esc(produit.name)}</h3><span class="flip-flacon">${prixFlaconHTML()}</span></div><span class="hint">${matchLabel(correspondance_pct)}</span><p class="flip-desc">${esc(produit.desc)}</p>
+      <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<h3 class="flip-name">${esc(produit.name)}</h3><span class="hint">${matchLabel(correspondance_pct)}</span><p class="flip-desc">${esc(produit.desc)}</p>
         <p class="flip-prix" data-est-carte>${prixCarteHTML()}</p>
-        <div class="flip-actions">${commanderHTML(produit, recu !== null)}</div></div>
+        <div class="flip-actions">${commanderHTML(produit, recu !== null)}<span class="flip-flacon">${prixFlaconHTML()}</span></div></div>
     </div>`;
   return `<article class="flipcard${on ? ' is-revealed' : ''}" data-id="${esc(produit.id)}" style="--i:${i}">${dos}${recto}</article>`;
 }
@@ -395,14 +391,6 @@ function cartesHTML() {
   return `<div class="reco-grid${classeEntree()}">${propositions().map(carteHTML).join('')}</div>`;
 }
 
-// D'où viennent les réglages : dit en une ligne (ADR 0009)
-const lecture = () =>
-  reco.methode === 'llm'
-    ? libelleOrigine({ ...reco.data, modele: reco.data?.modele_langage })
-    : reco.methode === 'mots-clés'
-      ? 'Hors démo : curseurs réglés par mots-clés, sans IA'
-      : 'Curseurs réglés à la main';
-
 function recoInnerHTML() {
   const head = '<h1 class="sr">Votre sélection</h1>';
   if (reco.status === 'loading' || reco.status === 'idle') {
@@ -413,7 +401,7 @@ function recoInnerHTML() {
   }
   // Les curseurs sont au-dessus des cartes : fermés d'abord, ils se créent leur
   // place quand les cartes sont retournées
-  return `<div class="reco-corps">${head}<div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-origine">${info(lecture())}</div></div></div>
+  return `<div class="reco-corps">${head}<div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div></div></div>
     <div class="reco-panneau reco-sim${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><div id="reco-simulateur">${simulateurHTML()}</div></div></div>
     <div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML()}</div></div></div>`;
 }

@@ -23,7 +23,7 @@ import {
   patienter,
   voile,
 } from './loader';
-import { completer, libelleOrigine } from './origine';
+import { completer } from './origine';
 import { noterPli } from './pli';
 import { fermerMenu, go, render, setErr, toast } from './render';
 import { recoDescription, resetSearch, state } from './state';
@@ -110,7 +110,6 @@ async function envoyer(message: string, suite: boolean) {
     if (nouvelleRecherche) state.desc = message;
     state.brouillon = null;
     state.reply = res.reponse;
-    state.replyOrigine = res.horsCache ? '' : 'Réponse écrite par le site';
     state.horsDemo = res.horsCache;
     state.replyLoading = false;
     render();
@@ -131,7 +130,6 @@ async function envoyer(message: string, suite: boolean) {
   }
   state.brouillon = null;
   state.reply = null;
-  state.replyOrigine = '';
   state.horsDemo = res.horsCache;
   state.replyLoading = true;
   const version = versionSelection();
@@ -153,12 +151,6 @@ async function envoyer(message: string, suite: boolean) {
     // Curseurs déplacés pendant la rédaction : la réponse serait périmée
     state.reply = versionSelection() === version ? r.reponse : MESSAGE_CURSEURS;
     state.horsDemo = res.horsCache || r.horsCache;
-    state.replyOrigine =
-      r.methode === 'modèle'
-        ? libelleOrigine(r)
-        : r.methode === 'calcul'
-          ? 'Réponse calculée par le site à partir des données, sans IA'
-          : 'Réponse écrite par le site, sans IA';
   } catch (e) {
     if (t !== echange) return;
     console.warn('Réponse de l’assistant indisponible :', e);

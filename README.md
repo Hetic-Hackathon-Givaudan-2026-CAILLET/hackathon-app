@@ -6,8 +6,8 @@ gratuit : environ une minute de réveil après une période sans visite).
 **Ce qui est simulé :**
 
 - Aucun modèle d'IA ne tourne en ligne : les réponses de `qwen2.5:3b` sont
-  pré-calculées ([ADR 0009](docs/adr/0009-cache-ia.md)). Le site indique leur
-  origine et signale une demande hors démonstration.
+  pré-calculées ([ADR 0009](docs/adr/0009-cache-ia.md)). La page « À propos » indique
+  leur origine, et le site signale une demande hors démonstration.
 - Les questions de fait (prix, ingrédients, comparaisons) sont répondues par
   calcul, sans IA.
 - Compte, connexion, paiement, commandes et livraison sont fictifs. Ne saisissez

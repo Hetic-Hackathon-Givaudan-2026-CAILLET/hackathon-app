@@ -2540,12 +2540,13 @@ h6 {
 :root {
   --entete: clamp(3rem, 9vh, 4.5rem);
   --pas: clamp(4px, 1.4vh, 12px);
+  --ecart-demande: clamp(12px, 3vh, 28px);
 }
 .main {
   padding-top: clamp(4px, 1.2vh, 12px);
 }
 .foot {
-  margin-top: clamp(16px, 5vh, 56px);
+  margin-top: 0;
 }
 .reco-panneau h2 {
   font-size: clamp(var(--t-18), 3.2vh, var(--t-24));
@@ -2618,12 +2619,10 @@ h6 {
    déplie au survol de la souris ou quand on y met le focus (clavier, toucher).
    Quand la souris le quitte, il se referme. */
 .demande {
-  position: sticky;
-  bottom: 8px;
-  z-index: 5;
+  /* Posé dans la page, centré entre les cartes et le pied de page */
+  margin: var(--ecart-demande) auto;
   gap: 0;
   padding-block: clamp(8px, 1.4vh, 14px);
-  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
 }
 .demande #demande {
   gap: 0;
@@ -2671,13 +2670,6 @@ h6 {
 
 /* US-55 : prix d'un flacon près du nom sur les cartes ; prix, quantité et
    sous-total sur chaque ligne du panier */
-.flip-tete {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0 8px;
-}
 .flip-flacon {
   font-size: var(--t-12);
   color: var(--text);
