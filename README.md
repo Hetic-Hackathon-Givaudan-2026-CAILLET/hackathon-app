@@ -422,8 +422,10 @@ revues prévues par l'équipe. Ne fusionnez pas si un check requis est rouge.
 ## 8. Base de données : accès et dépannage
 
 Les scripts de `db/init/` ne sont joués que sur une base vide. Exception :
-`007-retours-demo.sql`, qui ne fait qu'ajouter, est aussi rejoué par l'API à
-chaque démarrage (ADR 0011) : une base existante n'a rien à faire.
+`007-retours-demo.sql` et `008-catalogue-parfums.sql`, qui ne font qu'ajouter ou
+mettre à jour, sont aussi rejoués par l'API à chaque démarrage (ADR 0011, 0013) :
+une base existante n'a rien à faire. Un nouveau script rejoué s'ajoute à la
+liste de `api/src/migrations.ts` et à la ligne `COPY` du `Dockerfile`.
 
 État des services :
 

@@ -21,8 +21,9 @@ COPY --from=build /app/api/dist api/dist
 COPY --from=build /app/web/dist web/dist
 # Réponses du modèle enregistrées à l'avance (ADR 0009)
 COPY api/cache/reponses-ia.json api/cache/parcours-demo.json api/cache/
-# Ajouts à la base, rejoués au démarrage (ADR 0011)
-COPY db/init/007-retours-demo.sql db/init/
+# Ajouts à la base, rejoués au démarrage (ADR 0011, 0013) : même liste que
+# SCRIPTS dans api/src/migrations.ts
+COPY db/init/007-retours-demo.sql db/init/008-catalogue-parfums.sql db/init/
 WORKDIR /app/api
 USER node
 CMD ["node", "dist/index.js"]
