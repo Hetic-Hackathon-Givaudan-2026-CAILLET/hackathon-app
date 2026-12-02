@@ -2613,3 +2613,91 @@ h6 {
     height: 36px;
   }
 }
+
+/* US-54 : « Votre demande » se réduit à son titre, au bas de la fenêtre, et se
+   déplie au survol de la souris ou quand on y met le focus (clavier, toucher).
+   Quand la souris le quitte, il se referme. */
+.demande {
+  position: sticky;
+  bottom: 8px;
+  z-index: 5;
+  gap: 0;
+  padding-block: clamp(8px, 1.4vh, 14px);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+}
+.demande #demande {
+  gap: 0;
+}
+.demande-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.demande-aide {
+  font-size: var(--t-12);
+  transition: opacity 0.2s ease;
+}
+.demande:hover .demande-aide,
+.demande:focus-within .demande-aide {
+  opacity: 0;
+}
+.demande-corps {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.demande-corps-int {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pas);
+}
+.demande:hover .demande-corps,
+.demande:focus-within .demande-corps {
+  grid-template-rows: 1fr;
+}
+.demande:hover .demande-corps-int,
+.demande:focus-within .demande-corps-int {
+  padding-top: var(--pas);
+}
+@media (prefers-reduced-motion: reduce) {
+  .demande-corps,
+  .demande-aide {
+    transition: none;
+  }
+}
+
+/* US-55 : prix d'un flacon près du nom sur les cartes ; prix, quantité et
+   sous-total sur chaque ligne du panier */
+.flip-tete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 8px;
+}
+.flip-flacon {
+  font-size: var(--t-12);
+  color: var(--text);
+  white-space: nowrap;
+}
+.line-achat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 6px 0;
+}
+.line-prix {
+  font-size: var(--t-14);
+  color: var(--text2);
+}
+.line-total {
+  font-weight: 500;
+}
+.qty button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

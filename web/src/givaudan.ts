@@ -15,6 +15,7 @@ import {
 import { chargementHTML, patienter } from './loader';
 import { classer, type Proposition } from './classement';
 import { prixCarteHTML, simulateurHTML } from './estimation';
+import { prixFlaconHTML } from './prix';
 import { garderRecherche } from './memoire';
 import { info, libelleOrigine } from './origine';
 import { state } from './state';
@@ -364,7 +365,7 @@ function carteHTML(
     </button>`;
   const recto = `<div class="face face-recto"${on ? '' : ' inert'}>
       <span class="flip-photo"><img src="${esc(produit.image ?? SAMPLE_IMAGE)}" style="object-position:${esc(produit.imageFocus ?? '50% 50%')}" alt=""></span>
-      <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<h3 class="flip-name">${esc(produit.name)}</h3><span class="hint">${matchLabel(correspondance_pct)}</span><p class="flip-desc">${esc(produit.desc)}</p>
+      <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<div class="flip-tete"><h3 class="flip-name">${esc(produit.name)}</h3><span class="flip-flacon">${prixFlaconHTML()}</span></div><span class="hint">${matchLabel(correspondance_pct)}</span><p class="flip-desc">${esc(produit.desc)}</p>
         <p class="flip-prix" data-est-carte>${prixCarteHTML()}</p>
         <div class="flip-actions">${commanderHTML(produit, recu !== null)}</div></div>
     </div>`;
