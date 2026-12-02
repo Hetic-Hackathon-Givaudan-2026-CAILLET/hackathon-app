@@ -2501,32 +2501,16 @@ h6 {
   text-align: center;
 }
 
-/* Curseurs et simulateur côte à côte sur grand écran : le panneau reste bas et
-   les cartes restent visibles dessous */
-@media (min-width: 1000px) {
-  .reco-panneau {
-    max-width: 1040px;
-  }
-  .reco-reglages {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 0 32px;
-  }
-  .reco-reglages .simulateur {
-    margin: 0;
-    padding: 0 0 0 32px;
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
-  .reco-reglages .sim-champs {
-    justify-content: flex-start;
-  }
-  .reco-reglages .simulateur h3,
-  .reco-reglages .simulateur .hint {
-    text-align: left;
-  }
-  .reco-reglages .simulateur .est-chiffres {
-    justify-content: flex-start;
-  }
+/* Le simulateur est juste au-dessus des cartes, sous les curseurs */
+.reco-sim .simulateur {
+  margin: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Curseurs centrés dans la page */
+.reco-curseurs {
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
 }

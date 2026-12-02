@@ -11,6 +11,10 @@ export const DUREES = [1, 3, 6, 12];
 const nombre = (n: number, chiffres = 0) =>
   n.toLocaleString('fr-FR', { maximumFractionDigits: chiffres });
 
+// Le simulateur ne demande pas la surface : une boutique type de 20 m², sauf si
+// la boutique en connaît une
+export const SURFACE_TYPE = 20;
+
 export const MENTION_SIMULEE = 'Valeurs simulées pour la démonstration.';
 
 export function estimer(
@@ -39,12 +43,8 @@ export function estimer(
 // Ce que le visiteur a saisi, ou ce qu'il manque pour estimer
 export function saisie() {
   const e = state.estimation;
-  const surface = Number(
-    (e.surface || String(state.shop.surface ?? '')).replace(',', '.'),
-  );
-  if (!(surface > 0) || surface > 100000) {
-    return { manque: 'Indiquez la surface de votre boutique en m².' };
-  }
+  const connue = Number(String(state.shop.surface ?? '').replace(',', '.'));
+  const surface = connue > 0 && connue <= 100000 ? connue : SURFACE_TYPE;
   if (!e.equipe) {
     return { manque: 'Dites-nous si votre boutique a déjà un diffuseur.' };
   }
@@ -94,19 +94,18 @@ export function estimationLigneHTML() {
   const appareils = (n: number) => `${n} diffuseur${n > 1 ? 's' : ''}`;
   const alerte =
     s.installes !== null && s.installes < r.conseilles
-      ? `<p class="reco-alerte">Pour ${nombre(s.surface)} m², nous conseillons ${appareils(r.conseilles)} : votre équipement actuel couvrirait mal la surface.</p>`
+      ? `<p class="reco-alerte">Pour une boutique de ${nombre(s.surface)} m², nous conseillons ${appareils(r.conseilles)} : votre équipement actuel couvrirait mal la surface.</p>`
       : '';
   return `<dl class="est-chiffres"><div><dt>Diffuseurs ${s.installes === null ? 'à prévoir' : 'installés'}</dt><dd>${r.utilises}</dd></div><div><dt>Concentré pour ${s.mois} mois</dt><dd>${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml</dd></div><div><dt>Coût par mois</dt><dd>${nombre(r.coutMoisMin)} à ${nombre(r.coutMoisMax)} €</dd></div></dl>${alerte}
-    <details class="est-detail"><summary>Voir le détail du calcul</summary><ul><li><b>Nombre de diffuseurs :</b> un diffuseur parfume environ ${d.surfaceParDiffuseur} m². Pour ${nombre(s.surface)} m², il en faut ${appareils(r.conseilles)}.</li><li><b>Jours de diffusion :</b> ${d.joursParMois} jours par mois, soit ${r.jours} jours sur ${s.mois} mois.</li><li><b>Parfum consommé :</b> un diffuseur utilise de ${nombre(d.mlParJourMin, 2)} à ${nombre(d.mlParJourMax, 2)} ml (millilitres) par jour. Avec ${appareils(r.utilises)} pendant ${r.jours} jours, cela fait ${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml.</li><li><b>Coût par mois :</b> la quantité d’un mois multipliée par le prix du litre (${nombre(d.prixLitre)} €).</li><li><b>À savoir :</b> chaque parfum est calculé comme s’il était diffusé seul. Ces chiffres sont inventés pour la démonstration : ils ne viennent ni de Givaudan ni d’un fabricant de diffuseurs, et aucun prix ne vous engage.</li></ul></details>`;
+    <details class="est-detail"><summary>Voir le détail du calcul</summary><ul><li><b>Nombre de diffuseurs :</b> un diffuseur parfume environ ${d.surfaceParDiffuseur} m². Pour une boutique de ${nombre(s.surface)} m², il en faut ${appareils(r.conseilles)}.</li><li><b>Jours de diffusion :</b> ${d.joursParMois} jours par mois, soit ${r.jours} jours sur ${s.mois} mois.</li><li><b>Parfum consommé :</b> un diffuseur utilise de ${nombre(d.mlParJourMin, 2)} à ${nombre(d.mlParJourMax, 2)} ml (millilitres) par jour. Avec ${appareils(r.utilises)} pendant ${r.jours} jours, cela fait ${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml.</li><li><b>Coût par mois :</b> la quantité d’un mois multipliée par le prix du litre (${nombre(d.prixLitre)} €).</li><li><b>À savoir :</b> chaque parfum est calculé comme s’il était diffusé seul. Ces chiffres sont inventés pour la démonstration : ils ne viennent ni de Givaudan ni d’un fabricant de diffuseurs, et aucun prix ne vous engage.</li></ul></details>`;
 }
 
-// Simulateur de quantité, avec les curseurs de la sélection : durée, diffuseur
-// (et combien) et surface, pour connaître le coût avant d'ajouter au panier
+// Simulateur de quantité, juste au-dessus des cartes de la sélection : durée, diffuseur
+// (et combien), pour connaître le coût avant d'ajouter au panier
 export function simulateurHTML() {
-  const { surface, mois } = state.estimation;
+  const { mois } = state.estimation;
   return `<section class="simulateur" aria-labelledby="sim-titre"><h3 id="sim-titre">Estimer ma quantité</h3>
     <div class="sim-champs">
-      <div class="field"><label for="est-surface">Surface (m²)</label><input id="est-surface" class="input court" type="number" min="1" step="any" inputmode="decimal" placeholder="20" value="${esc(surface || state.shop.surface)}" data-est="surface"></div>
       <div class="field"><label for="est-mois">Durée</label><select id="est-mois" class="input court" data-est="mois">${DUREES.map((d) => `<option value="${d}"${d === mois ? ' selected' : ''}>${d} mois</option>`).join('')}</select></div>
       ${questionDiffuseur()}
     </div>

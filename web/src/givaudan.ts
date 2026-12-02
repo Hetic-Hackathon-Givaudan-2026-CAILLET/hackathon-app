@@ -408,7 +408,8 @@ function recoInnerHTML() {
   }
   // Les curseurs sont au-dessus des cartes : fermés d'abord, ils se créent leur
   // place quand les cartes sont retournées
-  return `<div class="reco-corps">${head}<div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-reglages"><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-simulateur">${simulateurHTML()}</div></div><div id="reco-origine">${info(lecture())}</div></div></div>
+  return `<div class="reco-corps">${head}<div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-origine">${info(lecture())}</div></div></div>
+    <div class="reco-panneau reco-sim${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><div id="reco-simulateur">${simulateurHTML()}</div></div></div>
     <div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML()}</div></div></div>`;
 }
 
