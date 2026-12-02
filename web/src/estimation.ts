@@ -136,13 +136,13 @@ function resumeHTML() {
 // de diffuseurs se choisissent dans la phrase (US-48, US-51)
 export function simulateurHTML() {
   const { mois, equipe, nombre: n } = state.estimation;
-  const duree = `<select class="est-duree" data-est="mois" aria-label="Durée">${DUREES.map((m) => `<option value="${m}"${m === mois ? ' selected' : ''}>${dureeLabel(m)}</option>`).join('')}</select>`;
+  const duree = `<select class="est-duree" data-est="mois" title="Cliquez pour changer la durée" aria-label="Durée d’utilisation">${DUREES.map((m) => `<option value="${m}"${m === mois ? ' selected' : ''}>${dureeLabel(m)}</option>`).join('')}</select>`;
   const coupe = (v: 'oui' | 'non', texte: string) =>
     `<button type="button" class="linkbtn" data-act="equipe" data-v="${v}">${texte}</button>`;
   const phrase =
     equipe === 'non'
-      ? `Pour ${duree}, sans diffuseur : un diffuseur est nécessaire · <button type="button" class="linkbtn" data-act="go" data-to="diffuseurs">Guide ›</button> · ${coupe('oui', 'J’ai un diffuseur')}`
-      : `Pour ${duree}, avec <button type="button" class="est-nombre" data-act="edit-nombre" aria-label="Nombre de diffuseurs : ${esc(n)}, modifier">${appareils(Number(n) || 1)}</button> : <span data-est-resume>${resumeHTML()}</span> · ${coupe('non', 'Sans diffuseur ?')}`;
+      ? `Pour ${duree} d’utilisation, sans diffuseur : un diffuseur est nécessaire · <button type="button" class="linkbtn" data-act="go" data-to="diffuseurs">Guide ›</button> · ${coupe('oui', 'J’ai un diffuseur')}`
+      : `Pour ${duree} d’utilisation, avec <button type="button" class="est-nombre" data-act="edit-nombre" title="Cliquez pour changer le nombre de diffuseurs" aria-label="Nombre de diffuseurs : ${esc(n)}, modifier">${appareils(Number(n) || 1)}</button> : <span data-est-resume>${resumeHTML()}</span> · <button type="button" class="linkbtn" data-act="go" data-to="diffuseurs">Sans diffuseur ?</button>`;
   return `<div class="phrase-est"><p>${phrase}</p><p class="est-erreur" role="alert" hidden></p></div>`;
 }
 

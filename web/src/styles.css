@@ -2460,7 +2460,7 @@ h6 {
    l'écran est étroit */
 .phrase-est {
   margin: 4px 0 0;
-  font-size: var(--t-14);
+  font-size: var(--t-12);
   color: var(--text2);
   text-align: center;
 }
@@ -2481,7 +2481,19 @@ h6 {
 }
 .phrase-est select {
   appearance: none;
-  padding-right: 2px;
+  padding-right: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23777' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")
+    right 2px center / 8px no-repeat;
+}
+/* Ce qui se modifie se voit : flèche sur la durée, crayon sur le nombre */
+.phrase-est .est-nombre::after {
+  content: ' ✎';
+  font-size: 0.9em;
+  color: var(--text2);
+}
+.phrase-est select:hover,
+.phrase-est .est-nombre:hover {
+  background-color: var(--subtle);
 }
 .phrase-est .est-saisie {
   width: 3.2ch;
@@ -2519,4 +2531,85 @@ h6 {
   width: 100%;
   max-width: 600px;
   margin-inline: auto;
+}
+
+/* Adaptation à la hauteur de l'écran : sur un ordinateur, les curseurs, les
+   cartes et « Votre demande » tiennent dans la fenêtre sans défiler. Les
+   tailles suivent la hauteur (vh) : plus la fenêtre est basse, plus la page se
+   resserre, et rien ne change sur un grand écran. */
+:root {
+  --entete: clamp(3rem, 9vh, 4.5rem);
+  --pas: clamp(4px, 1.4vh, 12px);
+}
+.main {
+  padding-top: clamp(4px, 1.2vh, 12px);
+}
+.foot {
+  margin-top: clamp(16px, 5vh, 56px);
+}
+.reco-panneau h2 {
+  font-size: clamp(var(--t-18), 3.2vh, var(--t-24));
+}
+.reco-panneau-int::after {
+  height: var(--pas);
+}
+.reco-panneau .origine {
+  margin: 0;
+  line-height: 1.3;
+}
+.phrase-est {
+  margin-top: 0;
+}
+.reco-grid {
+  gap: var(--pas) 16px;
+}
+.reco-grid .flipcard {
+  min-height: 0;
+}
+.flip-photo {
+  height: clamp(44px, 10.5vh, 120px);
+}
+.flip-info {
+  padding: clamp(8px, 1.8vh, 16px) 16px;
+  gap: 2px;
+}
+.flip-actions {
+  padding-top: var(--pas);
+}
+.demande {
+  margin-top: var(--pas);
+  padding: clamp(10px, 2vh, 20px) 20px;
+  gap: var(--pas);
+}
+.demande #demande {
+  gap: var(--pas);
+}
+.demande .prompt textarea {
+  height: clamp(2.6rem, 8.5vh, 4.5rem);
+}
+@media (min-width: 701px) {
+  .duo {
+    min-height: clamp(30px, 5.6vh, 44px);
+  }
+}
+/* Fenêtre basse : une ligne de description, textes secondaires resserrés */
+@media (max-height: 720px) and (min-width: 701px) {
+  .flip-desc {
+    -webkit-line-clamp: 1;
+  }
+  .flip-info .hint {
+    line-height: 1.2;
+  }
+  .flip-prix {
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+}
+@media (max-height: 600px) and (min-width: 701px) {
+  .reco-panneau h2 {
+    display: none;
+  }
+  .flip-photo {
+    height: 36px;
+  }
 }
