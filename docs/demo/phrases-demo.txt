@@ -20,12 +20,13 @@ LE PARCOURS PRINCIPAL
 
 Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant
 
-   -> éprouvettes, puis 3 cartes de dos qui scintillent ; les 3 curseurs
-      montent en fondu sous les cartes (chaleureux/raffiné, etc. : ils
-      changent selon la phrase)
-   -> passer la souris sur l'une d'elles : les trois se révèlent ensemble
-      (nom, correspondance, description courte, « Ajouter au panier » ;
-      ni pourcentage ni numéro sur les cartes)
+   -> éprouvettes, puis 3 cartes de dos (noir et blanc) qui scintillent
+   -> passer la souris sur l'une d'elles : les trois se retournent une par
+      une, de la gauche vers la droite (nom, correspondance, description
+      courte, « Ajouter au panier » ; ni pourcentage ni numéro)
+   -> une fois les 3 cartes retournées, les 3 curseurs se créent leur place
+      AU-DESSUS des cartes (chaleureux/raffiné, etc. : ils changent selon la
+      phrase)
    -> AP Roll-on UR1007, Mango peach, Feminine FG1006
    -> sous les cartes : le bloc « Votre demande » (la phrase, avec les
       boutons « Modifier » et d'effacement, de même taille)
@@ -40,7 +41,8 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    cartes se dévoilent seules. La mention devient « Curseurs réglés à la main ».
 
 4. KIT : « Ajouter au panier » sur un parfum, ouvrir le panier, puis
-   « Recevoir mes échantillons » (bloc au-dessus de « Commander »)
+   « Recevoir mes échantillons » (bloc au-dessus de « Commander ») : il ne
+   propose que la ou les fragrances choisies, celles du panier
    Boutique : Atelier Floc
    Adresse : 1 rue de la Démo, Lyon
    E-mail : demo@example.fr
