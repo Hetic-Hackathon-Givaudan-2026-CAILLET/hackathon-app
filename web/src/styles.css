@@ -223,26 +223,23 @@ body[data-view='accueil'] .top {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 20rem;
-  padding: calc(var(--entete) + 2rem) 50px 3rem;
-  background:
-    radial-gradient(circle at 80% 0%, #414141 0, transparent 55%),
-    linear-gradient(160deg, #0b1215, #222222);
+  padding: calc(var(--entete) + 0.75rem) 16px 1.25rem;
+  background: linear-gradient(160deg, #0b1215, #222222);
   color: #ffffff;
   text-align: center;
+}
+@media (min-width: 768px) {
+  .hero-bande {
+    padding-inline: 50px;
+  }
 }
 .hero-bande[hidden] {
   display: none;
 }
 .hero-bande h1 {
-  max-width: 28ch;
+  max-width: 60ch;
   padding-bottom: 0;
-  font-size: var(--t-32);
-}
-@media (min-width: 1120px) {
-  .hero-bande h1 {
-    font-size: 2.5rem;
-  }
+  font-size: var(--t-24);
 }
 @media (prefers-reduced-motion: reduce) {
   .top,
