@@ -65,12 +65,12 @@ export const reco: RecoState = {
 // ne sont pas des photos des produits. Par id de formule
 // (db/init/006-givaudan-seed.sql).
 const PHOTOS: Record<number, string> = {
-  1: 'caramel', // Blueberry muffin : gourmand
+  1: 'muffin', // Blueberry muffin
   2: 'musc', // Fabric conditioner : linge doux, musc
   3: 'mandarine', // Grenadine mandarin
   4: 'bergamote', // Key Lime cream : agrumes
-  5: 'mandarine', // Mango peach : fruit juteux (pas de photo de mangue)
-  6: 'benjoin', // Quince rum : floral et chaleureux
+  5: 'peche', // Mango peach : pêche (pas de bonne photo libre de mangue)
+  6: 'coing', // Quince rum
   7: 'theVert', // Shampoo : floral et herbes
   8: 'oranger', // Shower gel : fleurs blanches
   9: 'figue', // Vert de figue basilic
