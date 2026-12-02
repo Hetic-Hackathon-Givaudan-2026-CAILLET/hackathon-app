@@ -2576,10 +2576,11 @@ h6 {
     min-height: clamp(30px, 5.6vh, 44px);
   }
 }
-/* Fenêtre basse : une ligne de description, textes secondaires resserrés */
+/* Fenêtre basse : la description garde ses deux lignes ; c'est l'image qui
+   se réduit, avec les textes secondaires resserrés */
 @media (max-height: 720px) and (min-width: 701px) {
-  .flip-desc {
-    -webkit-line-clamp: 1;
+  .flip-photo {
+    height: clamp(48px, 12vh, 90px);
   }
   .flip-info .hint {
     line-height: 1.2;
