@@ -9,11 +9,9 @@
 Notre application aide un commerçant à choisir un parfum d'ambiance. Il décrit
 avec ses mots l'ambiance qu'il recherche pour sa boutique ; l'IA traduit cette
 demande en cinq notes (chaleur, fraîcheur, floral, boisé et intensité).
-Il peut ensuite ajuster la sélection à l'aide de curseurs. L'application réunit
-un front web, une API Node.js, une base PostgreSQL et un modèle de langage
-exécuté en local avec Ollama. En ligne, aucun modèle ne tourne : avec un budget
-de 0 € et sans GPU gratuit, nous utilisons des réponses de l'IA pré-calculées
-pour les demandes préparées.
+Il peut ensuite ajuster la sélection à l'aide de curseurs. L'application contient une API, du Node.js, une base PostgreSQL et un modèle de langage exécuté en local avec
+Ollama. En ligne, aucun modèle ne tourne : les réponses de l'IA sont
+pré-calculées pour les demandes préparées car en effet on ne peut pas mettre de l'ia sur le site en ligne.
 
 Le dépôt prévoit les équipes GitHub `tech-leads`, `product`, `data` et
 `evaluation` ([README](../../README.md), section 10).
@@ -51,11 +49,9 @@ Dates et numéros tirés de `git log` et des pull requests.
 
 ## Avec la Data/IA
 
-**Les difficultés.** Notre plus gros blocage a été la prise en main de Git
-(cloner le projet, installer les dépendances, créer des branches), car l'équipe
-Data connaissait encore peu GitHub. Malgré nos explications, elle n'est pas
-devenue autonome avec cet outil, ce qui a freiné ses livraisons tout au long du
-projet.
+**Les difficultés.** La prise en main de Git (cloner le projet, installer les
+dépendances, créer des branches) a été difficile, car l'équipe Data connaissait
+encore peu GitHub.
 
 **Ce que nous avons fait.** Nous avons tout installé et leur avons expliqué
 comment installer le projet et créer des branches.
@@ -66,10 +62,6 @@ le projet n'était pas cloné, et a de nouveau amélioré le modèle en dehors d
 dépôt. Nous avons dû copier les fichiers à la main pour les intégrer à notre
 projet.
 
-**Ce que nous aurions pu faire plus tôt.** En contrôlant plus tôt le travail de
-l'équipe Data, nous aurions constaté plus vite qu'elle ne travaillait pas dans le
-bon environnement, et nous aurions gagné du temps.
-
 **Le résultat.** Malgré ces difficultés, l'IA a été livrée dans les temps.
 
 ## Avec le Product
@@ -78,13 +70,7 @@ Nous avons réussi à partager la même vision grâce à une bonne communication
 priorité était de faire fonctionner le modèle d'IA avec les données Givaudan du
 projet et de garantir une expérience utilisateur efficace.
 
-**L'arbitrage principal.** Avec l'équipe Product, nous devions fixer les
-priorités entre le chatbot et ses filtres d'un côté, et la création et la gestion
-de compte de l'autre. Nous avons décidé ensemble que l'effet « wow » viendrait du
-chatbot et de ses filtres, ainsi que de la fluidité et de l'accessibilité du
-projet pour les utilisateurs. Secondaire et trop coûteuse pour le temps
-disponible, la gestion de compte, avec ses fragrances personnalisées selon le
-profil, a été mise de côté. Nous avons aussi arbitré le nombre de curseurs.
+Nous avons arbitré le nombre de curseurs. Par manque de temps, nous avons décidé de mettre de côté la gestion de compte avec des fragrances personnalisées selon le profil.
 
 Nous n'avons pas eu de désaccord ni de divergence : nous avons toujours
 échangé sur le projet et trouvé des compromis au fur et à mesure.
@@ -108,10 +94,10 @@ données.
 l'intégrer directement au conteneur : chaque personne qui voulait lancer le
 projet devait tout réinstaller, ce qui était assez long.
 
-Nous regrettons aussi de ne pas avoir assez utilisé GitHub Projects. Les tâches
+Nous regrettions aussi de ne pas avoir assez utilisé GitHub Projects. Les tâches
 se faisant au fil de l'eau, nous n'avons pas vraiment pris le temps de le
-remplir. Nous nous interrogeons sur sa pertinence pour un projet à très court
-terme, comme un hackathon, et pensons qu'il n'y est pas très utile.
+remplir. Dans un second temps nous nous interrogeons sur sa pertinence pour un projet à très court
+terme, comme un hackathon, et pensons qu'il n'y est pas très utile. Au final nous pensant que sa création et sa gestion en début de projet était une perte de temps pour un rendu pas à la hauteur
 
 ## La prochaine fois
 
@@ -121,9 +107,8 @@ terme, comme un hackathon, et pensons qu'il n'y est pas très utile.
 2. **Mieux cadrer le travail dans le dépôt dès le départ**, car donner accès au
    projet GitHub n'a pas suffi : le modèle a continué d'être développé à part.
    Vérification : dès le premier jour, chaque membre de l'équipe Data clone le
-   projet, le lance et ouvre une première pull request ; un tech-lead vérifie
-   avec cette personne qu'elle travaille dans le bon environnement. Les
-   changements du modèle passent ensuite par le dépôt.
+   projet, le lance et ouvre une première pull request ; les changements du
+   modèle passent ensuite par le dépôt.
 3. **Sur un projet de plus grande ampleur, mettre en place et suivre un kanban**
    (GitHub Projects), avec des livrables organisés par lots et par niveaux de
    priorité. Vérification : avant le développement, chaque tâche a un lot, une
