@@ -67,6 +67,12 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    qui suivent la phrase.
    Puis ouvrir le panier : l'article choisi et le prix estimé s'y retrouvent.
 
+   Prix : chaque carte affiche « 18,00 € / flacon 100 ml » près du nom. Dans le
+   panier : prix du flacon, quantité (− / +), sous-total par ligne et total.
+
+   « Votre demande » : en bas de la page, réduite à son titre ; elle se déplie
+   au survol (ou au toucher) et se referme quand la souris la quitte.
+
 =====================================================================
 AUTRES PHRASES PRÉPARÉES (en réserve)
 =====================================================================

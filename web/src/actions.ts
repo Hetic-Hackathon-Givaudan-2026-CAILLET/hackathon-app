@@ -298,6 +298,21 @@ const actions: Record<string, Action> = {
     $('#toastZone').innerHTML = '';
     go('panier');
   },
+  // Quantité d'une ligne du panier : de 1 à 99, sous-totaux et total recalculés
+  qty: (t) => {
+    const id = t.dataset.id!;
+    if (!(id in state.cart)) return;
+    state.cart[id] = Math.min(
+      99,
+      Math.max(1, state.cart[id] + Number(t.dataset.d)),
+    );
+    render();
+    document
+      .querySelector<HTMLElement>(
+        `[data-act="qty"][data-id="${id}"][data-d="${t.dataset.d}"]`,
+      )
+      ?.focus();
+  },
   remove: (t) => {
     delete state.cart[t.dataset.id!];
     render();
