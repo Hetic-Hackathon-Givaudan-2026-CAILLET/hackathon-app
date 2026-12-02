@@ -1833,20 +1833,6 @@ input[type='range']::-moz-range-thumb {
 }
 
 /* Panier : critères et estimation (valeurs simulées) */
-.criteres {
-  padding: 20px;
-  margin-bottom: 20px;
-}
-.criteres-champs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-  margin-top: 14px;
-}
-.criteres-champs .avis {
-  flex-basis: 100%;
-  margin-bottom: 12px;
-}
 .input.court {
   width: 170px;
 }
@@ -2248,12 +2234,6 @@ input[type='range']::-moz-range-thumb {
 }
 
 /* Lisibilité : une colonne, des blocs espacés, le secondaire replié */
-#bandeau {
-  margin-bottom: 12px;
-  padding: 4px 12px;
-  font-size: var(--t-12);
-  text-align: center;
-}
 .hero {
   max-width: 720px;
   width: 100%;
@@ -2349,9 +2329,6 @@ input[type='range']::-moz-range-thumb {
   border-top: 1px solid var(--line);
   padding-top: 6px;
 }
-.criteres h2 {
-  font-size: var(--t-18);
-}
 
 /* Titres dans les cartes : un cran sous ceux des pages */
 .formcard h2,
@@ -2359,8 +2336,7 @@ input[type='range']::-moz-range-thumb {
 .empty h2,
 .status h2,
 .confirme-kit h2,
-.suivi-titre,
-.criteres h2 {
+.suivi-titre {
   font-size: var(--t-24);
 }
 .cat h3,
@@ -2425,7 +2401,6 @@ h6 {
 .confirmed h2,
 .empty h2,
 .confirme-kit h2,
-.criteres h2,
 .pbody h3 {
   padding-bottom: 0;
 }
@@ -2462,4 +2437,66 @@ h6 {
   .hero h1 {
     font-size: var(--t-24);
   }
+}
+
+/* Pages de texte centrées dans la page : À propos et article sur le diffuseur */
+.page-centre,
+.page-centree {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.page-centree h1 {
+  text-align: center;
+}
+.page-centree .formcard {
+  max-width: none;
+}
+.article-centre {
+  margin-inline: auto;
+}
+
+/* Simulateur de quantité, sous les curseurs : compact, tout tient à l'écran */
+.simulateur {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.simulateur h3 {
+  padding-bottom: 8px;
+  font-size: var(--t-16);
+  text-align: center;
+}
+.sim-champs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px 20px;
+}
+.sim-champs .field {
+  margin: 0;
+}
+.sim-champs .field > label,
+.sim-champs .lbl {
+  font-size: var(--t-12);
+}
+.sim-champs .input.court {
+  width: 120px;
+}
+.sim-champs .avis {
+  flex-basis: 100%;
+  margin: 0;
+}
+.simulateur .est {
+  margin-top: 8px;
+}
+.simulateur .est-chiffres {
+  justify-content: center;
+  margin: 0;
+}
+.simulateur .hint {
+  margin-top: 4px;
+  font-size: var(--t-12);
+  text-align: center;
 }

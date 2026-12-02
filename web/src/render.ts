@@ -1,5 +1,4 @@
 import { ensureReco } from './givaudan';
-import { bandeauTexte } from './origine';
 import { recoDescription, state } from './state';
 import { colisEnRoute } from './suiviColis';
 import { $, esc } from './util';
@@ -21,9 +20,6 @@ export function render() {
     if (v !== 'selection') state.brouillon = null;
   }
   $('#view').innerHTML = VIEWS[v]();
-  const bandeau = bandeauTexte();
-  $('#bandeau').textContent = bandeau;
-  $('#bandeau').hidden = !bandeau;
   // Recommandation Givaudan de la demande affichée (chargée en arrière-plan)
   if (v === 'selection') ensureReco(recoDescription());
   document.querySelectorAll<HTMLElement>('.navbtn').forEach((b) => {
