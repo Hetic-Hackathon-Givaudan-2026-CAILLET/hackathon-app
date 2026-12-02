@@ -22,7 +22,7 @@ export function garderRecherche(r: Recherche) {
 export function relireRecherche(): Recherche | null {
   try {
     const r = JSON.parse(localStorage.getItem(CLE) ?? 'null') as Recherche;
-    return r?.actuelle?.data?.formules?.length ? r : null;
+    return r?.actuelle?.data?.scores_utilises ? r : null;
   } catch {
     return null;
   }

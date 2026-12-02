@@ -81,6 +81,22 @@ const CURSEURS: Definition[] = [
   },
 ];
 
+// Où se place la demande sur chacun des six axes, de 0 (mot de gauche) à 1 (mot
+// de droite) : la même lecture que les curseurs, dans le même ordre que les
+// axes des parfums (ADR 0013). Les notes de départ restent celles du modèle.
+// `portee` : l'écart de `penche` qui amène la demande au bout de l'axe.
+const PORTEE: Record<CurseurId, number> = {
+  energie: 12,
+  style: 12,
+  bouquet: 10,
+  matiere: 8,
+  force: 10,
+  epices: 6,
+};
+
+export const profil = (s: RecoScores): number[] =>
+  CURSEURS.map((c) => borner(0.5 + c.penche(s) / (2 * PORTEE[c.id]), 0, 1));
+
 const NOMBRE_AFFICHE = 3;
 
 const definition = (id: CurseurId) => CURSEURS.find((c) => c.id === id)!;

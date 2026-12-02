@@ -47,7 +47,13 @@ paths:
                   - orderStatuses
                 properties:
                   axes: { type: array, items: { type: object } }
-                  products: { type: array, items: { type: object } }
+                  products:
+                    type: array
+                    description: >-
+                      Parfums (db/init/008) avec leur position `v` sur les six axes
+                      (ordre de `axes`, de 0 à 1). Les formules Givaudan sans position
+                      (v vide) ne sont pas proposées (ADR 0013).
+                    items: { type: object }
                   shopTypes: { type: array, items: { type: object } }
                   lexicon: { type: array, items: { type: object } }
                   examples: { type: array, items: { type: object } }

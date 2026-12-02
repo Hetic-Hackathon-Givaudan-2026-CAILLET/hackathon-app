@@ -1,4 +1,4 @@
-import { ensureReco, fermerDetails } from './givaudan';
+import { ensureReco } from './givaudan';
 import { bandeauTexte } from './origine';
 import { recoDescription, state } from './state';
 import { colisEnRoute } from './suiviColis';
@@ -16,7 +16,6 @@ export function render() {
   // Avant le gabarit : la zone de réponse dépend de la vue affichée
   document.body.dataset.view = v;
   if (state.prev !== v) {
-    fermerDetails();
     fermerMenu();
     if (v !== 'echantillons') state.kitConfirme = null;
     if (v !== 'selection') state.brouillon = null;

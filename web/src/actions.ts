@@ -5,12 +5,10 @@ import { updateDemande, updateReply } from './components';
 import { estimationLigneHTML } from './estimation';
 import { applyDerived, derive, exampleText } from './recommend';
 import {
-  fermerDetails,
   loadReco,
   MESSAGE_CURSEURS,
   moveRecoSlider,
   noterVersion,
-  ouvrirDetails,
   reco,
   releaseRecoSlider,
   revealCard,
@@ -451,8 +449,6 @@ const actions: Record<string, Action> = {
   reload: () => location.reload(),
   'reco-retry': () => loadReco(recoDescription()),
   reveal: (t) => revealCard(t.closest<HTMLElement>('.flipcard')!),
-  details: (t) => ouvrirDetails(Number(t.dataset.id)),
-  'fermer-details': fermerDetails,
   kit: demanderKit,
   'kit-step': async (t) => {
     try {

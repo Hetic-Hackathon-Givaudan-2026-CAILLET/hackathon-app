@@ -13,31 +13,17 @@ import {
   relacherMots,
 } from './curseurs';
 import { chargementHTML, patienter } from './loader';
-import { imageFormule } from './images';
+import { classer, type Proposition } from './classement';
 import { garderRecherche } from './memoire';
 import { info, libelleOrigine } from './origine';
 import { state } from './state';
-import {
-  RECO_AXES,
-  type RecoAxe,
-  type RecoFormule,
-  type RecoResult,
-  type RecoScores,
-} from './types';
+import { type RecoResult, type RecoScores, type Product } from './types';
 import { esc } from './util';
 
-// Recommandation de formules Givaudan (ADR 0007). Le modèle de langage note la
-// demande sur 5 axes ; l'API classe les formules et ingrédients par distance.
-// La section se met à jour seule, sans redessiner la page.
-
-// Les 5 notes du calcul, détaillées pour chaque formule
-const NOMS: Record<RecoAxe, string> = {
-  chaleur: 'Chaleur',
-  fraicheur: 'Fraîcheur',
-  floral: 'Floral',
-  boise: 'Boisé',
-  intensite: 'Intensité',
-};
+// Sélection de parfums : le modèle de langage note la demande sur 5 axes (ADR 0007,
+// 0010), les curseurs les ajustent (ADR 0012) et le front classe les parfums du
+// catalogue sur leurs six axes (ADR 0013). La section se met à jour seule, sans
+// redessiner la page.
 
 type RecoState = {
   status: 'idle' | 'loading' | 'ok' | 'error';
@@ -61,31 +47,13 @@ export const reco: RecoState = {
   error: null,
 };
 
-// Description courte de chaque fragrance (1 à 2 lignes sur la carte), écrite
-// d'après le nom et les familles de la formule
-const DESCRIPTIONS: Record<number, string> = {
-  1: 'Myrtille gourmande, comme un muffin sorti du four.',
-  2: 'Floral doux et propre, comme du linge frais.',
-  3: 'Mandarine acidulée et grenadine, vive et sucrée.',
-  4: 'Citron vert frais et crémeux, très pétillant.',
-  5: 'Mangue et pêche juteuses, fruitées et douces.',
-  6: 'Coing floral et chaleureux, une pointe de rhum.',
-  7: 'Floral et herbacé, une fraîcheur propre et vive.',
-  8: 'Fleurs blanches et musc, doux et enveloppant.',
-  9: 'Figue verte et basilic, floral frais et naturel.',
-  10: 'Cologne florale et musquée, féminine et élégante.',
-  11: 'Floral musqué aux notes boisées, rond et féminin.',
-  12: 'Bois profonds et intenses, une signature masculine.',
-  13: 'Fraîcheur boisée et florale, légère et propre.',
-};
-
-// Image par défaut quand une formule n'a pas de photo
+// Image par défaut quand un parfum n'a pas de photo
 const SAMPLE_IMAGE = '/images/sample.svg';
 
 // Cartes révélées, par id de formule. Une carte révélée ne se retourne plus ;
 // elles ne repassent de dos que pour une nouvelle sélection ou pendant le réglage
 // des curseurs. L'état survit aux redessins de la page.
-const revelees = new Set<number>();
+const revelees = new Set<string>();
 // Le survol ne révèle qu'une fois l'apparition vue : le curseur de la souris est
 // souvent déjà à l'endroit où les cartes arrivent
 let survolPermisA = 0;
@@ -122,7 +90,7 @@ function ouvrirCurseurs() {
 function reveler() {
   const cartes = [...document.querySelectorAll<HTMLElement>('.flipcard')];
   cartes.forEach((card) => {
-    revelees.add(Number(card.dataset.id));
+    revelees.add(card.dataset.id ?? '');
     poser(card, true);
   });
   if (!curseursOuverts && cartes.length) {
@@ -203,7 +171,7 @@ export function setReco(
   enReglage = false;
   retournerTout();
   if (revelee) {
-    data.formules.forEach((f) => revelees.add(f.id_formule));
+    classer(data.scores_utilises).forEach((p) => revelees.add(p.produit.id));
     curseursOuverts = true;
   }
   finEntree = revelee ? 0 : Date.now() + DUREE_ENTREE;
@@ -316,25 +284,18 @@ export async function releaseRecoSlider() {
   relacherMots();
   const t = ++ticket;
   const scores = { ...reco.scores };
-  let data: RecoResult | null = null;
-  try {
-    [data] = await Promise.all([
-      api.recommandationCurseurs(scores),
-      patienter(900),
-    ]);
-  } catch (e) {
-    console.warn('Recommandation indisponible :', e);
-  }
+  // Un court instant, cartes face cachée, avant que la nouvelle sélection se dévoile
+  await patienter(900);
   if (t !== ticket) return;
   enReglage = false;
   relache = false;
-  if (data) {
+  if (reco.data) {
     version++;
-    reco.data = data;
+    reco.data = { ...reco.data, scores_utilises: scores };
     reco.status = 'ok';
     reco.methode = null;
-    noterVersion(state.desc, data);
-    majResultats(data);
+    noterVersion(state.desc, reco.data);
+    majResultats();
     // La réponse de l'assistant parlait de l'ancienne sélection
     if (state.reply || state.replyLoading) {
       state.reply = MESSAGE_CURSEURS;
@@ -351,21 +312,14 @@ export async function releaseRecoSlider() {
 }
 
 // Seules les cartes et le kit changent : les curseurs gardent le focus
-function majResultats(data: RecoResult) {
+function majResultats() {
   const cartes = document.getElementById('reco-results');
-  if (cartes) cartes.innerHTML = cartesHTML(data);
+  if (cartes) cartes.innerHTML = cartesHTML();
   const origine = document.getElementById('reco-origine');
   if (origine) origine.innerHTML = info(lecture());
 }
 
 // --- Gabarits ---------------------------------------------------------------
-
-function profilHTML(f: RecoFormule) {
-  return `<dl class="reco-profil">${RECO_AXES.map(
-    (a) =>
-      `<div><dt>${NOMS[a]}</dt><dd><span class="bar" style="--v:${f.profil[a] * 10}%"></span><span class="n">${f.profil[a]}</span></dd></div>`,
-  ).join('')}</dl>`;
-}
 
 const matchLabel = (pct: number) =>
   pct >= 80
@@ -389,63 +343,27 @@ export function echantillonRecu(produitId: string) {
   );
 }
 
-const nomFormule = (f: RecoFormule) =>
-  catalog.productsById[f.produit_id]?.name ?? f.nom;
-
-function commanderHTML(f: RecoFormule, recu: boolean) {
-  if (!catalog.productsById[f.produit_id]) return '';
-  const id = esc(f.produit_id);
+function commanderHTML(produit: Product, recu: boolean) {
+  const id = esc(produit.id);
   // Tant que l'échantillon n'est pas reçu, c'est lui qui est mis en avant
   return `<button class="btn ${recu ? '' : 'ghost '}small" data-act="add" data-id="${id}">Ajouter au panier</button>`;
 }
 
-function formuleHTML(f: RecoFormule, i: number) {
-  const nom = esc(nomFormule(f));
-  const photo = imageFormule(f.id_formule);
-  const desc = esc(
-    DESCRIPTIONS[f.id_formule] ??
-      catalog.productsById[f.produit_id]?.desc ??
-      f.application,
-  );
-  const on = revelees.has(f.id_formule);
-  const recu = echantillonRecu(f.produit_id);
-  const dos = `<button type="button" class="face face-dos" data-act="reveal" aria-label="Révéler la proposition ${f.rang}"${on ? ' inert' : ''}>
-      <img src="/images/logo.png" alt=""><span class="dos-rang">Proposition ${f.rang}</span><span class="hint">Survolez ou touchez pour révéler</span>
+function carteHTML(
+  { rang, produit, correspondance_pct }: Proposition,
+  i: number,
+) {
+  const on = revelees.has(produit.id);
+  const recu = echantillonRecu(produit.id);
+  const dos = `<button type="button" class="face face-dos" data-act="reveal" aria-label="Révéler la proposition ${rang}"${on ? ' inert' : ''}>
+      <img src="/images/logo.png" alt=""><span class="dos-rang">Proposition ${rang}</span><span class="hint">Survolez ou touchez pour révéler</span>
     </button>`;
   const recto = `<div class="face face-recto"${on ? '' : ' inert'}>
-      <span class="flip-photo"><img src="${photo?.src ?? SAMPLE_IMAGE}" style="object-position:${photo?.focus ?? '50% 50%'}" alt=""></span>
-      <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<h3 class="flip-name">${nom}</h3><span class="hint">${matchLabel(f.correspondance_pct)}</span><p class="flip-desc">${desc}</p>
-        <div class="flip-actions">${commanderHTML(f, recu !== null)}</div></div>
+      <span class="flip-photo"><img src="${esc(produit.image ?? SAMPLE_IMAGE)}" style="object-position:${esc(produit.imageFocus ?? '50% 50%')}" alt=""></span>
+      <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<h3 class="flip-name">${esc(produit.name)}</h3><span class="hint">${matchLabel(correspondance_pct)}</span><p class="flip-desc">${esc(produit.desc)}</p>
+        <div class="flip-actions">${commanderHTML(produit, recu !== null)}</div></div>
     </div>`;
-  return `<article class="flipcard${on ? ' is-revealed' : ''}" data-id="${f.id_formule}" style="--i:${i}">${dos}${recto}</article>`;
-}
-
-// Détails d'une formule, dans une fenêtre : la carte, elle, ne se retourne plus
-export function ouvrirDetails(id: number) {
-  const f = reco.data?.formules.find((x) => x.id_formule === id);
-  if (!f) return;
-  fermerDetails();
-  const d = document.createElement('dialog');
-  d.id = 'details';
-  d.setAttribute('aria-labelledby', 'details-titre');
-  d.innerHTML = `<div class="reco-head"><span class="reco-rang">${f.rang}</span><div><h3 id="details-titre">${esc(nomFormule(f))}</h3><span class="hint">${esc(f.application)}</span></div><span class="reco-pct">${Math.round(f.correspondance_pct)} %</span></div>
-    <p class="reco-why">${esc(f.pourquoi)}</p>${profilHTML(f)}
-    <p class="hint"><b>Familles :</b> ${esc(f.familles_principales)}</p>
-    <p class="hint"><b>Ingrédients Givaudan principaux :</b> ${esc(f.ingredients_givaudan_principaux)} · ${f.part_givaudan_pct} % de la formule</p>
-    ${f.alerte_catalogue ? `<p class="reco-alerte">${esc(f.alerte_catalogue)}</p>` : ''}
-    <button type="button" class="btn ghost" data-act="fermer-details" autofocus>Fermer</button>`;
-  // Clic sur le fond assombri
-  d.addEventListener('click', (e) => {
-    if (e.target === d) fermerDetails();
-  });
-  d.addEventListener('close', () => d.remove());
-  document.body.append(d);
-  if (d.showModal) d.showModal();
-  else d.setAttribute('open', '');
-}
-
-export function fermerDetails() {
-  document.getElementById('details')?.remove();
+  return `<article class="flipcard${on ? ' is-revealed' : ''}" data-id="${esc(produit.id)}" style="--i:${i}">${dos}${recto}</article>`;
 }
 
 // L'échantillon, proposé au moment de la commande (panier) : uniquement les
@@ -464,8 +382,11 @@ export function kitHTML() {
   return `<div class="kit"><div><h3>Sentez avant de choisir</h3><p>Recevez ${ids.length > 1 ? 'les échantillons' : 'l’échantillon'} de ${noms.join(', ')} dans votre boutique.</p></div><button class="btn grand" data-act="go" data-to="echantillons">Recevoir mes échantillons</button></div>`;
 }
 
-function cartesHTML(d: RecoResult) {
-  return `<div class="reco-grid${classeEntree()}">${d.formules.map(formuleHTML).join('')}</div>`;
+// Les parfums proposés pour les notes en cours (celles du modèle, réglées par les curseurs)
+const propositions = () => (reco.scores ? classer(reco.scores) : []);
+
+function cartesHTML() {
+  return `<div class="reco-grid${classeEntree()}">${propositions().map(carteHTML).join('')}</div>`;
 }
 
 // D'où viennent les réglages : dit en une ligne (ADR 0009)
@@ -487,10 +408,10 @@ function recoInnerHTML() {
   // Les curseurs sont au-dessus des cartes : fermés d'abord, ils se créent leur
   // place quand les cartes sont retournées
   return `<div class="reco-corps">${head}<div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-origine">${info(lecture())}</div></div></div>
-    <div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML(reco.data)}</div></div></div>`;
+    <div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML()}</div></div></div>`;
 }
 
-// Curseurs du modèle, formules Givaudan recommandées et ingrédients
+// Curseurs de réglage et parfums proposés
 export function recoHTML() {
   return `<section class="adjust reco" id="reco">${recoInnerHTML()}</section>`;
 }

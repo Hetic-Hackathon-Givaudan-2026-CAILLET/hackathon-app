@@ -5,7 +5,7 @@
 import { readFile } from 'node:fs/promises';
 import { db } from './db.js';
 
-const SCRIPTS = ['007-retours-demo.sql'];
+const SCRIPTS = ['007-retours-demo.sql', '008-catalogue-parfums.sql'];
 
 export async function migrer() {
   for (const nom of SCRIPTS) {

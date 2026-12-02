@@ -11,6 +11,8 @@ export type Product = {
   tags: string[];
   image: string | null;
   imageFocus: string;
+  // Position sur chacun des six axes, de 0 (mot de gauche) à 1 (mot de droite)
+  v: number[];
 };
 
 export type ShopType = {
