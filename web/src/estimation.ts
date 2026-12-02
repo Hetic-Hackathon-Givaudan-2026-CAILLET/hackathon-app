@@ -100,7 +100,7 @@ export function estimationLigneHTML() {
     <details class="est-detail"><summary>Voir le détail du calcul</summary><ul><li><b>Nombre de diffuseurs :</b> un diffuseur parfume environ ${d.surfaceParDiffuseur} m². Pour ${nombre(s.surface)} m², il en faut ${appareils(r.conseilles)}.</li><li><b>Jours de diffusion :</b> ${d.joursParMois} jours par mois, soit ${r.jours} jours sur ${s.mois} mois.</li><li><b>Parfum consommé :</b> un diffuseur utilise de ${nombre(d.mlParJourMin, 2)} à ${nombre(d.mlParJourMax, 2)} ml (millilitres) par jour. Avec ${appareils(r.utilises)} pendant ${r.jours} jours, cela fait ${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml.</li><li><b>Coût par mois :</b> la quantité d’un mois multipliée par le prix du litre (${nombre(d.prixLitre)} €).</li><li><b>À savoir :</b> chaque parfum est calculé comme s’il était diffusé seul. Ces chiffres sont inventés pour la démonstration : ils ne viennent ni de Givaudan ni d’un fabricant de diffuseurs, et aucun prix ne vous engage.</li></ul></details>`;
 }
 
-// Simulateur de quantité, sous les curseurs de la sélection : durée, diffuseur
+// Simulateur de quantité, avec les curseurs de la sélection : durée, diffuseur
 // (et combien) et surface, pour connaître le coût avant d'ajouter au panier
 export function simulateurHTML() {
   const { surface, mois } = state.estimation;
