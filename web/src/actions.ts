@@ -28,9 +28,8 @@ import {
 import { completer, libelleOrigine } from './origine';
 import { noterPli } from './pli';
 import { fermerMenu, go, render, setErr, toast } from './render';
-import { SHOP } from './shopForm';
 import { recoDescription, resetSearch, state } from './state';
-import type { AssistantResult, KitStatus, Shop, User } from './types';
+import type { AssistantResult, KitStatus, User } from './types';
 import { $ } from './util';
 
 const input = (id: string) => document.getElementById(id) as HTMLInputElement;
@@ -431,78 +430,6 @@ const actions: Record<string, Action> = {
       render();
     } catch (e) {
       (t as HTMLButtonElement).disabled = false;
-      toast(errorMessage(e));
-    }
-  },
-  saveshop: async () => {
-    const shop: Shop = {};
-    let first: HTMLInputElement | null = null;
-    for (const [, fields] of SHOP.flat()) {
-      for (const f of fields) {
-        if (f.type === 'range') continue;
-        const el = input('s-' + f.key);
-        const v = el.value.trim();
-        if (f.type === 'unit') {
-          let msg = '';
-          if (v) {
-            const n = Number(v);
-            if (!(n > 0) || n > 1000000)
-              msg =
-                'Indiquez un nombre positif, par exemple ' +
-                f.option.placeholder +
-                '.';
-            else shop[f.key] = n;
-          }
-          $('#e-s-' + f.key).textContent = msg;
-          if (msg) {
-            el.setAttribute('aria-invalid', 'true');
-            first = first || el;
-          } else el.removeAttribute('aria-invalid');
-        } else if (v) shop[f.key] = v;
-      }
-    }
-    const mn = input('s-agemin');
-    const mx = input('s-agemax');
-    const a = mn.value.trim();
-    const b = mx.value.trim();
-    let amsg = '';
-    if (a || b) {
-      const na = Number(a);
-      const nb = Number(b);
-      if (!a || !b)
-        amsg = 'Renseignez les deux âges, par exemple de 25 à 55 ans.';
-      else if (
-        !Number.isInteger(na) ||
-        !Number.isInteger(nb) ||
-        na < 0 ||
-        nb > 120
-      ) {
-        amsg = 'Indiquez des âges entiers entre 0 et 120 ans.';
-      } else if (na > nb)
-        amsg = 'L’âge de début doit être inférieur ou égal à l’âge de fin.';
-      else {
-        shop.agemin = na;
-        shop.agemax = nb;
-      }
-    }
-    [mn, mx].forEach((i) => {
-      if (amsg) i.setAttribute('aria-invalid', 'true');
-      else i.removeAttribute('aria-invalid');
-    });
-    $('#e-s-age').textContent = amsg;
-    if (amsg) first = mn;
-    if (first) {
-      (first as HTMLInputElement).focus();
-      return;
-    }
-    try {
-      state.shop = await avecVoile(
-        'Enregistrement de votre boutique…',
-        api.saveShop(shop),
-        DUREE_COURTE,
-      );
-      toast('Informations enregistrées');
-    } catch (e) {
       toast(errorMessage(e));
     }
   },

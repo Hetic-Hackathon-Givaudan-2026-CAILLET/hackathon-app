@@ -1,6 +1,5 @@
 import { accueil } from './accueil';
 import { apropos } from './apropos';
-import { boutique } from './boutique';
 import { compte } from './compte';
 import { diffuseurs } from './diffuseurs';
 import { echantillons } from './echantillons';
@@ -16,7 +15,6 @@ export const VIEWS: Record<string, () => string> = {
   panier,
   compte,
   paiement,
-  boutique,
   suivi,
   echantillons,
   diffuseurs,

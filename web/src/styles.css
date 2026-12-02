@@ -190,57 +190,6 @@ h3 {
   }
 }
 
-/* Accueil : l'en-tête est transparent au-dessus du bandeau, logo et liens en
-   blanc. Au survol, au clavier ou menu ouvert, il redevient blanc. */
-body[data-view='accueil'] .top {
-  margin-bottom: calc(var(--entete) * -1);
-}
-.top.sur-hero {
-  background: transparent;
-  border-bottom-color: transparent;
-  --entete-texte: #ffffff;
-  --logo-actif: invert(1);
-}
-.top.sur-hero .badge {
-  background: #ffffff;
-  color: #0b1215;
-}
-.top.sur-hero:hover,
-.top.sur-hero:focus-within,
-.top.sur-hero:has(.menu.ouvert) {
-  background: var(--surface);
-  border-bottom-color: var(--line);
-  --entete-texte: var(--text);
-  --logo-actif: var(--logo);
-}
-.top.sur-hero:hover .badge,
-.top.sur-hero:focus-within .badge,
-.top.sur-hero:has(.menu.ouvert) .badge {
-  background: var(--action);
-  color: var(--on-action);
-}
-.hero-bande {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: calc(var(--entete) + 0.75rem) 16px 1.25rem;
-  background: linear-gradient(160deg, #0b1215, #222222);
-  color: #ffffff;
-  text-align: center;
-}
-@media (min-width: 768px) {
-  .hero-bande {
-    padding-inline: 50px;
-  }
-}
-.hero-bande[hidden] {
-  display: none;
-}
-.hero-bande h1 {
-  max-width: 60ch;
-  padding-bottom: 0;
-  font-size: var(--t-24);
-}
 @media (prefers-reduced-motion: reduce) {
   .top,
   .logo img,
@@ -716,6 +665,17 @@ input[type='range']::-moz-range-thumb {
 .formcard.centre {
   margin-left: auto;
   margin-right: auto;
+}
+/* Connexion : le formulaire est centré dans la page, horizontalement et
+   verticalement (US-34) */
+.compte-centre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--entete) - 14rem);
+}
+.compte-centre .formcard {
+  width: 100%;
 }
 .formcard h2 {
   margin-bottom: 24px;
@@ -2485,4 +2445,21 @@ h6 {
 }
 .suivi-titre {
   margin: 24px 0 0;
+}
+
+/* Accueil : le titre se pose juste au-dessus du chat, à sa largeur */
+.hero {
+  margin-top: clamp(24px, 7vh, 72px);
+}
+.hero h1 {
+  max-width: none;
+  margin-bottom: 8px;
+  font-size: var(--t-32);
+  text-align: center;
+  text-wrap: balance;
+}
+@media (max-width: 700px) {
+  .hero h1 {
+    font-size: var(--t-24);
+  }
 }

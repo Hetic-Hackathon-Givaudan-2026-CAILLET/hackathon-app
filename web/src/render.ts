@@ -4,7 +4,6 @@ import { recoDescription, state } from './state';
 import { colisEnRoute } from './suiviColis';
 import { $, esc } from './util';
 import { VIEWS } from './views';
-import { titreAccueil } from './views/accueil';
 
 const NAMES = Object.keys(VIEWS);
 const current = () => {
@@ -23,11 +22,6 @@ export function render() {
     if (v !== 'selection') state.brouillon = null;
   }
   $('#view').innerHTML = VIEWS[v]();
-  // Accueil : bandeau sombre derrière l'en-tête transparent
-  const bande = $('#heroBande');
-  bande.hidden = v !== 'accueil';
-  bande.innerHTML = v === 'accueil' ? `<h1>${esc(titreAccueil)}</h1>` : '';
-  majEntete();
   const bandeau = bandeauTexte();
   $('#bandeau').textContent = bandeau;
   $('#bandeau').hidden = !bandeau;
@@ -57,18 +51,6 @@ export function render() {
     if (state.prev !== null) $('#view').focus({ preventScroll: true });
   }
   state.prev = v;
-}
-
-// En-tête transparent tant que le bandeau de l'accueil est dessous
-export function majEntete() {
-  const bande = document.getElementById('heroBande');
-  const entete = document.querySelector<HTMLElement>('.top');
-  if (!entete) return;
-  const sur =
-    !!bande &&
-    !bande.hidden &&
-    bande.getBoundingClientRect().bottom > entete.offsetHeight;
-  entete.classList.toggle('sur-hero', sur);
 }
 
 export function fermerMenu() {

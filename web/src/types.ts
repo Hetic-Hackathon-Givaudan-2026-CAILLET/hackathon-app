@@ -110,7 +110,7 @@ export type AssistantReponse = Origine & {
   horsCache: boolean;
 };
 
-// Réponses du formulaire « Paramétrer votre boutique » : seules les clés
+// Informations de la boutique (adresse, surface…) : seules les clés
 // renseignées sont présentes
 export type Shop = Record<string, string | number>;
 
