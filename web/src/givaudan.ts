@@ -15,7 +15,6 @@ import {
 import { chargementHTML, patienter } from './loader';
 import { garderRecherche } from './memoire';
 import { info, libelleOrigine } from './origine';
-import { pli } from './pli';
 import { state } from './state';
 import {
   RECO_AXES,
@@ -262,8 +261,6 @@ export function resetReco() {
 function refresh() {
   const el = document.getElementById('reco');
   if (el) el.innerHTML = recoInnerHTML();
-  const bas = document.getElementById('reco-ingredients');
-  if (bas) bas.innerHTML = ingredientsInnerHTML();
   updateDemande();
 }
 
@@ -379,8 +376,6 @@ function majResultats(data: RecoResult) {
   if (cartes) cartes.innerHTML = cartesHTML(data);
   const origine = document.getElementById('reco-origine');
   if (origine) origine.innerHTML = info(lecture());
-  const bas = document.getElementById('reco-ingredients');
-  if (bas) bas.innerHTML = ingredientsInnerHTML();
 }
 
 // --- Gabarits ---------------------------------------------------------------
@@ -491,27 +486,6 @@ export function kitHTML() {
 function cartesHTML(d: RecoResult) {
   return `<div class="reco-grid${classeEntree()}">${d.formules.map(formuleHTML).join('')}</div>`;
 }
-
-function ingredientsInnerHTML() {
-  const d = reco.status === 'ok' ? reco.data : null;
-  if (!d?.ingredients.length) return '';
-  const table = `<div class="reco-table"><table><thead><tr><th scope="col">Ingrédient</th><th scope="col">Famille</th><th scope="col">Correspondance</th><th scope="col">Prix indicatif</th></tr></thead><tbody>${d.ingredients
-    .map(
-      (i) =>
-        `<tr><td>${esc(i.nom)}${i.utilise_dans_une_formule_recommandee ? ' <span class="reco-tag">dans une formule</span>' : ''}</td><td>${esc(i.famille)}</td><td>${Math.round(i.correspondance_pct)} %</td><td>${i.prix_indicatif_eur_kg === null ? '—' : i.prix_indicatif_eur_kg.toLocaleString('fr-FR') + ' €/kg'}</td></tr>`,
-    )
-    .join(
-      '',
-    )}</tbody></table></div><p class="hint reco-note">${esc(d.note_prix)}</p>`;
-  return pli(
-    'ingredients',
-    `Ingrédients Givaudan au catalogue 2024 (${d.ingredients.length})`,
-    table,
-  );
-}
-
-export const ingredientsHTML = () =>
-  `<section class="reco" id="reco-ingredients">${ingredientsInnerHTML()}</section>`;
 
 // D'où viennent les réglages : dit en une ligne (ADR 0009)
 const lecture = () =>

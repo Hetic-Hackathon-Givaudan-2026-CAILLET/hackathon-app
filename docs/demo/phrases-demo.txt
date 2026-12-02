@@ -8,8 +8,8 @@ comptent pas pour retrouver une réponse, mais les mots comptent.
 
 Avant de commencer : fenêtre de navigation privée (aucune ancienne recherche ni
 ancien kit), puis « Trouver une fragrance ».
-L'accueil s'ouvre sur un bandeau sombre : l'en-tête y est transparent (logo et
-liens blancs) et redevient blanc au survol ou en descendant dans la page.
+L'accueil montre le titre « Bonjour ! Parlez-moi de votre boutique… » juste au-dessus
+du chat, sous l'en-tête blanc (pas de bandeau noir).
 
 
 =====================================================================
