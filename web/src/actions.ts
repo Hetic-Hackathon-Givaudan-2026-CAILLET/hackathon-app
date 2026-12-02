@@ -18,13 +18,19 @@ import {
   survolCarte,
   versionSelection,
 } from './givaudan';
-import { DUREE_ANIMATION, patienter, voile } from './loader';
+import {
+  avecVoile,
+  DUREE_ANIMATION,
+  DUREE_COURTE,
+  patienter,
+  voile,
+} from './loader';
 import { completer, libelleOrigine } from './origine';
 import { noterPli } from './pli';
 import { fermerMenu, go, render, setErr, toast } from './render';
 import { SHOP } from './shopForm';
 import { recoDescription, resetSearch, state } from './state';
-import type { AssistantResult, KitStatus, RecoAxe, Shop, User } from './types';
+import type { AssistantResult, KitStatus, Shop, User } from './types';
 import { $ } from './util';
 
 const input = (id: string) => document.getElementById(id) as HTMLInputElement;
@@ -209,19 +215,16 @@ async function demanderKit() {
         : 'Saisissez une adresse e-mail valide, par exemple camille@example.fr.',
     ) && ok;
   if (!ok) return;
-  voile('Préparation de votre kit…');
   try {
-    const [kit] = await Promise.all([
+    const kit = await avecVoile(
+      'Préparation de votre kit…',
       api.createSample({ boutique, adresse, email, items }),
-      patienter(),
-    ]);
+    );
     state.kits.unshift(kit);
     state.kitConfirme = kit.id;
     render();
   } catch (e) {
     toast(errorMessage(e));
-  } finally {
-    voile(null);
   }
 }
 
@@ -285,7 +288,7 @@ const actions: Record<string, Action> = {
     if (!v) return;
     state.vueOrigine = origine;
     state.brouillon = null;
-    setReco(v.data, recoDescription(), true);
+    setReco(v.data, recoDescription(), true, v.reglage);
     render();
   },
   add: (t) => {
@@ -361,7 +364,13 @@ const actions: Record<string, Action> = {
           }
         : { ...state.user, email };
     try {
-      state.user = toUser(await api.saveMe(user));
+      state.user = toUser(
+        await avecVoile(
+          'Enregistrement de votre compte…',
+          api.saveMe(user),
+          DUREE_COURTE,
+        ),
+      );
     } catch (e) {
       toast(errorMessage(e));
       return;
@@ -410,8 +419,11 @@ const actions: Record<string, Action> = {
     // Seul le panier part au serveur ; les données de carte restent ici
     (t as HTMLButtonElement).disabled = true;
     try {
-      const order = await api.createOrder(
-        Object.entries(state.cart).map(([id, qty]) => ({ id, qty })),
+      const order = await avecVoile(
+        'Enregistrement de votre commande…',
+        api.createOrder(
+          Object.entries(state.cart).map(([id, qty]) => ({ id, qty })),
+        ),
       );
       state.orders.unshift(order);
       state.cart = {};
@@ -484,7 +496,11 @@ const actions: Record<string, Action> = {
       return;
     }
     try {
-      state.shop = await api.saveShop(shop);
+      state.shop = await avecVoile(
+        'Enregistrement de votre boutique…',
+        api.saveShop(shop),
+        DUREE_COURTE,
+      );
       toast('Informations enregistrées');
     } catch (e) {
       toast(errorMessage(e));
@@ -492,7 +508,11 @@ const actions: Record<string, Action> = {
   },
   step: async (t) => {
     try {
-      const updated = await api.setOrderStatus(t.dataset.o!, t.dataset.k!);
+      const updated = await avecVoile(
+        'Mise à jour du suivi…',
+        api.setOrderStatus(t.dataset.o!, t.dataset.k!),
+        DUREE_COURTE,
+      );
       state.orders = state.orders.map((o) =>
         o.id === updated.id ? updated : o,
       );
@@ -509,9 +529,10 @@ const actions: Record<string, Action> = {
   kit: demanderKit,
   'kit-step': async (t) => {
     try {
-      const kit = await api.setSampleStatus(
-        t.dataset.k!,
-        t.dataset.s as KitStatus,
+      const kit = await avecVoile(
+        'Mise à jour du suivi…',
+        api.setSampleStatus(t.dataset.k!, t.dataset.s as KitStatus),
+        DUREE_COURTE,
       );
       state.kits = state.kits.map((k) => (k.id === kit.id ? kit : k));
       render();
@@ -549,9 +570,8 @@ export function bindEvents() {
   });
   document.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement;
-    if (t.dataset?.recoAxis !== undefined) {
-      t.style.setProperty('--v', +t.value * 10 + '%');
-      moveRecoSlider(t.dataset.recoAxis as RecoAxe, +t.value);
+    if (t.dataset?.curseur !== undefined) {
+      moveRecoSlider(t);
     } else if (t.dataset?.est !== undefined) {
       saisirEstimation(t);
     } else if (t.id === 'desc') {
@@ -573,9 +593,14 @@ export function bindEvents() {
   // Curseur relâché : la nouvelle sélection se dévoile
   document.addEventListener('change', (e) => {
     const t = e.target as HTMLInputElement;
-    if (t.dataset?.recoAxis !== undefined) void releaseRecoSlider();
+    if (t.dataset?.curseur !== undefined) void releaseRecoSlider();
     else if (t.dataset?.est !== undefined) saisirEstimation(t);
   });
+  // Curseur ramené à son point de départ puis relâché : aucun `change` n'est
+  // émis, la fin du geste dévoile quand même les cartes
+  for (const fin of ['pointerup', 'pointercancel']) {
+    document.addEventListener(fin, () => void releaseRecoSlider());
+  }
   // `toggle` ne remonte pas : il s'écoute à la capture
   document.addEventListener(
     'toggle',
@@ -588,7 +613,7 @@ export function bindEvents() {
     const card = (e.target as HTMLElement).closest?.<HTMLElement>(
       '.flipcard:not(.is-revealed)',
     );
-    if (card) survolCarte(card);
+    if (card) survolCarte();
   });
   document.addEventListener('keydown', (e) => {
     const t = e.target as HTMLTextAreaElement;

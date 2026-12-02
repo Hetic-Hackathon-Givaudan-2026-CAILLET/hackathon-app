@@ -1,4 +1,5 @@
 // Formes échangées avec l'API (voir api/src/routes) et utilisées par le front
+import type { Reglage } from './curseurs';
 
 export type Axis = { id: number; left: string; right: string; name: string };
 
@@ -199,4 +200,4 @@ export type Diffusion = {
 };
 
 // Une sélection affichée : la phrase et les formules calculées pour elle
-export type Version = { desc: string; data: RecoResult };
+export type Version = { desc: string; data: RecoResult; reglage?: Reglage };

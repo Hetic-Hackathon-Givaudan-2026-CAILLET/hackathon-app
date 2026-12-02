@@ -18,9 +18,13 @@ LE PARCOURS PRINCIPAL
 
 Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant
 
-   -> éprouvettes, puis 3 cartes de dos qui scintillent
-   -> passer la souris sur chacune pour la révéler
-   -> AP Roll-on UR1007 78 %, Mango peach 78 %, Feminine FG1006 71 %
+   -> éprouvettes, puis 3 cartes de dos qui scintillent ; les 3 curseurs
+      montent en fondu sous les cartes (chaleureux/raffiné, etc. : ils
+      changent selon la phrase)
+   -> passer la souris sur l'une d'elles : les trois se révèlent ensemble
+      (nom, correspondance, description courte, « Ajouter au panier » ;
+      ni pourcentage ni numéro sur les cartes)
+   -> AP Roll-on UR1007, Mango peach, Feminine FG1006
    -> sous les cartes : la phrase et « Ce que l'outil a compris »
 
 2. QUESTION (bouton sous la phrase) : Pourquoi la première ?
@@ -28,12 +32,13 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
 3. AFFINER : « Modifier », puis le bouton
    « + Je voudrais quelque chose de plus boisé », puis
    « Mettre à jour ma sélection »
-   -> AP Roll-on UR1007 72 %, Masculine MM1006 70 %, Feminine FM1006 64 %
+   -> AP Roll-on UR1007, Masculine MM1006, Feminine FM1006
    -> comparer avec la pastille « Version d'origine », puis revenir
    -> ici, l'explication est écrite par le site, sans IA (le dire si demandé)
 
-4. CURSEURS (facultatif) : en déplacer un. Les cartes se retournent, puis se
-   dévoilent seules au relâchement.
+4. CURSEURS (facultatif) : en tirer un sans le lâcher. Les cartes se
+   retournent et le mot visé grossit. Au relâchement : éprouvettes, puis les
+   cartes se dévoilent seules. La mention devient « Curseurs réglés à la main ».
 
 5. KIT : « Recevoir mes échantillons »
    Boutique : Atelier Floc
@@ -47,9 +52,9 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    -> la pastille indique les colis en route
    -> ouvrir « Démonstration : changer d'étape » sous le kit, cliquer
       « Expédié », puis « Reçu »
-   -> « Reçu le ... » et « Commander en volume »
+   -> « Reçu le ... » et « Ajouter au panier »
 
-8. PANIER : « Commander en volume », puis ouvrir le panier
+8. PANIER : « Ajouter au panier », puis ouvrir le panier
    Surface : 20 m² ; durée : 3 mois ; diffuseur : Non
    -> 1 diffuseur à prévoir, 117 à 195 ml, 7 à 12 € par mois
    -> ouvrir « Voir le détail du calcul »
@@ -61,21 +66,21 @@ AUTRES PHRASES PRÉPARÉES (en réserve)
 Cliquer sur « Trouver une fragrance » avant chacune.
 
 Je tiens un café et je veux une odeur chaleureuse et gourmande
-   -> Blueberry muffin 83 %
-   ajout préparé : « plus intense » -> Blueberry muffin 92 %
+   -> Blueberry muffin
+   ajout préparé : « plus intense » -> Blueberry muffin
 Je tiens une bijouterie et je cherche une senteur élégante et florale, discrète, pour accueillir mes clientes.
-   -> Shower gel GM1006 88 %
-   ajout préparé : « plus frais » -> Shampoo HR1009 83 %
+   -> Shower gel GM1006
+   ajout préparé : « plus frais » -> Shampoo HR1009
 Je tiens une pharmacie et je veux une odeur propre et très discrète
-   -> Key Lime cream 92 %
+   -> Key Lime cream
 Je gère un hôtel et je veux une odeur propre et fraîche dans le hall
-   -> Key Lime cream 72 %
+   -> Key Lime cream
 Je tiens une boutique de thés et je veux une ambiance fraîche et délicate
-   -> Key Lime cream 76 %
+   -> Key Lime cream
 Je tiens un salon de thé et je veux une odeur gourmande de fruits rouges
-   -> Blueberry muffin 83 %
+   -> Blueberry muffin
 Je veux une ambiance gourmande et intense
-   -> Blueberry muffin 94 %
+   -> Blueberry muffin
 
 Questions sur une sélection (boutons) : Pourquoi la première ? ; Laquelle est la
 plus fraîche ? ; Quel ingrédient est le moins cher ? ; Combien coûte la

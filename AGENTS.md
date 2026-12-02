@@ -17,6 +17,7 @@ Les décisions d'architecture sont dans `docs/adr/`. Les citer (par numéro) qua
 - [ADR 0009](docs/adr/0009-cache-ia.md) (proposée) : en ligne, les réponses du modèle sont rejouées depuis `api/cache/reponses-ia.json`, jamais modifiées à la main, et leur origine est affichée.
 - [ADR 0010](docs/adr/0010-modele-unique.md) (proposée) : un seul modèle de langage (`AI_MODEL`, `qwen2.5:3b`) qui comprend, lit et répond (`api/src/assistant.ts`, routes `/api/assistant`) ; le calcul choisit les formules. Remplace `llama3.2:1b` des ADR 0002 et 0004 et `RECO_MODEL` de l'ADR 0007.
 - [ADR 0011](docs/adr/0011-echantillons-et-estimation.md) (proposée) : kit d'échantillons, quantités estimées avec des valeurs de diffusion simulées, et `db/init/007` rejoué par l'API au démarrage.
+- [ADR 0012](docs/adr/0012-curseurs-adjectifs.md) (proposée) : trois curseurs d'adjectifs opposés parmi six, traduits dans le front en décalage des 5 notes (`web/src/curseurs.ts`).
 
 Le contrat de l'API est `openapi.yaml` : le mettre à jour avec les routes.
 
