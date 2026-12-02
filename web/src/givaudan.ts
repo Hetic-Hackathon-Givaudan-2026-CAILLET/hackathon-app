@@ -83,7 +83,10 @@ const DECALAGE_CARTES = 450;
 
 function ouvrirCurseurs() {
   curseursOuverts = true;
-  document.querySelector('.reco-panneau')?.classList.add('ouvert');
+  // Les curseurs et la phrase d'estimation s'ouvrent ensemble
+  document
+    .querySelectorAll('.reco-panneau')
+    .forEach((el) => el.classList.add('ouvert'));
 }
 
 // Une carte qui se révèle entraîne les autres : elles se retournent une par
