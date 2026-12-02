@@ -2,7 +2,7 @@ import { api, ApiError } from './api';
 import { volerVersPanier } from './animation';
 import { catalog } from './catalog';
 import { updateDemande, updateReply } from './components';
-import { estimationLigneHTML, majSimulateur } from './estimation';
+import { editerNombre, majEstimations, majSimulateur } from './estimation';
 import { applyDerived, derive, exampleText } from './recommend';
 import {
   loadReco,
@@ -223,13 +223,6 @@ async function demanderKit() {
   } catch (e) {
     toast(errorMessage(e));
   }
-}
-
-// Seuls les résultats changent : la saisie garde le focus
-function majEstimations() {
-  document
-    .querySelectorAll('[data-est-ligne]')
-    .forEach((el) => (el.innerHTML = estimationLigneHTML()));
 }
 
 function saisirEstimation(champ: HTMLInputElement) {
@@ -466,12 +459,14 @@ const actions: Record<string, Action> = {
   equipe: (t) => {
     state.estimation.equipe = t.dataset.v as 'oui' | 'non';
     if (!majSimulateur()) render();
+    majEstimations();
     document
       .querySelector<HTMLElement>(
-        `[data-act="equipe"][data-v="${t.dataset.v}"]`,
+        `[data-act="equipe"][data-v="${t.dataset.v}"], .est-nombre, .phrase-est [data-act="equipe"]`,
       )
       ?.focus();
   },
+  'edit-nombre': editerNombre,
   // Au toucher, le sous-menu du compte s'ouvre d'un appui (au survol sinon)
   'menu-compte': () => {
     const menu = $('#menuCompte');

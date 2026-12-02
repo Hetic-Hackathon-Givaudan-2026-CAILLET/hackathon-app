@@ -7,6 +7,10 @@ import { esc } from './util';
 // pendant toute la durée.
 
 export const DUREES = [1, 3, 6, 12];
+export const dureeLabel = (m: number) => (m === 12 ? '1 an' : `${m} mois`);
+// Contenance d'un flacon de concentré : valeur SIMULÉE, comme le reste
+export const FLACON_ML = 100;
+export const DIFFUSEURS_MAX = 50;
 
 const nombre = (n: number, chiffres = 0) =>
   n.toLocaleString('fr-FR', { maximumFractionDigits: chiffres });
@@ -51,8 +55,14 @@ export function saisie() {
   let installes: number | null = null;
   if (e.equipe === 'oui') {
     installes = Number(e.nombre);
-    if (!Number.isInteger(installes) || installes < 1 || installes > 200) {
-      return { manque: 'Indiquez le nombre de diffuseurs installés.' };
+    if (
+      !Number.isInteger(installes) ||
+      installes < 1 ||
+      installes > DIFFUSEURS_MAX
+    ) {
+      return {
+        manque: `Indiquez un nombre de diffuseurs entre 1 et ${DIFFUSEURS_MAX}.`,
+      };
     }
   }
   return { surface, mois: e.mois, installes };
@@ -70,12 +80,14 @@ export function questionDiffuseur() {
     `<button type="button" class="chip" data-act="equipe" data-v="${v}" aria-pressed="${equipe === v}">${texte}</button>`;
   return `<div class="field" role="group" aria-labelledby="lbl-equipe"><span class="lbl" id="lbl-equipe">Votre boutique a-t-elle déjà un diffuseur ?</span><div class="chips">${choix('oui', 'Oui')}${choix('non', 'Non')}</div></div>${
     equipe === 'oui'
-      ? `<div class="field"><label for="est-nombre">Nombre de diffuseurs installés</label><input id="est-nombre" class="input court" type="number" min="1" max="200" step="1" inputmode="numeric" value="${esc(n)}" data-est="nombre"></div>`
+      ? `<div class="field"><label for="est-nombre">Nombre de diffuseurs installés</label><input id="est-nombre" class="input court" type="number" min="1" max="50" step="1" inputmode="numeric" value="${esc(n)}" data-est="nombre"></div>`
       : equipe === 'non'
         ? avisSansDiffuseur()
         : ''
   }`;
 }
+
+const appareils = (n: number) => `${n} diffuseur${n > 1 ? 's' : ''}`;
 
 // Résultat pour un parfum du panier ; le détail du calcul s'ouvre dessous
 export function estimationLigneHTML() {
@@ -91,31 +103,113 @@ export function estimationLigneHTML() {
     return `<p class="hint">${s.manque}${lien}</p>`;
   }
   const r = estimer(d, s.surface, s.mois, s.installes);
-  const appareils = (n: number) => `${n} diffuseur${n > 1 ? 's' : ''}`;
-  const alerte =
-    s.installes !== null && s.installes < r.conseilles
-      ? `<p class="reco-alerte">Pour une boutique de ${nombre(s.surface)} m², nous conseillons ${appareils(r.conseilles)} : votre équipement actuel couvrirait mal la surface.</p>`
-      : '';
-  return `<dl class="est-chiffres"><div><dt>Diffuseurs ${s.installes === null ? 'à prévoir' : 'installés'}</dt><dd>${r.utilises}</dd></div><div><dt>Concentré pour ${s.mois} mois</dt><dd>${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml</dd></div><div><dt>Coût par mois</dt><dd>${nombre(r.coutMoisMin)} à ${nombre(r.coutMoisMax)} €</dd></div></dl>${alerte}
-    <details class="est-detail"><summary>Voir le détail du calcul</summary><ul><li><b>Nombre de diffuseurs :</b> un diffuseur parfume environ ${d.surfaceParDiffuseur} m². Pour une boutique de ${nombre(s.surface)} m², il en faut ${appareils(r.conseilles)}.</li><li><b>Jours de diffusion :</b> ${d.joursParMois} jours par mois, soit ${r.jours} jours sur ${s.mois} mois.</li><li><b>Parfum consommé :</b> un diffuseur utilise de ${nombre(d.mlParJourMin, 2)} à ${nombre(d.mlParJourMax, 2)} ml (millilitres) par jour. Avec ${appareils(r.utilises)} pendant ${r.jours} jours, cela fait ${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml.</li><li><b>Coût par mois :</b> la quantité d’un mois multipliée par le prix du litre (${nombre(d.prixLitre)} €).</li><li><b>À savoir :</b> chaque parfum est calculé comme s’il était diffusé seul. Ces chiffres sont inventés pour la démonstration : ils ne viennent ni de Givaudan ni d’un fabricant de diffuseurs, et aucun prix ne vous engage.</li></ul></details>`;
+  const diffuseurs =
+    s.installes === null
+      ? `sans diffuseur installé, nous en comptons ${appareils(r.conseilles)} pour une boutique type`
+      : `vous avez ${appareils(s.installes)}`;
+  return `<dl class="est-chiffres"><div><dt>Diffuseurs ${s.installes === null ? 'à prévoir' : 'installés'}</dt><dd>${r.utilises}</dd></div><div><dt>Concentré pour ${dureeLabel(s.mois)}</dt><dd>${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml</dd></div><div><dt>Coût par mois</dt><dd>${nombre(r.coutMoisMin)} à ${nombre(r.coutMoisMax)} €</dd></div></dl>
+    <details class="est-detail"><summary>Voir le détail du calcul</summary><ul><li><b>Nombre de diffuseurs :</b> ${diffuseurs}.</li><li><b>Jours de diffusion :</b> ${d.joursParMois} jours par mois, soit ${r.jours} jours sur ${dureeLabel(s.mois)}.</li><li><b>Parfum consommé :</b> un diffuseur utilise de ${nombre(d.mlParJourMin, 2)} à ${nombre(d.mlParJourMax, 2)} ml (millilitres) par jour. Avec ${appareils(r.utilises)} pendant ${r.jours} jours, cela fait ${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml.</li><li><b>Coût par mois :</b> la quantité d’un mois multipliée par le prix du litre (${nombre(d.prixLitre)} €).</li><li><b>À savoir :</b> chaque parfum est calculé comme s’il était diffusé seul. Ces chiffres sont inventés pour la démonstration : ils ne viennent ni de Givaudan ni d’un fabricant de diffuseurs, et aucun prix ne vous engage.</li></ul></details>`;
 }
 
-// Simulateur de quantité, juste au-dessus des cartes de la sélection : durée, diffuseur
-// (et combien), pour connaître le coût avant d'ajouter au panier
+// Sur chaque carte : la quantité et le prix pour la durée choisie, au millilitre
+// près (US-52). Les chiffres suivent la phrase d'estimation.
+export function prixCarteHTML() {
+  const d = state.diffusion;
+  const s = saisie();
+  if (!d || 'manque' in s) return '';
+  const r = estimer(d, s.surface, s.mois, s.installes);
+  const ml = d.prixLitre / 1000;
+  return `<span>${nombre(r.mlMin)} à ${nombre(r.mlMax)} ml pour ${dureeLabel(s.mois)}</span><span>${nombre(r.mlMin * ml)} à ${nombre(r.mlMax * ml)} € · ${nombre(ml, 2)} € le ml</span>`;
+}
+
+// La fin de la phrase d'estimation : le nombre de flacons
+function resumeHTML() {
+  const d = state.diffusion;
+  const s = saisie();
+  if (!d || 'manque' in s) return '';
+  const r = estimer(d, s.surface, s.mois, s.installes);
+  const n = Math.max(1, Math.ceil(r.mlMax / FLACON_ML));
+  return `≈ ${n} flacon${n > 1 ? 's' : ''} de ${FLACON_ML} ml`;
+}
+
+// Phrase d'estimation, entre les curseurs et les cartes : la durée et le nombre
+// de diffuseurs se choisissent dans la phrase (US-48, US-51)
 export function simulateurHTML() {
-  const { mois } = state.estimation;
-  return `<section class="simulateur" aria-labelledby="sim-titre"><h3 id="sim-titre">Estimer ma quantité</h3>
-    <div class="sim-champs">
-      <div class="field"><label for="est-mois">Durée</label><select id="est-mois" class="input court" data-est="mois">${DUREES.map((d) => `<option value="${d}"${d === mois ? ' selected' : ''}>${d} mois</option>`).join('')}</select></div>
-      ${questionDiffuseur()}
-    </div>
-    <div class="est" data-est-ligne aria-live="polite">${estimationLigneHTML()}</div>
-    <p class="hint">${MENTION_SIMULEE}</p></section>`;
+  const { mois, equipe, nombre: n } = state.estimation;
+  const duree = `<select class="est-duree" data-est="mois" aria-label="Durée">${DUREES.map((m) => `<option value="${m}"${m === mois ? ' selected' : ''}>${dureeLabel(m)}</option>`).join('')}</select>`;
+  const coupe = (v: 'oui' | 'non', texte: string) =>
+    `<button type="button" class="linkbtn" data-act="equipe" data-v="${v}">${texte}</button>`;
+  const phrase =
+    equipe === 'non'
+      ? `Pour ${duree}, sans diffuseur : un diffuseur est nécessaire · <button type="button" class="linkbtn" data-act="go" data-to="diffuseurs">Guide ›</button> · ${coupe('oui', 'J’ai un diffuseur')}`
+      : `Pour ${duree}, avec <button type="button" class="est-nombre" data-act="edit-nombre" aria-label="Nombre de diffuseurs : ${esc(n)}, modifier">${appareils(Number(n) || 1)}</button> : <span data-est-resume>${resumeHTML()}</span> · ${coupe('non', 'Sans diffuseur ?')}`;
+  return `<div class="phrase-est"><p>${phrase}</p><p class="est-erreur" role="alert" hidden></p></div>`;
 }
 
-// Redessine le simulateur sans toucher au reste de la sélection
+// Redessine la phrase sans toucher au reste de la sélection
 export function majSimulateur() {
   const el = document.getElementById('reco-simulateur');
   if (el) el.innerHTML = simulateurHTML();
   return !!el;
+}
+
+// Seuls les résultats changent : la saisie garde le focus
+export function majEstimations() {
+  document
+    .querySelectorAll('[data-est-ligne]')
+    .forEach((el) => (el.innerHTML = estimationLigneHTML()));
+  document
+    .querySelectorAll('[data-est-carte]')
+    .forEach((el) => (el.innerHTML = prixCarteHTML()));
+  document
+    .querySelectorAll('[data-est-resume]')
+    .forEach((el) => (el.innerHTML = resumeHTML()));
+}
+
+// Un appui sur « 1 diffuseur » : le texte devient un champ numérique. Entrée ou
+// un clic ailleurs valide ; Échap rétablit la valeur d'avant.
+export function editerNombre(bouton: HTMLElement) {
+  const champ = document.createElement('input');
+  champ.type = 'text';
+  champ.inputMode = 'numeric';
+  champ.className = 'est-saisie';
+  champ.size = 3;
+  champ.value = state.estimation.nombre;
+  champ.setAttribute('aria-label', 'Nombre de diffuseurs');
+  const erreur = document.querySelector<HTMLElement>('.est-erreur');
+  let fini = false;
+  const terminer = (valider: boolean, rendreFocus: boolean) => {
+    if (fini) return;
+    if (valider) {
+      const texte = champ.value.trim();
+      const n = Number(texte);
+      if (!/^\d+$/.test(texte) || n < 1 || n > DIFFUSEURS_MAX) {
+        if (erreur) {
+          erreur.textContent = `Indiquez un nombre de diffuseurs entre 1 et ${DIFFUSEURS_MAX}.`;
+          erreur.hidden = false;
+        }
+        champ.setAttribute('aria-invalid', 'true');
+        return;
+      }
+      state.estimation.nombre = String(n);
+    }
+    fini = true;
+    majSimulateur();
+    majEstimations();
+    if (rendreFocus)
+      document.querySelector<HTMLElement>('.est-nombre')?.focus();
+  };
+  champ.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      terminer(true, true);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      terminer(false, true);
+    }
+  });
+  champ.addEventListener('blur', () => terminer(true, false));
+  bouton.replaceWith(champ);
+  champ.focus();
+  champ.select();
 }

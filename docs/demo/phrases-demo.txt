@@ -8,7 +8,7 @@ comptent pas pour retrouver une réponse, mais les mots comptent.
 
 Avant de commencer : fenêtre de navigation privée (aucune ancienne recherche ni
 ancien kit), puis « Trouver une fragrance ».
-L'accueil montre le titre « Bonjour ! Parlez-moi de votre boutique… » juste au-dessus
+L'accueil montre le titre « Bonjour ! Parlez-moi de votre boutique, nous trouvons la fragrance parfaite. » juste au-dessus
 du chat, sous l'en-tête blanc (pas de bandeau noir).
 
 
@@ -57,13 +57,16 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
       « Expédié », puis « Reçu »
    -> « Reçu le ... » et « Ajouter au panier »
 
-7. SIMULATEUR DE QUANTITÉ : sous les curseurs de la sélection
-   Durée : 3 mois ; diffuseur : Non (le calcul prend une boutique type de 20 m²)
-   -> 1 diffuseur à prévoir, 117 à 195 ml, 7 à 12 € par mois
-   -> ouvrir « Voir le détail du calcul »
-   Puis ouvrir le panier : l'article choisi et le prix estimé s'y retrouvent,
-   sans le simulateur
-
+7. PHRASE D'ESTIMATION : entre les curseurs et les trois cartes
+   « Pour 3 mois, avec 1 diffuseur : ≈ 2 flacons de 100 ml »
+   -> changer la durée (1 mois, 3 mois, 6 mois, 1 an) dans la liste
+   -> cliquer « 1 diffuseur », taper 3 (Entrée valide, Échap annule) ; 0 ou 51
+      affichent « Indiquez un nombre de diffuseurs entre 1 et 50. »
+   -> « Sans diffuseur ? » : « Pour 3 mois, sans diffuseur : un diffuseur est
+      nécessaire · Guide › »
+   Sur chaque carte : « 117 à 195 ml pour 3 mois » et « 21 à 35 € · 0,18 € le ml »,
+   qui suivent la phrase.
+   Puis ouvrir le panier : l'article choisi et le prix estimé s'y retrouvent.
 
 =====================================================================
 AUTRES PHRASES PRÉPARÉES (en réserve)
