@@ -13,6 +13,7 @@ import {
   relacherMots,
 } from './curseurs';
 import { chargementHTML, patienter } from './loader';
+import { imageFormule } from './images';
 import { garderRecherche } from './memoire';
 import { info, libelleOrigine } from './origine';
 import { state } from './state';
@@ -60,24 +61,6 @@ export const reco: RecoState = {
   error: null,
 };
 
-// Photos d'ambiance : elles évoquent une note ou un ingrédient de la formule, ce
-// ne sont pas des photos des produits. Par id de formule
-// (db/init/006-givaudan-seed.sql).
-const PHOTOS: Record<number, string> = {
-  1: 'muffin', // Blueberry muffin
-  2: 'musc', // Fabric conditioner : linge doux, musc
-  3: 'mandarine', // Grenadine mandarin
-  4: 'bergamote', // Key Lime cream : agrumes
-  5: 'peche', // Mango peach : pêche (pas de bonne photo libre de mangue)
-  6: 'coing', // Quince rum
-  7: 'theVert', // Shampoo : floral et herbes
-  8: 'oranger', // Shower gel : fleurs blanches
-  9: 'figue', // Vert de figue basilic
-  10: 'rose', // Feminine FG : floral
-  11: 'vanille', // Feminine FM : floral musqué, fleurs blanches
-  12: 'cedre', // Masculine : boisé
-  13: 'vetiver', // AP Roll-on : boisé et frais
-};
 // Description courte de chaque fragrance (1 à 2 lignes sur la carte), écrite
 // d'après le nom et les familles de la formule
 const DESCRIPTIONS: Record<number, string> = {
@@ -96,11 +79,8 @@ const DESCRIPTIONS: Record<number, string> = {
   13: 'Fraîcheur boisée et florale, légère et propre.',
 };
 
-// Image commune pour les formules sans photo adaptée
+// Image par défaut quand une formule n'a pas de photo
 const SAMPLE_IMAGE = '/images/sample.svg';
-
-const photo = (id: number) =>
-  PHOTOS[id] ? `/images/products/${PHOTOS[id]}.jpg` : SAMPLE_IMAGE;
 
 // Cartes révélées, par id de formule. Une carte révélée ne se retourne plus ;
 // elles ne repassent de dos que pour une nouvelle sélection ou pendant le réglage
@@ -421,6 +401,7 @@ function commanderHTML(f: RecoFormule, recu: boolean) {
 
 function formuleHTML(f: RecoFormule, i: number) {
   const nom = esc(nomFormule(f));
+  const photo = imageFormule(f.id_formule);
   const desc = esc(
     DESCRIPTIONS[f.id_formule] ??
       catalog.productsById[f.produit_id]?.desc ??
@@ -432,7 +413,7 @@ function formuleHTML(f: RecoFormule, i: number) {
       <img src="/images/logo.png" alt=""><span class="dos-rang">Proposition ${f.rang}</span><span class="hint">Survolez ou touchez pour révéler</span>
     </button>`;
   const recto = `<div class="face face-recto"${on ? '' : ' inert'}>
-      <span class="flip-photo"><img src="${photo(f.id_formule)}" alt=""></span>
+      <span class="flip-photo"><img src="${photo?.src ?? SAMPLE_IMAGE}" style="object-position:${photo?.focus ?? '50% 50%'}" alt=""></span>
       <div class="flip-info">${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : ''}<h3 class="flip-name">${nom}</h3><span class="hint">${matchLabel(f.correspondance_pct)}</span><p class="flip-desc">${desc}</p>
         <div class="flip-actions">${commanderHTML(f, recu !== null)}</div></div>
     </div>`;
