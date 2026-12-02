@@ -1568,17 +1568,17 @@ input[type='range']::-moz-range-thumb {
   padding: 20px;
   text-align: center;
   cursor: pointer;
-  /* Charte Givaudan : noir #0b1215 et gris #222222, texte blanc ; toujours
-     sombre, quel que soit le thème */
-  background: linear-gradient(160deg, #222222, #0b1215);
-  border-color: #414141;
-  color: #ffffff;
+  /* Charte du site : le dos reprend le fond, le filet et le texte des cartes
+     (blanc, gris clair, noir #0b1215), clair comme le reste de l'interface */
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
 }
 .face-dos::before {
   content: '';
   position: absolute;
   inset: 10px;
-  border: 1px solid rgb(255 255 255 / 28%);
+  border: 1px solid var(--line);
   border-radius: var(--rayon);
 }
 /* Le scintillement : un reflet qui traverse, une carte après l'autre */
@@ -1589,7 +1589,7 @@ input[type='range']::-moz-range-thumb {
   background: linear-gradient(
     105deg,
     transparent 42%,
-    rgb(255 255 255 / 22%) 50%,
+    color-mix(in srgb, var(--text) 7%, transparent) 50%,
     transparent 58%
   );
   transform: translateX(-75%);
@@ -1599,14 +1599,14 @@ input[type='range']::-moz-range-thumb {
 }
 .face-dos img {
   height: 24px;
-  filter: invert(1);
+  filter: var(--logo);
 }
 .dos-rang {
   font-size: var(--t-18);
   font-weight: 500;
 }
 .face-dos .hint {
-  color: #c0c0c0;
+  color: var(--text2);
 }
 .flipcard .face-recto {
   transform: rotateY(180deg);

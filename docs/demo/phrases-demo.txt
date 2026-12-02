@@ -20,7 +20,7 @@ LE PARCOURS PRINCIPAL
 
 Je dirige une boutique de vêtements modernes, et je recherche une ambiance attrayante et dynamique, qui pourrait faire rester le client et lui laisser un souvenir différenciant
 
-   -> éprouvettes, puis 3 cartes de dos (noir et blanc) qui scintillent
+   -> éprouvettes, puis 3 cartes de dos (couleurs du site : blanc, gris, texte noir) qui scintillent
    -> passer la souris sur l'une d'elles : les trois se retournent une par
       une, de la gauche vers la droite (nom, correspondance, description
       courte, « Ajouter au panier » ; ni pourcentage ni numéro)
