@@ -21,19 +21,20 @@ const CADRAGE: Record<string, string> = {
   cannelle: '50% 50%',
   theVert: '40% 55%',
   menthe: '50% 45%',
+  // Photo ajoutée : le catalogue n'a pas de mangue
+  mangue: '50% 50%',
   vetiver: '50% 50%',
 };
 
 // L'image dont la description du catalogue colle le mieux à chaque formule, par
-// id de formule (db/init/006-givaudan-seed.sql). Pas de photo de mangue, de
-// pêche ni de myrtille dans le catalogue : la mandarine (fruit juteux) et le
-// caramel (gourmand) s'en approchent le plus.
+// id de formule (db/init/006-givaudan-seed.sql). Le catalogue n'a pas de photo
+// de myrtille : le caramel (gourmand) s'en approche le plus.
 const FORMULES: Record<number, string> = {
   1: 'caramel', // Blueberry muffin : fruité gourmand
   2: 'musc', // Fabric conditioner : « linge doux »
   3: 'mandarine', // Grenadine mandarin
   4: 'bergamote', // Key Lime cream : agrume vif et frais
-  5: 'mandarine', // Mango peach : fruit rond, sucré, juteux
+  5: 'mangue', // Mango peach
   6: 'benjoin', // Quince rum : baume tiède, sucré
   7: 'theVert', // Shampoo : floral, herbacé, très propre
   8: 'oranger', // Shower gel : fleurs blanches
