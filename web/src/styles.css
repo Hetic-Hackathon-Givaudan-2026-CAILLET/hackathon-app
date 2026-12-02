@@ -2500,3 +2500,8 @@ h6 {
   font-size: var(--t-12);
   text-align: center;
 }
+
+/* Le simulateur est sous les cartes, qui restent visibles au-dessus */
+.reco-scene + .reco-panneau .simulateur {
+  margin-top: 24px;
+}

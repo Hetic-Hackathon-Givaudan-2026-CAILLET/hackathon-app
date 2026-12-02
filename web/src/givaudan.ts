@@ -83,7 +83,9 @@ const DECALAGE_CARTES = 450;
 
 function ouvrirCurseurs() {
   curseursOuverts = true;
-  document.querySelector('.reco-panneau')?.classList.add('ouvert');
+  document
+    .querySelectorAll('.reco-panneau')
+    .forEach((el) => el.classList.add('ouvert'));
 }
 
 // Une carte qui se révèle entraîne les autres : elles se retournent une par
@@ -408,8 +410,9 @@ function recoInnerHTML() {
   }
   // Les curseurs sont au-dessus des cartes : fermés d'abord, ils se créent leur
   // place quand les cartes sont retournées
-  return `<div class="reco-corps">${head}<div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-simulateur">${simulateurHTML()}</div><div id="reco-origine">${info(lecture())}</div></div></div>
-    <div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML()}</div></div></div>`;
+  return `<div class="reco-corps">${head}<div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><h2>Souhaitez-vous ajuster votre requête ?</h2><div class="reco-curseurs">${curseursHTML(reco.reglage)}</div><div id="reco-origine">${info(lecture())}</div></div></div>
+    <div class="reco-scene"><div id="reco-results" aria-live="polite">${cartesHTML()}</div></div>
+    <div class="reco-panneau${curseursOuverts ? ' ouvert' : ''}"><div class="reco-panneau-int"><div id="reco-simulateur">${simulateurHTML()}</div></div></div></div>`;
 }
 
 // Curseurs de réglage et parfums proposés
