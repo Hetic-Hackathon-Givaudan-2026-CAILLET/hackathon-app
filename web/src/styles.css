@@ -2773,3 +2773,14 @@ h6 {
     transition: none;
   }
 }
+
+/* US-57 : quantité en flacons de 100 ml et durée couverte, sur chaque ligne du panier */
+.line-qte {
+  font-size: var(--t-14);
+  color: var(--text);
+}
+.line-duree {
+  margin: 0 0 4px;
+  font-size: var(--t-14);
+  color: var(--text2);
+}

@@ -2,7 +2,12 @@ import { api, ApiError } from './api';
 import { volerVersPanier } from './animation';
 import { catalog } from './catalog';
 import { updateDemande, updateReply } from './components';
-import { editerNombre, majEstimations, majSimulateur } from './estimation';
+import {
+  editerNombre,
+  flaconsConseilles,
+  majEstimations,
+  majSimulateur,
+} from './estimation';
 import { applyDerived, derive, exampleText } from './recommend';
 import {
   loadReco,
@@ -277,7 +282,8 @@ const actions: Record<string, Action> = {
     const id = t.dataset.id!;
     const depart = t.getBoundingClientRect();
     const image = t.closest('.flipcard, .order')?.querySelector('img')?.src;
-    state.cart[id] = 1;
+    // La quantité part du besoin de la phrase d'estimation, puis ne bouge plus
+    state.cart[id] = flaconsConseilles();
     render();
     volerVersPanier(depart, image);
     toast(

@@ -1,6 +1,6 @@
 import { catalog } from '../catalog';
 import { photo, stepsHeader } from '../components';
-import { estimationLigneHTML } from '../estimation';
+import { dureeCouverte, estimationLigneHTML, FLACON_ML } from '../estimation';
 import { echantillonRecu, jourReception, kitHTML } from '../givaudan';
 import { euros, prixFlacon, prixFlaconHTML, SUR_DEMANDE } from '../prix';
 import { state } from '../state';
@@ -23,7 +23,7 @@ export function panier() {
         unite === null
           ? ''
           : `<b class="line-total" data-sous-total>Sous-total ${euros(unite * qte)}</b>`;
-      return `<div class="card line">${photo(p)}<div><h3>${esc(p.name)}</h3><span class="ref">Réf. ${p.ref}</span><div class="line-achat">${prix}${stepper}${sous}</div>${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : '<span class="hint">Pas encore senti : <button class="linkbtn" data-act="go" data-to="echantillons">recevoir l’échantillon</button></span>'}</div><button class="linkbtn rm" data-act="remove" data-id="${id}">Retirer</button><div class="est" data-est-ligne aria-live="polite">${estimationLigneHTML()}</div></div>`;
+      return `<div class="card line">${photo(p)}<div><h3>${esc(p.name)}</h3><span class="ref">Réf. ${p.ref}</span><div class="line-achat">${prix}${stepper}<span class="line-qte">${qte} flacon${qte > 1 ? 's' : ''} · ${qte * FLACON_ML} ml</span>${sous}</div><p class="line-duree">${dureeCouverte(qte * FLACON_ML)}</p>${recu ? `<span class="recu">✓ Échantillon reçu le ${jourReception(recu)}</span>` : '<span class="hint">Pas encore senti : <button class="linkbtn" data-act="go" data-to="echantillons">recevoir l’échantillon</button></span>'}</div><button class="linkbtn rm" data-act="remove" data-id="${id}">Retirer</button><div class="est" data-est-ligne aria-live="polite">${estimationLigneHTML()}</div></div>`;
     })
     .join('');
   const total =
