@@ -58,12 +58,11 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    -> « Reçu le ... » et « Ajouter au panier »
 
 7. PHRASE D'ESTIMATION : entre les curseurs et les trois cartes
-   « Pour 3 mois, avec 1 diffuseur : ≈ 2 flacons de 100 ml »
+   « Pour 3 mois d’utilisation, avec 1 diffuseur : ≈ 2 flacons de 100 ml »
    -> changer la durée (1 mois, 3 mois, 6 mois, 1 an) dans la liste
    -> cliquer « 1 diffuseur », taper 3 (Entrée valide, Échap annule) ; 0 ou 51
       affichent « Indiquez un nombre de diffuseurs entre 1 et 50. »
-   -> « Sans diffuseur ? » : « Pour 3 mois, sans diffuseur : un diffuseur est
-      nécessaire · Guide › »
+   -> « Sans diffuseur ? » : ouvre directement la page « Comment bien choisir son diffuseur ? »
    Sur chaque carte : « 117 à 195 ml pour 3 mois » et « 21 à 35 € · 0,18 € le ml »,
    qui suivent la phrase.
    Puis ouvrir le panier : l'article choisi et le prix estimé s'y retrouvent.
