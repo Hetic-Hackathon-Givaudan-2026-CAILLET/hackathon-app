@@ -89,9 +89,38 @@ function ouvrirCurseurs() {
     .forEach((el) => el.classList.add('ouvert'));
 }
 
+// US-58 : des cartes laissées de dos se retournent seules. Le délai de 3 s part
+// de la fin de l'apparition des cartes (0,35 s + 0,06 s par carte, voir
+// styles.css), pas du clic sur « Trouver mon parfum ».
+const FIN_APPARITION = 500;
+const ATTENTE_RETOURNEMENT = 3000;
+let minuteurAuto: ReturnType<typeof setTimeout> | undefined;
+
+function armerRetournementAuto(delai = FIN_APPARITION + ATTENTE_RETOURNEMENT) {
+  clearTimeout(minuteurAuto);
+  let essais = 0;
+  const verifier = () => {
+    const cartes = [...document.querySelectorAll<HTMLElement>('.flipcard')];
+    // Vue pas affichée pour l'instant : on réessaie un moment
+    if (!cartes.length) {
+      if (++essais < 20) minuteurAuto = setTimeout(verifier, 500);
+      return;
+    }
+    if (cartes.every((c) => c.classList.contains('is-revealed'))) return;
+    // Curseur en cours de réglage : on attend qu'il soit relâché
+    if (enReglage || relache) {
+      minuteurAuto = setTimeout(verifier, 300);
+      return;
+    }
+    reveler();
+  };
+  minuteurAuto = setTimeout(verifier, delai);
+}
+
 // Une carte qui se révèle entraîne les autres : elles se retournent une par
 // une, de la gauche vers la droite
 function reveler() {
+  clearTimeout(minuteurAuto);
   const cartes = [...document.querySelectorAll<HTMLElement>('.flipcard')];
   cartes.forEach((card) => {
     revelees.add(card.dataset.id ?? '');
@@ -125,6 +154,7 @@ export function survolCarte() {
 
 // Cartes de dos : elles apparaissent puis scintillent chacune à leur tour
 function retournerTout() {
+  clearTimeout(minuteurAuto);
   revelees.clear();
   curseursOuverts = false;
   clearTimeout(minuteurCurseurs);
@@ -179,6 +209,7 @@ export function setReco(
     curseursOuverts = true;
   }
   finEntree = revelee ? 0 : Date.now() + DUREE_ENTREE;
+  if (!revelee) armerRetournementAuto();
   Object.assign(reco, {
     status: 'ok',
     description,
@@ -233,6 +264,7 @@ export async function loadReco(description: string) {
     version++;
     survolPermisA = Date.now() + 900;
     finEntree = Date.now() + DUREE_ENTREE;
+    armerRetournementAuto();
     Object.assign(reco, {
       status: 'ok',
       data,
