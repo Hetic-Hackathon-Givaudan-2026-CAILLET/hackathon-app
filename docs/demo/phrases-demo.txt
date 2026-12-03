@@ -24,6 +24,8 @@ Je dirige une boutique de vêtements modernes, et je recherche une ambiance attr
    -> passer la souris sur l'une d'elles : les trois se retournent une par
       une, de la gauche vers la droite (nom, correspondance, description
       courte, « Ajouter au panier » ; ni pourcentage ni numéro)
+   -> sans toucher à rien : 3 secondes après l'apparition des cartes, elles se
+      retournent seules, une par une de gauche à droite
    -> une fois les 3 cartes retournées, les 3 curseurs se créent leur place
       AU-DESSUS des cartes (chaleureux/raffiné, etc. : ils changent selon la
       phrase)
